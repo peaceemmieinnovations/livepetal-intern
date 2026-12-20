@@ -23,11 +23,23 @@ return [
             'portfolio_url' => '',
             'bio' => 'Built LivePetal Intern for the IT students coming after the founding set: learn, document honestly, and leave with proof of work.',
         ],
+        [
+            'name' => 'Goodnews',
+            'role' => 'Mobile App Developer · Founding intern',
+            'photo' => '/images/founding/goodnews-1.svg',
+            'photo_alt' => '/images/founding/goodnews-2.svg',
+            'email' => '',
+            'portfolio_url' => '',
+            'bio' => 'Founding cohort member building mobile experiences and teaching fellow trainees.',
+        ],
     ],
     'gallery' => [
         ['image' => '/images/founding/cohort-1.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
         ['image' => '/images/founding/cohort-2.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
         ['image' => '/images/founding/cohort-3.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
+        ['image' => '/images/founding/goodnews-teaching.svg', 'caption' => 'Goodnews teaching — founding cohort'],
+        ['image' => '/images/founding/class-1.svg', 'caption' => 'Founding cohort in class'],
+        ['image' => '/images/founding/class-2.svg', 'caption' => 'Founding cohort in class'],
     ],
     'products' => [],
 ];
