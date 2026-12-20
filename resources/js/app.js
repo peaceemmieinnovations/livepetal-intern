@@ -66,11 +66,6 @@ function initMotion() {
                 scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: 0.7 } });
         });
 
-        ScrollTrigger.batch('[data-reveal]', {
-            start: 'top 88%', once: true,
-            onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 34, scale: .985 },
-                { autoAlpha: 1, y: 0, scale: 1, duration: .85, ease: 'power3.out', stagger: .09, overwrite: true }),
-        });
         document.querySelectorAll('[data-reveal-group]').forEach((group) => {
             gsap.from(group.children, { autoAlpha: 0, y: 38, rotateX: 5, transformOrigin: '50% 100%', duration: .8, ease: 'power3.out', stagger: .1,
                 scrollTrigger: { trigger: group, start: 'top 84%', once: true } });
@@ -96,6 +91,7 @@ function initMotion() {
                 scrollTrigger: { trigger: wrap, start: 'top 90%', once: true } });
         });
         counters();
+        cinematic();
 
         if (finePointer.matches) {
             document.querySelectorAll('[data-tilt]').forEach((card) => {
@@ -130,6 +126,101 @@ function initMotion() {
     ScrollTrigger.refresh();
 }
 
-document.addEventListener('DOMContentLoaded', initMotion);
-document.addEventListener('livewire:navigated', initMotion);
+document.addEventListener('DOMContentLoaded', () => { initMotion(); galleryLightbox(); cursorGlowAndVeil(); });
+document.addEventListener('livewire:navigated', () => { initMotion(); galleryLightbox(); cursorGlowAndVeil(); });
 reduceMotion.addEventListener?.('change', initMotion);
+
+function splitChars(el) {
+    if (!el || el.dataset.chars) return;
+    el.dataset.chars = '1';
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = [...el.textContent.trim()].map((c) =>
+        c === ' ' ? ' ' : `<span class="lp-char" aria-hidden="true">${c}</span>`).join('');
+}
+
+function cinematic() {
+    const hero = document.querySelector('[data-cinematic]');
+    if (hero) {
+        gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } })
+            .to('[data-hero-title]', { y: -70, scale: .94, autoAlpha: .25, ease: 'none' }, 0)
+            .to('[data-hero-figure]', { y: (i) => i ? -110 : -55, rotate: (i) => i ? 3 : -3, scale: 1.04, ease: 'none' }, 0)
+            .to('.hero-grid', { y: 90, autoAlpha: .08, ease: 'none' }, 0)
+            .to('[data-float-card]', { y: -130, rotate: -2, ease: 'none' }, 0);
+    }
+    document.querySelectorAll('[data-split]').forEach((el) => {
+        splitChars(el);
+        gsap.from(el.querySelectorAll('.lp-char'), { yPercent: 90, rotateX: -70, autoAlpha: 0, duration: .7, ease: 'back.out(1.6)', stagger: .018,
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    });
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+        const kind = el.dataset.reveal;
+        const from = kind === 'left' ? { x: -70 } : kind === 'right' ? { x: 70 }
+            : kind === 'zoom' ? { scale: .9 } : kind === 'clip' ? { clipPath: 'inset(0 0 100% 0 round 2rem)' } : { y: 40 };
+        gsap.from(el, { ...from, autoAlpha: 0, duration: 1, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+        document.querySelectorAll('[data-horizontal]').forEach((wrap) => {
+            const track = wrap.querySelector('.lp-htrack');
+            if (!track) return;
+            const dist = () => Math.max(0, track.scrollWidth - wrap.clientWidth);
+            gsap.to(track, { x: () => -dist(), ease: 'none',
+                scrollTrigger: { trigger: wrap, start: 'top 72%', end: () => `+=${dist()}`, scrub: 0.7, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+            track.querySelectorAll('[data-story-step]').forEach((card, i) => {
+                gsap.fromTo(card, { rotate: i % 2 ? 1.6 : -1.6, y: 26 }, { rotate: 0, y: 0, ease: 'none',
+                    scrollTrigger: { trigger: wrap, start: 'top 72%', end: () => `+=${dist()}`, scrub: 0.7 } });
+            });
+        });
+    });
+    document.querySelectorAll('.lp-marquee-track').forEach((track) => {
+        const tween = gsap.to(track, { xPercent: -50, repeat: -1, duration: 26, ease: 'none' });
+        track.style.animation = 'none';
+        ScrollTrigger.create({ start: 0, end: 'max',
+            onUpdate: (self) => gsap.to(tween, { timeScale: gsap.utils.clamp(0.6, 4, 1 + Math.abs(self.getVelocity()) / 900), duration: .4, overwrite: true }) });
+    });
+}
+
+function galleryLightbox() {
+    const items = [...document.querySelectorAll('[data-gallery-item] img, [data-gallery-card] img')];
+    if (!items.length) return;
+    let dlg = document.querySelector('.lp-lightbox');
+    if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.className = 'lp-lightbox';
+        dlg.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+        dlg.addEventListener('click', () => dlg.close());
+        document.body.appendChild(dlg);
+    }
+    items.forEach((img) => {
+        const host = img.closest('[data-gallery-item],[data-gallery-card]');
+        host?.setAttribute('tabindex', '0');
+        const open = () => {
+            const big = dlg.querySelector('img');
+            big.src = img.currentSrc || img.src; big.alt = img.alt;
+            dlg.querySelector('figcaption').textContent = host?.querySelector('figcaption')?.textContent.trim() || img.alt;
+            dlg.showModal();
+            if (!reduceMotion.matches) gsap.from(big, { scale: .92, autoAlpha: 0, rotate: -1, duration: .55, ease: 'power3.out' });
+        };
+        host?.addEventListener('click', open);
+        host?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+}
+
+function cursorGlowAndVeil() {
+    if (!finePointer.matches || reduceMotion.matches) return;
+    const glow = document.createElement('div');
+    glow.className = 'lp-cursor-glow'; glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    const xTo = gsap.quickTo(glow, 'x', { duration: .55, ease: 'power3' });
+    const yTo = gsap.quickTo(glow, 'y', { duration: .55, ease: 'power3' });
+    window.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
+    document.querySelectorAll('a[wire\\:navigate], a[data-veil]').forEach((a) => {
+        a.addEventListener('click', () => {
+            const veil = document.createElement('div');
+            veil.className = 'lp-veil'; document.body.appendChild(veil);
+            gsap.to(veil, { clipPath: 'inset(0% 0 0 0)', duration: .45, ease: 'power3.inOut',
+                onComplete: () => setTimeout(() => veil.remove(), 700) });
+        });
+    });
+}

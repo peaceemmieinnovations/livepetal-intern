@@ -182,3 +182,32 @@ select:focus[data-flux-control] {
         ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
     }
 }
+
+/* LivePetal cinematic motion v2 */
+@layer utilities {
+    .lp-cursor-glow { position: fixed; z-index: 70; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; border-radius: 999px; pointer-events: none; background: radial-gradient(circle, rgb(52 211 153 / .14), rgb(34 211 238 / .06) 42%, transparent 68%); mix-blend-mode: screen; will-change: transform; }
+    .lp-veil { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: linear-gradient(120deg,#022c22,#09090b 55%,#083344); clip-path: inset(100% 0 0 0); }
+    [data-split] .lp-char { display: inline-block; will-change: transform,opacity; }
+    [data-cinematic] { perspective: 1200px; }
+    [data-cinematic] .hero-grid { will-change: transform,opacity; }
+    .lp-hwrap { overflow: hidden; }
+    .lp-htrack { display: flex; gap: 1.25rem; width: max-content; will-change: transform; padding-bottom: .5rem; }
+    .lp-htrack > * { width: min(24rem, 82vw); flex: none; }
+    @media (max-width: 1023px) {
+        .lp-hwrap { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .lp-hwrap::-webkit-scrollbar { display: none; }
+        .lp-htrack > * { scroll-snap-align: start; }
+    }
+    .lp-lightbox { border: 0; padding: 0; max-width: min(72rem,94vw); max-height: 92vh; background: transparent; }
+    .lp-lightbox::backdrop { background: rgb(2 6 23 / .88); backdrop-filter: blur(10px); }
+    .lp-lightbox img { max-width: 100%; max-height: 84vh; border-radius: 1.5rem; box-shadow: 0 40px 120px rgb(0 0 0/.6); }
+    .lp-lightbox figcaption { color: #e4e4e7; text-align: center; padding: .9rem; font-size: .9rem; }
+    [data-gallery-item] { cursor: zoom-in; }
+    [data-gallery-item]:focus-visible { outline: 3px solid var(--color-brand-400); outline-offset: 4px; }
+    .lp-kinetic { font-size: clamp(2.6rem,7vw,6rem); line-height: .95; letter-spacing: -.04em; font-weight: 800; }
+    .lp-kinetic .lp-outline { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255/.55); }
+    @media (prefers-reduced-motion: reduce) {
+        .lp-cursor-glow, .lp-veil { display: none !important; }
+        .lp-htrack { transform: none !important; flex-wrap: wrap; width: auto; }
+    }
+}
