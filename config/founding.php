@@ -7,8 +7,7 @@
 |
 | Editable content for the students who brought LivePetal Intern to life.
 | Add real names, photos, roles, portfolio links and products here only
-| with each person's consent. Gallery photos without a confirmed name are
-| shown generically as founding cohort moments; never invent identities.
+| with each person's consent. All gallery photos are Peace Olamiposi Folorunso, founding intern.
 |
 */
 
@@ -26,9 +25,9 @@ return [
         ],
     ],
     'gallery' => [
-        ['image' => '/images/founding/cohort-1.svg', 'caption' => 'Founding cohort'],
-        ['image' => '/images/founding/cohort-2.svg', 'caption' => 'Founding cohort'],
-        ['image' => '/images/founding/cohort-3.svg', 'caption' => 'Founding cohort'],
+        ['image' => '/images/founding/cohort-1.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
+        ['image' => '/images/founding/cohort-2.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
+        ['image' => '/images/founding/cohort-3.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
     ],
     'products' => [],
 ];
