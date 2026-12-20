@@ -11,7 +11,7 @@ new class extends Component
     public function render()
     {
         $profile = StudentProfile::query()
-            ->with(['user:id,name,username,avatar_path,email', 'institution', 'programme', 'department', 'skills.skill'])
+            ->with(['user:id,name,username,avatar_path,email', 'institution', 'programme', 'department', 'cohort', 'skills.skill'])
             ->publicProfiles()
             ->whereHas('user', fn ($query) => $query->where('username', $this->username))
             ->first();
@@ -29,98 +29,104 @@ new class extends Component
 };
 ?>
 
-<div class="mx-auto w-full max-w-4xl flex-1 px-4 py-10">
-    <section class="flex flex-col items-center gap-4 text-center">
-        <flux:avatar name="{{ $profile->user->name }}" size="xl" />
-        <div>
-            <p class="text-2xl font-bold text-zinc-900 dark:text-white">{{ $profile->user->name }}</p>
-            @if ($profile->user->email)
-                <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $profile->user->email }}</p>
+<div>
+    <section class="relative isolate overflow-hidden bg-zinc-950">
+        <div class="hero-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
+        <div class="hero-orb absolute -right-20 top-0 size-72 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
+        <div class="relative mx-auto flex w-full max-w-5xl flex-col items-center px-4 py-16 text-center sm:px-6 lg:px-8">
+            <flux:avatar name="{{ $profile->user->name }}" size="xl" class="ring-4 ring-brand-500/40" />
+            <p class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">{{ __('LivePetal Intern portfolio') }}</p>
+            <h1 class="mt-3 text-4xl font-semibold tracking-tight text-white">{{ $profile->user->name }}</h1>
+            @if ($profile->cohort)
+                <p class="mt-2 text-zinc-300">{{ $profile->cohort->name }}</p>
             @endif
-            @if ($profile->location)
-                <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $profile->location }}</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-zinc-400">
+                @if ($profile->show_email && $profile->user->email)
+                    <a href="mailto:{{ $profile->user->email }}" class="hover:text-brand-300">{{ $profile->user->email }}</a>
+                @endif
+                @if ($profile->show_location && $profile->location)
+                    <span>{{ $profile->location }}</span>
+                @endif
+            </div>
+            @if ($profile->show_bio && $profile->bio)
+                <p class="mt-6 max-w-2xl leading-7 text-zinc-300">{{ $profile->bio }}</p>
             @endif
         </div>
     </section>
 
-    @if ($profile->show_bio && $profile->bio)
-        <section class="mt-8">
-            <flux:text class="mx-auto block max-w-2xl text-center">{{ $profile->bio }}</flux:text>
-        </section>
-    @endif
+    <div class="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
+        @if ($profile->show_skills && $profile->skills->isNotEmpty())
+            <section>
+                <flux:heading size="xl">{{ __('Skills') }}</flux:heading>
+                <div class="mt-5 flex flex-wrap gap-2">
+                    @foreach ($profile->skills as $entry)
+                        <span class="rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 dark:border-brand-800 dark:bg-brand-950/50 dark:text-brand-200">
+                            {{ $entry->skill->name }} · {{ $entry->level->label() }}@if ($entry->is_verified) · ✓ {{ __('verified') }}@endif
+                        </span>
+                    @endforeach
+                </div>
+            </section>
+        @endif
 
-    @if ($profile->show_skills && $profile->skills->isNotEmpty())
-        <section class="mt-8">
-            <flux:heading size="lg" class="text-center">{{ __('Skills') }}</flux:heading>
-            <div class="mt-4 flex flex-wrap justify-center gap-2">
-                @foreach ($profile->skills as $entry)
-                    <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-sm dark:bg-zinc-800 dark:text-zinc-200">
-                        {{ $entry->skill->name }} · {{ $entry->level->label() }}
-                    </span>
-                @endforeach
-            </div>
-        </section>
-    @endif
-
-    @if ($profile->show_projects && $projects->isNotEmpty())
-        <section class="mt-8">
-            <flux:heading size="lg" class="text-center">{{ __('Projects') }}</flux:heading>
-            <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                @foreach ($projects as $project)
-                    <article class="rounded-xl border border-zinc-900/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-zinc-900">
-                        <p class="text-sm font-semibold text-zinc-900 dark:text-white">{{ $project->name }}</p>
-                        @if ($project->description)
-                            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{{ Str::limit($project->description, 180) }}</p>
-                        @endif
-                        @if ($project->technologies)
-                            <div class="mt-3 flex flex-wrap gap-1.5">
-                                @foreach ($project->technologies as $tech)
-                                    <span class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">{{ $tech }}</span>
-                                @endforeach
+        @if ($profile->show_projects && $projects->isNotEmpty())
+            <section class="mt-14">
+                <flux:heading size="xl">{{ __('Projects') }}</flux:heading>
+                <div class="mt-6 grid gap-5 md:grid-cols-2">
+                    @foreach ($projects as $project)
+                        <article class="premium-card p-6">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-semibold">{{ $project->name }}</h3>
+                                @if ($project->review_status->value === 'verified')
+                                    <flux:badge color="emerald" size="sm">{{ __('Verified') }}</flux:badge>
+                                @endif
                             </div>
-                        @endif
-                        <div class="mt-4 flex flex-wrap gap-3 text-xs">
-                            @if ($project->repository_url)
-                                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="font-medium text-sky-600 hover:underline dark:text-sky-400">{{ __('Source code') }}</a>
+                            @if ($project->description)
+                                <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ Str::limit($project->description, 220) }}</p>
                             @endif
-                            @if ($project->live_url)
-                                <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="font-medium text-sky-600 hover:underline dark:text-sky-400">{{ __('Live demo') }}</a>
+                            @if ($project->technologies)
+                                <div class="mt-4 flex flex-wrap gap-1.5">
+                                    @foreach ($project->technologies as $tech)
+                                        <span class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">{{ $tech }}</span>
+                                    @endforeach
+                                </div>
                             @endif
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </section>
-    @endif
+                            <div class="mt-5 flex flex-wrap gap-4 text-sm">
+                                @if ($project->repository_url)
+                                    <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="font-medium text-brand-600 hover:underline dark:text-brand-400">{{ __('Source code') }}</a>
+                                @endif
+                                @if ($project->live_url)
+                                    <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="font-medium text-brand-600 hover:underline dark:text-brand-400">{{ __('Live demo') }}</a>
+                                @endif
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        @endif
 
-    @if ($profile->show_academic)
-        <section class="mt-8">
-            <flux:heading size="lg" class="text-center">{{ __('Education') }}</flux:heading>
-            <p class="mt-3 text-center text-sm text-zinc-600 dark:text-zinc-300">
-                @if ($profile->institution)
-                    {{ $profile->institution->name }}
-                @endif
-                @if ($profile->programme)
-                    {{ __('·') }} {{ $profile->programme->name }}
-                @endif
-                @if ($profile->level)
-                    {{ __('· Level') }} {{ $profile->level }}
-                @endif
-            </p>
-        </section>
-    @endif
+        @if ($profile->show_academic && ($profile->institution || $profile->programme))
+            <section class="mt-14">
+                <flux:heading size="xl">{{ __('Education') }}</flux:heading>
+                <p class="mt-4 text-zinc-600 dark:text-zinc-300">
+                    {{ $profile->institution?->name }}
+                    @if ($profile->programme) · {{ $profile->programme->name }} @endif
+                    @if ($profile->level) · {{ __('Level') }} {{ $profile->level }} @endif
+                </p>
+            </section>
+        @endif
 
-    @if ($profile->show_links)
-        <section class="mt-8 flex flex-wrap justify-center gap-3">
-            @if ($profile->github_url)
-                <a href="{{ $profile->github_url }}" target="_blank" rel="noopener" class="text-sm font-medium text-sky-600 hover:underline dark:text-sky-400">{{ __('GitHub') }}</a>
-            @endif
-            @if ($profile->linkedin_url)
-                <a href="{{ $profile->linkedin_url }}" target="_blank" rel="noopener" class="text-sm font-medium text-sky-600 hover:underline dark:text-sky-400">{{ __('LinkedIn') }}</a>
-            @endif
-            @if ($profile->website_url)
-                <a href="{{ $profile->website_url }}" target="_blank" rel="noopener" class="text-sm font-medium text-sky-600 hover:underline dark:text-sky-400">{{ __('Website') }}</a>
-            @endif
-        </section>
-    @endif
+        @if ($profile->show_links && ($profile->github_url || $profile->linkedin_url || $profile->website_url))
+            <section class="mt-14 flex flex-wrap gap-3">
+                @if ($profile->github_url)
+                    <flux:button :href="$profile->github_url" target="_blank" rel="noopener" variant="ghost" class="border border-zinc-200 dark:border-zinc-800">{{ __('GitHub') }}</flux:button>
+                @endif
+                @if ($profile->linkedin_url)
+                    <flux:button :href="$profile->linkedin_url" target="_blank" rel="noopener" variant="ghost" class="border border-zinc-200 dark:border-zinc-800">{{ __('LinkedIn') }}</flux:button>
+                @endif
+                @if ($profile->website_url)
+                    <flux:button :href="$profile->website_url" target="_blank" rel="noopener" variant="ghost" class="border border-zinc-200 dark:border-zinc-800">{{ __('Website') }}</flux:button>
+                @endif
+            </section>
+        @endif
+    </div>
 </div>
