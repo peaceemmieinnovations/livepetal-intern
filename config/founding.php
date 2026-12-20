@@ -41,6 +41,13 @@ return [
         ['image' => '/images/founding/class-1.svg', 'caption' => 'Founding cohort in class'],
         ['image' => '/images/founding/class-2.svg', 'caption' => 'Founding cohort in class'],
         ['image' => '/images/founding/goodnews-class.svg', 'caption' => 'Goodnews teaching students, students learning'],
+        ['image' => '/images/founding/learning-1.svg', 'caption' => 'Founding cohort learning'],
+        ['image' => '/images/founding/learning-2.svg', 'caption' => 'Founding cohort learning'],
+    ],
+    'video' => [
+        'src' => '/videos/founding-cohort.mp4',
+        'poster' => '/images/founding/video-poster.svg',
+        'caption' => 'Founding cohort moments',
     ],
     'products' => [],
 ];
