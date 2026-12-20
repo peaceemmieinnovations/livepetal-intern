@@ -137,7 +137,12 @@ new class extends Component
         <section class="premium-card p-6">
             <flux:heading size="lg">{{ __('Presentation slides') }}</flux:heading>
             <flux:text class="mt-2 block">{{ __('Download a slide deck compiled from your activity records and projects for your school presentation.') }}</flux:text>
-            <flux:button :href="route('student.slides.download')" variant="primary" class="mt-4">{{ __('Download slides') }}</flux:button>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <flux:button :href="route('student.reports.download', 'pdf')" variant="primary">{{ __('Report PDF') }}</flux:button>
+                <flux:button :href="route('student.reports.download', 'docx')" variant="ghost" class="border border-zinc-200 dark:border-zinc-800">{{ __('Report DOCX') }}</flux:button>
+                <flux:button :href="route('student.reports.download', 'pptx')" variant="ghost" class="border border-zinc-200 dark:border-zinc-800">{{ __('Slides PPTX') }}</flux:button>
+                <flux:button :href="route('student.slides.download')" variant="ghost" class="border border-zinc-200 dark:border-zinc-800">{{ __('Slides HTML') }}</flux:button>
+            </div>
         </section>
     @endif
 </div>

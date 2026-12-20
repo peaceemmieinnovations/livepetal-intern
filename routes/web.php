@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ReportDownloadController;
 use App\Http\Controllers\ReportPrintController;
 use App\Http\Controllers\SlidesController;
 use Illuminate\Http\Request;
@@ -44,6 +45,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('member.dashboard');
 
     Route::get('reports/{report}/print', ReportPrintController::class)->name('reports.print');
+    Route::get('student/reports/download/{format}', ReportDownloadController::class)
+        ->middleware(['role:student', 'intern'])
+        ->whereIn('format', ['pdf', 'docx', 'pptx'])
+        ->name('student.reports.download');
+
     Route::get('student/slides/download', SlidesController::class)
         ->middleware(['role:student', 'intern'])
         ->name('student.slides.download');
