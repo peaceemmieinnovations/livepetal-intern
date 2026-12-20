@@ -7,7 +7,7 @@
 |
 | Editable content for the students who brought LivePetal Intern to life.
 | Add real names, photos, roles, portfolio links and products here only
-| with each person's consent. All gallery photos are Peace Olamiposi Folorunso, founding intern.
+| with each person's consent. Founding gallery: Peace, Goodnews and cohort class moments.
 |
 */
 
@@ -40,6 +40,7 @@ return [
         ['image' => '/images/founding/goodnews-teaching.svg', 'caption' => 'Goodnews teaching — founding cohort'],
         ['image' => '/images/founding/class-1.svg', 'caption' => 'Founding cohort in class'],
         ['image' => '/images/founding/class-2.svg', 'caption' => 'Founding cohort in class'],
+        ['image' => '/images/founding/goodnews-class.svg', 'caption' => 'Goodnews teaching students, students learning'],
     ],
     'products' => [],
 ];
