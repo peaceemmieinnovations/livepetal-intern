@@ -7,19 +7,28 @@
 |
 | Editable content for the students who brought LivePetal Intern to life.
 | Add real names, photos, roles, portfolio links and products here only
-| with each person's consent. Empty arrays render an honest placeholder;
-| never invent people, products or results.
-|
-| Person shape:
-| ['name' => '', 'role' => '', 'photo' => '', 'portfolio_url' => '', 'bio' => '']
-|
-| Product shape:
-| ['name' => '', 'summary' => '', 'image' => '', 'url' => '', 'builders' => '']
+| with each person's consent. Gallery photos without a confirmed name are
+| shown generically as founding cohort moments; never invent identities.
 |
 */
 
 return [
     'credit' => 'Initiated by the founding LivePetal IT cohort, built with PEl.',
-    'people' => [],
+    'people' => [
+        [
+            'name' => 'Peace Olamiposi Folorunso',
+            'role' => 'CEO, Peace Emmie Innovations (PEI) · Founding intern',
+            'photo' => '/images/founding/peace-1.svg',
+            'photo_alt' => '/images/founding/peace-2.svg',
+            'email' => 'peaceemmieinnovations@gmail.com',
+            'portfolio_url' => '',
+            'bio' => 'Built LivePetal Intern for the IT students coming after the founding set: learn, document honestly, and leave with proof of work.',
+        ],
+    ],
+    'gallery' => [
+        ['image' => '/images/founding/cohort-1.svg', 'caption' => 'Founding cohort'],
+        ['image' => '/images/founding/cohort-2.svg', 'caption' => 'Founding cohort'],
+        ['image' => '/images/founding/cohort-3.svg', 'caption' => 'Founding cohort'],
+    ],
     'products' => [],
 ];
