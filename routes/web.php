@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReportPrintController;
+use App\Http\Controllers\SlidesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +11,13 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::livewire('courses', 'pages::courses-index')->name('courses.index');
 Route::livewire('courses/{course}', 'pages::courses-show')->name('courses.show');
+Route::livewire('courses/{course}/quiz', 'pages::course-quiz')->middleware('auth')->name('courses.quiz');
+
+Route::get('certificates/{uuid}/verify', [CertificateController::class, 'verify'])
+    ->name('certificates.verify');
+Route::get('certificates/{uuid}/download', [CertificateController::class, 'download'])
+    ->middleware('auth')
+    ->name('certificates.download');
 
 Route::livewire('community', 'pages::community-index')->name('community.index');
 Route::livewire('community/create', 'pages::community-create')->middleware('auth')->name('community.create');
@@ -22,6 +31,7 @@ Route::livewire('students/{username}', 'pages::public-portfolio')->name('student
 Route::view('products', 'marketing.products')->name('products.index');
 Route::view('services', 'marketing.services')->name('services.index');
 Route::view('hire', 'marketing.hire')->name('hire');
+Route::view('founding-cohort', 'marketing.founding')->name('founding.index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function (Request $request) {
@@ -33,10 +43,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('member.dashboard');
 
     Route::get('reports/{report}/print', ReportPrintController::class)->name('reports.print');
+    Route::get('student/slides/download', SlidesController::class)
+        ->middleware(['role:student', 'intern'])
+        ->name('student.slides.download');
 
     Route::livewire('student', 'pages::student-dashboard')
         ->middleware(['role:student', 'intern'])
         ->name('student.dashboard');
+
+    Route::livewire('student/plan', 'pages::student-plan')
+        ->middleware(['role:student', 'intern'])
+        ->name('student.plan');
 
     Route::livewire('student/activities', 'pages::student-activities')
         ->middleware(['role:student', 'intern'])
@@ -77,6 +94,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('admin/approvals', 'pages::admin-approvals')
         ->middleware('role:admin,super_admin')
         ->name('admin.approvals');
+
+    Route::livewire('admin/manage', 'pages::admin-manage')
+        ->middleware('role:admin,super_admin')
+        ->name('admin.manage');
 });
 
 require __DIR__.'/settings.php';
