@@ -1,5 +1,7 @@
 <?php
 
+use App\Actions\ChangeUserRole;
+use App\Enums\UserRole;
 use App\Models\BlogPost;
 use App\Models\Cohort;
 use App\Models\CommunityPost;
@@ -15,6 +17,19 @@ new class extends Component
     public string $quizTitle = '';
 
     public ?int $quizCourseId = null;
+
+    /** @var array<int, string> */
+    public array $roleSelections = [];
+
+    public function changeRole(int $userId): void
+    {
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
+
+        $role = UserRole::from($this->roleSelections[$userId] ?? UserRole::Member->value);
+        app(ChangeUserRole::class)->execute(auth()->user(), User::query()->findOrFail($userId), $role);
+
+        $this->dispatch('toast-show', heading: __('Role updated'), variant: 'success');
+    }
 
     public function createCohort(): void
     {
@@ -142,7 +157,19 @@ new class extends Component
             <flux:heading size="lg">{{ __('Recent users') }}</flux:heading>
             <ul class="mt-4 space-y-2 text-sm">
                 @foreach ($users as $user)
-                    <li class="flex justify-between gap-3"><span class="truncate">{{ $user->name }}</span><span class="text-zinc-500">{{ $user->role->label() }}</span></li>
+                    <li class="space-y-2">
+                        <div class="flex justify-between gap-3"><span class="truncate">{{ $user->name }}</span><span class="text-zinc-500">{{ $user->role->label() }}</span></div>
+                        @if (auth()->user()?->isSuperAdmin())
+                            <div class="flex gap-2">
+                                <flux:select wire:model="roleSelections.{{ $user->id }}" size="sm">
+                                    @foreach (\App\Enums\UserRole::cases() as $role)
+                                        <flux:select.option value="{{ $role->value }}" :selected="$user->role === $role">{{ $role->label() }}</flux:select.option>
+                                    @endforeach
+                                </flux:select>
+                                <flux:button wire:click="changeRole({{ $user->id }})" size="sm" variant="ghost">{{ __('Set role') }}</flux:button>
+                            </div>
+                        @endif
+                    </li>
                 @endforeach
             </ul>
         </div>
