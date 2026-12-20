@@ -46,6 +46,10 @@ return [
         ['image' => '/images/founding/award.svg', 'caption' => 'Award and presentation'],
         ['image' => '/images/founding/group-7.svg', 'caption' => 'The founding cohort'],
         ['image' => '/images/founding/presentation.svg', 'caption' => 'Teaching and presentation'],
+        ['image' => '/images/founding/teaching-2.svg', 'caption' => 'Founding cohort teaching'],
+        ['image' => '/images/founding/dev-quiz.svg', 'caption' => 'Peace running a dev quiz'],
+        ['image' => '/images/founding/learning-3.svg', 'caption' => 'Founding cohort learning'],
+        ['image' => '/images/founding/learning-4.svg', 'caption' => 'Founding cohort learning'],
     ],
     'video' => [
         'src' => '/videos/founding-cohort.mp4',
