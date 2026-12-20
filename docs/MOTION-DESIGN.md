@@ -15,3 +15,11 @@ Preview-first upgrade on `rebuild/livepetal-intern-perfect`. No merge or deploy 
 - Content is server-rendered and visible without JavaScript; reveal states are applied by GSAP only.
 - Tilt/magnetic/hero pointer effects run only on hover-capable fine pointers; mobile disables tilt and slows marquee.
 - Transform/opacity/clip-path animation only; images keep lazy loading outside the hero.
+
+## Cinematic v2
+- Hero scroll-scrub: title recedes, figures rotate/drift at different speeds, grid fades.
+- Split-character headings (`data-split`), reveal variants (`data-reveal="left|right|zoom|clip"`).
+- Six-month journey: pinned horizontal scroll on desktop, swipe-snap track on mobile, static wrap under reduced motion.
+- Velocity-reactive marquee, cursor glow (fine pointer only), page-transition veil on navigate links.
+- Founding gallery lightbox: click/Enter opens, Esc/backdrop closes, focus-visible ring.
+- All motion gated by `prefers-reduced-motion`; content is never hidden without JS.

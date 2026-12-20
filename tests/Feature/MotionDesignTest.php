@@ -23,3 +23,13 @@ test('courses page exposes course card motion hooks', function () {
         ->assertOk()
         ->assertSee('Free courses');
 });
+
+test('home exposes cinematic v2 motion hooks', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('data-cinematic', false)
+        ->assertSee('data-split', false)
+        ->assertSee('data-horizontal', false)
+        ->assertSee('lp-htrack', false)
+        ->assertSee('data-gallery-lightbox', false);
+});
