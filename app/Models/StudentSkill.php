@@ -3,36 +3,19 @@
 namespace App\Models;
 
 use App\Enums\SkillLevel;
+use App\Models\Concerns\ResetsVerificationOnEdit;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
-/**
- * A trainee's self-declared proficiency in a skill, optionally linked to
- * evidence and verified by a supervisor.
- *
- * @property int $id
- * @property int $student_profile_id
- * @property int $skill_id
- * @property SkillLevel $level
- * @property Carbon|null $first_practiced_on
- * @property Carbon|null $last_practiced_on
- * @property string|null $evidence
- * @property bool $is_verified
- * @property int|null $project_id
- * @property-read Skill $skill
- * @property-read Project|null $project
- */
 #[Fillable([
     'student_profile_id', 'skill_id', 'level', 'first_practiced_on', 'last_practiced_on',
     'evidence', 'is_verified', 'verified_by', 'verified_at', 'project_id',
 ])]
 class StudentSkill extends Model
 {
-    /** @use HasFactory<StudentSkillFactory> */
-    use HasFactory;
+    use HasFactory, ResetsVerificationOnEdit;
 
     protected function casts(): array
     {
@@ -43,6 +26,11 @@ class StudentSkill extends Model
             'is_verified' => 'boolean',
             'verified_at' => 'datetime',
         ];
+    }
+
+    protected function verificationContentFields(): array
+    {
+        return ['skill_id', 'level', 'evidence', 'project_id'];
     }
 
     public function studentProfile(): BelongsTo
