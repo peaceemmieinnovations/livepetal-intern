@@ -27,6 +27,7 @@ Route::livewire('blog', 'pages::blog-index')->name('blog.index');
 Route::livewire('blog/{post}', 'pages::blog-show')->name('blog.show');
 
 Route::livewire('students/{username}', 'pages::public-portfolio')->name('students.show');
+Route::livewire('students/{username}', 'pages::public-portfolio')->name('public.students.show');
 
 Route::view('products', 'marketing.products')->name('products.index');
 Route::view('services', 'marketing.services')->name('services.index');
