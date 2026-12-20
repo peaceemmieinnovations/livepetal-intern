@@ -43,6 +43,9 @@ return [
         ['image' => '/images/founding/goodnews-class.svg', 'caption' => 'Goodnews teaching students, students learning'],
         ['image' => '/images/founding/learning-1.svg', 'caption' => 'Founding cohort learning'],
         ['image' => '/images/founding/learning-2.svg', 'caption' => 'Founding cohort learning'],
+        ['image' => '/images/founding/award.svg', 'caption' => 'Award and presentation'],
+        ['image' => '/images/founding/group-7.svg', 'caption' => 'The founding cohort'],
+        ['image' => '/images/founding/presentation.svg', 'caption' => 'Teaching and presentation'],
     ],
     'video' => [
         'src' => '/videos/founding-cohort.mp4',
