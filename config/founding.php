@@ -50,11 +50,22 @@ return [
         ['image' => '/images/founding/dev-quiz.svg', 'caption' => 'Peace running a dev quiz'],
         ['image' => '/images/founding/learning-3.svg', 'caption' => 'Founding cohort learning'],
         ['image' => '/images/founding/learning-4.svg', 'caption' => 'Founding cohort learning'],
+        ['image' => '/images/founding/group-2.svg', 'caption' => 'Founding cohort group photo'],
+        ['image' => '/images/founding/salem-edu-1.svg', 'caption' => 'Salem.Edu product presentation'],
+        ['image' => '/images/founding/salem-edu-2.svg', 'caption' => 'Salem.Edu'],
     ],
     'video' => [
         'src' => '/videos/founding-cohort.mp4',
         'poster' => '/images/founding/video-poster.svg',
         'caption' => 'Founding cohort moments',
     ],
-    'products' => [],
+    'products' => [
+        [
+            'name' => 'Salem.Edu',
+            'summary' => 'Product presented by the founding cohort during their LivePetal IT.',
+            'image' => '/images/founding/salem-edu-1.svg',
+            'url' => '',
+            'builders' => 'Founding cohort',
+        ],
+    ],
 ];
