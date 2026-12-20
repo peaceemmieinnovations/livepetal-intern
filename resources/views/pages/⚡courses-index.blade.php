@@ -58,7 +58,7 @@ new class extends Component
 ?>
 
 <div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <header class="max-w-2xl">
+    <header data-reveal class="max-w-2xl">
         <flux:heading size="2xl">{{ __('Free courses') }}</flux:heading>
         <flux:text class="mt-2 block">
             {{ __('Every course is free, self-paced and designed around the skills Livepetal looks for in an intern. Anyone can start one — no prerequisite, no payment.') }}
@@ -93,9 +93,9 @@ new class extends Component
             :body="__('Try a different keyword or clear the level filter to see the full catalogue.')"
         />
     @else
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-group class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($courses as $course)
-                <article class="flex flex-col rounded-xl border border-zinc-200 bg-white p-6 transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
+                <article data-course-card data-tilt class="relative flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white p-6 transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
                     <div class="flex items-center justify-between gap-3">
                         <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom">
                             {{ $course->level->label() }}
@@ -118,6 +118,10 @@ new class extends Component
                     <p class="mt-2 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                         {{ $course->summary }}
                     </p>
+
+                    @if ($enrollments->has($course->id))
+                        <div data-progress="{{ $enrollments->get($course->id)->progress_percent }}" class="lp-progress mt-5 h-2 rounded-full bg-zinc-100 dark:bg-zinc-800" role="progressbar" aria-valuenow="{{ $enrollments->get($course->id)->progress_percent }}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+                    @endif
 
                     <div class="mt-5 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
                         <span>{{ __(':count modules', ['count' => $course->module_count ?? 0]) }}</span>

@@ -1,29 +1,29 @@
 <x-layouts::public :title="__('SIWES training, honestly documented')">
     {{-- Hero --}}
-    <section class="relative isolate overflow-hidden bg-zinc-950">
+    <section data-motion-hero class="relative isolate overflow-hidden bg-zinc-950">
         <div class="hero-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
         <div class="hero-orb absolute -left-24 top-8 size-72 rounded-full bg-brand-500/30 blur-3xl" aria-hidden="true"></div>
         <div class="hero-orb-delay absolute -right-20 bottom-0 size-80 rounded-full bg-cyan-400/20 blur-3xl" aria-hidden="true"></div>
         <div class="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-8 lg:py-24">
             <div class="max-w-2xl">
-                <flux:badge size="sm" pill class="mb-6 border border-white/15 bg-white/10 text-zinc-100">
+                <flux:badge data-hero-badge size="sm" pill class="mb-6 border border-white/15 bg-white/10 text-zinc-100">
                     <flux:icon name="sparkles" variant="micro" class="me-1 text-brand-400" />
                     {{ __('For LivePetal IT students') }}
                 </flux:badge>
                 <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">{{ __('A better way to do SIWES') }}</p>
-                <h1 class="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">{{ __('Learn it. Build it. Prove it.') }}</h1>
-                <flux:text size="xl" class="mt-6 block max-w-xl text-zinc-300">
+                <h1 data-hero-title class="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">{{ __('Learn it. Build it. Prove it.') }}</h1>
+                <flux:text data-hero-copy size="xl" class="mt-6 block max-w-xl text-zinc-300">
                     {{ __('Courses and quizzes, a six-month skill plan, daily records that compile into your IT report and slides, and a public portfolio of real work.') }}
                 </flux:text>
 
-                <div class="mt-9 flex flex-wrap items-center gap-3">
+                <div data-hero-cta class="mt-9 flex flex-wrap items-center gap-3">
                     @auth
-                        <flux:button :href="route(auth()->user()->dashboardRouteName())" variant="primary" wire:navigate class="shadow-lg shadow-brand-900/40">
+                        <flux:button :href="route(auth()->user()->dashboardRouteName())" variant="primary" wire:navigate data-magnetic class="shadow-lg shadow-brand-900/40">
                             {{ __('Go to your dashboard') }}
                         </flux:button>
                     @else
                         @if (Route::has('register'))
-                            <flux:button :href="route('register')" variant="primary" wire:navigate class="shadow-lg shadow-brand-900/40">
+                            <flux:button :href="route('register')" variant="primary" wire:navigate data-magnetic class="shadow-lg shadow-brand-900/40">
                                 {{ __('Create a free account') }}
                             </flux:button>
                         @endif
@@ -44,15 +44,15 @@
             <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
                 <div class="absolute -inset-4 rounded-[2rem] bg-brand-500/20 blur-2xl" aria-hidden="true"></div>
                 <div class="relative grid grid-cols-12 gap-3 sm:gap-4">
-                    <figure class="col-span-7 overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-2xl shadow-black/40">
+                    <figure data-hero-figure data-parallax="0.05" class="col-span-7 overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-2xl shadow-black/40">
                         <img src="/images/founding/group-7.svg" alt="{{ __('The founding LivePetal IT cohort') }}" class="h-72 w-full object-cover sm:h-96" />
                         <figcaption class="px-4 py-3 text-xs text-zinc-300">{{ __('The founding cohort') }}</figcaption>
                     </figure>
                     <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
-                        <figure class="overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-xl shadow-black/30">
+                        <figure data-hero-figure data-parallax="0.11" class="overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-xl shadow-black/30">
                             <img src="/images/founding/goodnews-teaching.svg" alt="{{ __('Goodnews teaching students') }}" class="h-36 w-full object-cover sm:h-48" />
                         </figure>
-                        <div class="glass-panel p-5 sm:p-6">
+                        <div data-float-card class="glass-panel p-5 sm:p-6">
                             <p class="text-sm font-semibold text-white">{{ __('Peace Olamiposi Folorunso') }}</p>
                             <p class="mt-1 text-sm leading-5 text-zinc-300">{{ __('CEO, Peace Emmie Innovations (PEI) · Founding intern') }}</p>
                         </div>
@@ -62,13 +62,21 @@
         </div>
     </section>
 
+    <div class="lp-marquee border-b border-white/10 bg-zinc-950 py-5 text-zinc-300" aria-label="{{ __('What you will practise') }}">
+        <div class="lp-marquee-track">
+            @foreach (array_merge($skills = ['Web development', 'Mobile apps', 'APIs', 'Databases', 'Testing', 'Portfolio', 'Daily records', 'SIWES report', 'Presentation slides'], $skills) as $skill)
+                <span class="lp-marquee-item" @if ($loop->index >= count($skills)) aria-hidden="true" @endif>{{ __($skill) }}</span>
+            @endforeach
+        </div>
+    </div>
+
     {{-- Honest stats, only when real --}}
     @if (! empty($stats))
         <section class="border-y border-zinc-200 bg-gradient-to-r from-brand-50 via-white to-cyan-50 dark:border-zinc-800 dark:from-brand-950/40 dark:via-zinc-950 dark:to-zinc-950">
             <div class="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
                 @foreach ($stats as $stat)
                     <div class="text-center">
-                        <p class="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $stat['value'] }}</p>
+                        <p data-counter="{{ $stat['value'] }}" class="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $stat['value'] }}</p>
                         <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ $stat['label'] }}</p>
                     </div>
                 @endforeach
@@ -77,11 +85,11 @@
     @endif
 
     {{-- Two tracks --}}
-    <section class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section data-reveal class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <p class="eyebrow">{{ __('Two ways in') }}</p>
         <flux:heading size="2xl" class="mt-4">{{ __('Built for LivePetal students, open to learners') }}</flux:heading>
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
-            <article class="premium-card p-8">
+        <div data-reveal-group class="mt-10 grid gap-6 lg:grid-cols-2">
+            <article data-tilt class="premium-card p-8">
                 <flux:icon name="academic-cap" class="size-8 text-brand-600 dark:text-brand-400" />
                 <h3 class="mt-5 text-xl font-semibold">{{ __('LivePetal IT student') }}</h3>
                 <p class="mt-3 leading-7 text-zinc-600 dark:text-zinc-400">{{ __('Approved students get full access: every course and quiz, a personal six-month skill plan, daily activity records, supervisor verification, report and slide generation, and a public portfolio.') }}</p>
@@ -91,7 +99,7 @@
                     <li>✓ {{ __('Verified projects, skills and certificates') }}</li>
                 </ul>
             </article>
-            <article class="premium-card p-8">
+            <article data-tilt class="premium-card p-8">
                 <flux:icon name="globe-alt" class="size-8 text-brand-600 dark:text-brand-400" />
                 <h3 class="mt-5 text-xl font-semibold">{{ __('External learner') }}</h3>
                 <p class="mt-3 leading-7 text-zinc-600 dark:text-zinc-400">{{ __('Start with free courses, ask questions in the community, and earn a verifiable certificate when you finish. Internship access is approved by the programme team.') }}</p>
@@ -105,11 +113,14 @@
     </section>
 
     {{-- Six-month plan --}}
-    <section id="six-month-plan" class="scroll-mt-24 border-y border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/40">
+    <section data-story id="six-month-plan" class="scroll-mt-24 border-y border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-            <p class="eyebrow">{{ __('The six-month plan') }}</p>
-            <flux:heading size="2xl" class="mt-4">{{ __('One skill journey, month by month') }}</flux:heading>
-            <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="story-head">
+                <p class="eyebrow">{{ __('The six-month plan') }}</p>
+                <flux:heading size="2xl" class="mt-4">{{ __('One skill journey, month by month') }}</flux:heading>
+                <div class="story-rail mt-8 hidden h-24 lg:block" aria-hidden="true"><span class="story-rail-fill"></span></div>
+            </div>
+            <div data-reveal-group class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
                     ['Month 1', 'Foundations', 'Set up tools, learn the workflow, ship something small.'],
                     ['Month 2', 'Core skills', 'Courses and quizzes on your chosen track.'],
@@ -118,7 +129,7 @@
                     ['Month 5', 'Showcase', 'Present progress, verify projects and skills.'],
                     ['Month 6', 'Prove it', 'Compile your report and slides from honest daily records.'],
                 ] as [$month, $title, $body])
-                    <article class="premium-card p-6">
+                    <article data-story-step data-tilt class="premium-card p-6">
                         <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">{{ $month }}</p>
                         <h3 class="mt-3 font-semibold">{{ $title }}</h3>
                         <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ $body }}</p>
@@ -141,9 +152,9 @@
         @if ($featuredCourses->isEmpty())
             <flux:callout icon="academic-cap" class="mt-10">{{ __('Courses are being added. Check back soon.') }}</flux:callout>
         @else
-            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-reveal-group class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($featuredCourses as $course)
-                    <article class="premium-card flex flex-col p-6">
+                    <article data-course-card data-tilt class="premium-card relative flex flex-col overflow-hidden p-6">
                         <div class="flex items-center justify-between gap-3">
                             <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom">{{ $course->level->label() }}</flux:badge>
                             <span class="text-xs text-zinc-500 dark:text-zinc-400">{{ __(':minutes min', ['minutes' => $course->estimated_minutes]) }}</span>
@@ -172,7 +183,7 @@
 
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($founding['people'] ?? [] as $person)
-                    <article class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
+                    <article data-gallery-card data-tilt class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
                         <img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />
                         <div class="p-6">
                             <h3 class="font-semibold text-white">{{ $person['name'] }}</h3>
@@ -186,7 +197,7 @@
                 @endforeach
 
                 @foreach ($founding['products'] ?? [] as $product)
-                    <article class="overflow-hidden rounded-3xl border border-brand-500/30 bg-zinc-900">
+                    <article data-gallery-card data-tilt class="overflow-hidden rounded-3xl border border-brand-500/30 bg-zinc-900">
                         <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />
                         <div class="p-6">
                             <p class="text-xs font-semibold uppercase tracking-wider text-brand-300">{{ __('Product') }}</p>
@@ -200,7 +211,7 @@
 
             <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach (array_slice($founding['gallery'] ?? [], 0, 10) as $photo)
-                    <figure class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
+                    <figure data-gallery-item class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
                         <img src="{{ $photo['image'] }}" alt="{{ $photo['caption'] }}" class="aspect-[3/4] w-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
                         <figcaption class="px-3 py-2 text-[11px] leading-4 text-zinc-400">{{ $photo['caption'] }}</figcaption>
                     </figure>
@@ -231,7 +242,7 @@
             @else
                 <div class="mt-6 space-y-4">
                     @foreach ($communityPosts as $post)
-                        <article class="premium-card p-5">
+                        <article data-tilt class="premium-card p-5">
                             <a href="{{ route('community.show', $post) }}" wire:navigate class="line-clamp-3 text-sm leading-6 hover:text-brand-600 dark:hover:text-brand-400">{{ $post->body }}</a>
                             <p class="mt-3 text-xs text-zinc-500">{{ $post->authorName() }} · {{ $post->created_at->diffForHumans() }}</p>
                         </article>
@@ -246,7 +257,7 @@
             @else
                 <div class="mt-6 space-y-4">
                     @foreach ($latestPosts as $post)
-                        <article class="premium-card p-5">
+                        <article data-tilt class="premium-card p-5">
                             <a href="{{ route('blog.show', $post) }}" wire:navigate class="font-semibold hover:text-brand-600 dark:hover:text-brand-400">{{ $post->title }}</a>
                             <p class="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{{ $post->excerpt ?? Str::limit(strip_tags($post->body), 120) }}</p>
                         </article>

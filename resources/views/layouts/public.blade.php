@@ -19,7 +19,7 @@
                 ];
             @endphp
 
-            <header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl">
+            <header data-site-header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl">
                 <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                     <a href="{{ route('home') }}" wire:navigate class="flex min-w-0 items-center gap-2.5 text-sm font-semibold text-white">
                         <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-900/40">
@@ -65,7 +65,7 @@
                 </nav>
             </header>
 
-            <main class="flex-1">
+            <main data-page-main class="flex-1">
                 {{ $slot }}
             </main>
 
