@@ -157,3 +157,16 @@ test('peace is the sole super admin and only he can change roles', function () {
     expect(fn () => app(ChangeUserRole::class)->execute($peace, $member, UserRole::SuperAdmin))
         ->toThrow(Symfony\Component\HttpKernel\Exception\HttpException::class);
 });
+
+test('student can download compiled report and slides without matric number', function () {
+    $admin = User::factory()->admin()->create();
+    $member = User::factory()->member()->create();
+    app(ApproveApplicant::class)->execute($member, $admin);
+    $member->refresh();
+
+    foreach (['pdf', 'docx', 'pptx'] as $format) {
+        $this->actingAs($member)
+            ->get(route('student.reports.download', $format))
+            ->assertOk();
+    }
+});
