@@ -1,31 +1,44 @@
-# Laravel + Livewire Starter Kit
+# LivePetal Intern
 
-## Introduction
+The internship home for LivePetal IT students: courses and quizzes, a
+six-month skill plan, daily activity records that compile into IT/SIWES
+reports and presentation slides, public portfolios, and a community where
+trainees ask questions and showcase what they build.
 
-Our Laravel + [Livewire](https://livewire.laravel.com) starter kit provides a robust, modern starting point for building Laravel applications with a Livewire frontend.
+Initiated by the founding LivePetal IT cohort, built with PEl.
 
-Livewire is a powerful way of building dynamic, reactive, frontend UIs using just PHP. It's a great fit for teams that primarily use Blade templates and are looking for a simpler alternative to JavaScript-driven SPA frameworks like React and Vue.
+## Stack
 
-This Livewire starter kit utilizes Livewire 4, TypeScript, Tailwind, and the [Flux UI](https://fluxui.dev) component library.
+Laravel 13, Livewire 4, Flux UI, Fortify auth, Tailwind CSS 4, MySQL.
 
-If you are looking for the alternate configurations of this starter kit, they can be found in the following branches:
+## Local setup
 
-- [workos](https://github.com/laravel/livewire-starter-kit/tree/workos) - if WorkOS is selected for authentication
+```bash
+composer setup
+php artisan db:seed
+npm run build
+```
 
-## Official Documentation
+`composer setup` installs dependencies, creates `.env`, generates a fresh
+`APP_KEY`, migrates and builds assets. Seeding loads reference data only;
+demo and known-password accounts are never seeded. To create the first
+administrator, set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` in
+`.env` for one seed run, then remove the password.
 
-Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
+## Tests
 
-## Contributing
+```bash
+composer test
+```
 
-Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Runs Pint, PHPStan and the Pest suite.
 
-All contributions to the Starter Kits from now on should be made through [Maestro](https://github.com/laravel/maestro).
+## Founding cohort showcase
 
-## Code of Conduct
+Names, photos and products for the founding cohort live in
+`config/founding.php`. Add real people only with their consent; empty
+arrays render an honest placeholder.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Deployment
 
-## License
-
-The Laravel + Livewire starter kit is open-sourced software licensed under the MIT license.
+See `DEPLOY_CPANEL.md`. Secrets belong only in the server `.env`.
