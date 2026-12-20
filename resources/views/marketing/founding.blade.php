@@ -1,6 +1,6 @@
 <x-layouts::public :title="__('Founding cohort')">
     @php $founding = config('founding'); @endphp
-    <section data-motion-hero class="relative isolate overflow-hidden bg-zinc-950">
+    <section data-gallery-lightbox data-motion-hero class="relative isolate overflow-hidden bg-zinc-950">
         <div class="hero-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
         <div class="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">{{ __('Founding cohort') }}</p>

@@ -1,6 +1,6 @@
 <x-layouts::public :title="__('SIWES training, honestly documented')">
     {{-- Hero --}}
-    <section data-motion-hero class="relative isolate overflow-hidden bg-zinc-950">
+    <section data-motion-hero data-cinematic class="relative isolate overflow-hidden bg-zinc-950">
         <div class="hero-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
         <div class="hero-orb absolute -left-24 top-8 size-72 rounded-full bg-brand-500/30 blur-3xl" aria-hidden="true"></div>
         <div class="hero-orb-delay absolute -right-20 bottom-0 size-80 rounded-full bg-cyan-400/20 blur-3xl" aria-hidden="true"></div>
@@ -85,9 +85,9 @@
     @endif
 
     {{-- Two tracks --}}
-    <section data-reveal class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section data-reveal="clip" class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <p class="eyebrow">{{ __('Two ways in') }}</p>
-        <flux:heading size="2xl" class="mt-4">{{ __('Built for LivePetal students, open to learners') }}</flux:heading>
+        <h2 data-split class="mt-4 text-3xl font-semibold tracking-tight">{{ __('Built for LivePetal students, open to learners') }}</h2>
         <div data-reveal-group class="mt-10 grid gap-6 lg:grid-cols-2">
             <article data-tilt class="premium-card p-8">
                 <flux:icon name="academic-cap" class="size-8 text-brand-600 dark:text-brand-400" />
@@ -117,10 +117,10 @@
         <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <div class="story-head">
                 <p class="eyebrow">{{ __('The six-month plan') }}</p>
-                <flux:heading size="2xl" class="mt-4">{{ __('One skill journey, month by month') }}</flux:heading>
+                <h2 data-split class="mt-4 text-3xl font-semibold tracking-tight">{{ __('One skill journey, month by month') }}</h2>
                 <div class="story-rail mt-8 hidden h-24 lg:block" aria-hidden="true"><span class="story-rail-fill"></span></div>
             </div>
-            <div data-reveal-group class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-horizontal class="lp-hwrap mt-10"><div class="lp-htrack">
                 @foreach ([
                     ['Month 1', 'Foundations', 'Set up tools, learn the workflow, ship something small.'],
                     ['Month 2', 'Core skills', 'Courses and quizzes on your chosen track.'],
@@ -135,7 +135,7 @@
                         <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ $body }}</p>
                     </article>
                 @endforeach
-            </div>
+            </div></div>
         </div>
     </section>
 
@@ -143,7 +143,7 @@
     <section class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="flex items-end justify-between gap-4">
             <div>
-                <flux:heading size="2xl">{{ __('Start with a course') }}</flux:heading>
+                <h2 data-split class="text-3xl font-semibold tracking-tight">{{ __('Start with a course') }}</h2>
                 <flux:text class="mt-3 block">{{ __('Self-paced, free and built around what an intern actually ships.') }}</flux:text>
             </div>
             <flux:button :href="route('courses.index')" variant="ghost" wire:navigate class="hidden sm:inline-flex">{{ __('View all courses') }}</flux:button>
@@ -175,10 +175,10 @@
     </section>
 
     {{-- Founding cohort --}}
-    <section id="founding-cohort" class="scroll-mt-24 border-y border-zinc-200 bg-zinc-950 py-20 dark:border-zinc-800">
+    <section data-gallery-lightbox id="founding-cohort" class="scroll-mt-24 border-y border-zinc-200 bg-zinc-950 py-20 dark:border-zinc-800">
         <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">{{ __('Founding cohort') }}</p>
-            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white">{{ __('The students who brought this initiative') }}</h2>
+            <h2 data-split class="mt-4 text-3xl font-semibold tracking-tight text-white">{{ __('The students who brought this initiative') }}</h2>
             <p class="mt-3 max-w-2xl text-zinc-300">{{ $founding['credit'] ?? '' }}</p>
 
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
