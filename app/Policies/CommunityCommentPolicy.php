@@ -12,23 +12,26 @@ class CommunityCommentPolicy
         return true;
     }
 
+    /**
+     * Signed-in, active members may reply. Suspended accounts are read-only.
+     */
     public function create(?User $user): bool
     {
-        return $user !== null;
+        return $user !== null && $user->isActive();
     }
 
     public function update(User $user, CommunityComment $comment): bool
     {
-        return $comment->user_id === $user->id || $user->isStaff();
+        return $user->isActive() && ($comment->user_id === $user->id || $user->isStaff());
     }
 
     public function delete(User $user, CommunityComment $comment): bool
     {
-        return $comment->user_id === $user->id || $user->isStaff();
+        return $user->isActive() && ($comment->user_id === $user->id || $user->isStaff());
     }
 
     public function moderate(User $user): bool
     {
-        return $user->isStaff();
+        return $user->isActive() && $user->isStaff();
     }
 }

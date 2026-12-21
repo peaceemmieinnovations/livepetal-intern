@@ -13,11 +13,12 @@ class CommunityPostPolicy
     }
 
     /**
-     * Signed-in members contribute to the community feed.
+     * Signed-in, active members contribute to the community feed.
+     * A suspended account keeps read access only.
      */
     public function create(?User $user): bool
     {
-        return $user !== null;
+        return $user !== null && $user->isActive();
     }
 
     /**
@@ -25,12 +26,12 @@ class CommunityPostPolicy
      */
     public function update(User $user, CommunityPost $post): bool
     {
-        return $post->user_id === $user->id || $user->isStaff();
+        return $user->isActive() && ($post->user_id === $user->id || $user->isStaff());
     }
 
     public function delete(User $user, CommunityPost $post): bool
     {
-        return $post->user_id === $user->id || $user->isStaff();
+        return $user->isActive() && ($post->user_id === $user->id || $user->isStaff());
     }
 
     /**
@@ -38,13 +39,14 @@ class CommunityPostPolicy
      */
     public function solve(User $user, CommunityPost $post): bool
     {
-        return $post->isAnswerable()
+        return $user->isActive()
+            && $post->isAnswerable()
             && ($post->user_id === $user->id || $user->isStaff());
     }
 
     public function unsolve(User $user, CommunityPost $post): bool
     {
-        return $post->user_id === $user->id || $user->isStaff();
+        return $user->isActive() && ($post->user_id === $user->id || $user->isStaff());
     }
 
     /**
@@ -52,6 +54,6 @@ class CommunityPostPolicy
      */
     public function moderate(User $user): bool
     {
-        return $user->isStaff();
+        return $user->isActive() && $user->isStaff();
     }
 }
