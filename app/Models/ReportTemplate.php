@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ReportSectionType;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,9 +20,10 @@ use Illuminate\Support\Collection;
  * @property array<string, mixed>|null $requirements
  * @property bool $is_default
  */
-#[Fillable(['name', 'slug', 'description', 'sections', 'requirements', 'is_default', 'created_by'])]
 class ReportTemplate extends Model
 {
+    protected $fillable = ['name', 'slug', 'description', 'sections', 'requirements', 'is_default', 'created_by'];
+
     /** @use HasFactory<ReportTemplateFactory> */
     use HasFactory;
 

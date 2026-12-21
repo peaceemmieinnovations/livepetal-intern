@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['quiz_id', 'question', 'options', 'correct_option', 'explanation', 'sort_order'])]
 class QuizQuestion extends Model
 {
+    protected $fillable = ['quiz_id', 'question', 'options', 'correct_option', 'explanation', 'sort_order'];
+
     protected function casts(): array
     {
         return ['options' => 'array', 'correct_option' => 'integer', 'sort_order' => 'integer'];

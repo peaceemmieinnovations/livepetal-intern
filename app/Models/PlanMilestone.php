@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['learning_plan_id', 'month_number', 'title', 'focus', 'deliverable', 'due_on', 'completed_at', 'evidence'])]
 class PlanMilestone extends Model
 {
+    protected $fillable = ['learning_plan_id', 'month_number', 'title', 'focus', 'deliverable', 'due_on', 'completed_at', 'evidence'];
+
     protected function casts(): array
     {
         return ['due_on' => 'date', 'completed_at' => 'datetime', 'month_number' => 'integer'];

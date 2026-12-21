@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -22,12 +21,13 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property int $size
  * @property string|null $caption
  */
-#[Fillable([
-    'attachable_type', 'attachable_id', 'disk', 'path', 'original_name',
-    'mime_type', 'size', 'caption', 'sort_order',
-])]
 class Attachment extends Model
 {
+    protected $fillable = [
+        'attachable_type', 'attachable_id', 'disk', 'path', 'original_name',
+        'mime_type', 'size', 'caption', 'sort_order',
+    ];
+
     /** @use HasFactory<AttachmentFactory> */
     use HasFactory;
 

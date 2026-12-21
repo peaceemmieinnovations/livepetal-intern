@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\CommentStatus;
 use App\Enums\ContentStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -25,13 +24,14 @@ use Illuminate\Support\Str;
  * @property int $views_count
  * @property Carbon|null $published_at
  */
-#[Fillable([
-    'blog_category_id', 'author_id', 'title', 'slug', 'excerpt', 'body',
-    'cover_image_path', 'meta_description', 'status', 'is_featured',
-    'reading_minutes', 'published_at',
-])]
 class BlogPost extends Model
 {
+    protected $fillable = [
+        'blog_category_id', 'author_id', 'title', 'slug', 'excerpt', 'body',
+        'cover_image_path', 'meta_description', 'status', 'is_featured',
+        'reading_minutes', 'published_at',
+    ];
+
     /** @use HasFactory<BlogPostFactory> */
     use HasFactory, SoftDeletes;
 

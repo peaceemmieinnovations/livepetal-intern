@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ReportSectionType;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,12 +24,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $is_edited
  * @property int $sort_order
  */
-#[Fillable([
-    'report_version_id', 'type', 'heading', 'subheading', 'body', 'placeholder_note',
-    'is_edited', 'edited_by', 'edited_at', 'sort_order',
-])]
 class ReportSection extends Model
 {
+    protected $fillable = [
+        'report_version_id', 'type', 'heading', 'subheading', 'body', 'placeholder_note',
+        'is_edited', 'edited_by', 'edited_at', 'sort_order',
+    ];
+
     /** @use HasFactory<ReportSectionFactory> */
     use HasFactory;
 

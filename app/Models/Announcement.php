@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,11 +16,12 @@ use Illuminate\Support\Carbon;
  * @property string $status
  * @property Carbon|null $published_at
  */
-#[Fillable([
-    'title', 'body', 'audience', 'cohort_id', 'is_pinned', 'status', 'created_by', 'published_at',
-])]
 class Announcement extends Model
 {
+    protected $fillable = [
+        'title', 'body', 'audience', 'cohort_id', 'is_pinned', 'status', 'created_by', 'published_at',
+    ];
+
     /** @use HasFactory<AnnouncementFactory> */
     use HasFactory;
 

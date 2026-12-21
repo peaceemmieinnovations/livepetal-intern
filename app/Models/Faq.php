@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,9 +14,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $sort_order
  * @property bool $is_published
  */
-#[Fillable(['question', 'answer', 'category', 'sort_order', 'is_published'])]
 class Faq extends Model
 {
+    protected $fillable = ['question', 'answer', 'category', 'sort_order', 'is_published'];
+
     /** @use HasFactory<FaqFactory> */
     use HasFactory;
 

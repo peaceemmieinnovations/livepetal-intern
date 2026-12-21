@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ActivityStatus;
 use App\Enums\Visibility;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -35,14 +34,15 @@ use Illuminate\Support\Carbon;
  * @property string|null $reviewer_note
  * @property Carbon|null $published_at
  */
-#[Fillable([
-    'student_profile_id', 'project_id', 'activity_date', 'title', 'description',
-    'learned', 'challenge', 'resolution', 'reflection', 'technologies',
-    'external_links', 'visibility', 'status', 'reviewed_by', 'reviewed_at',
-    'reviewer_note', 'submitted_at', 'published_at',
-])]
 class ActivityLog extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'project_id', 'activity_date', 'title', 'description',
+        'learned', 'challenge', 'resolution', 'reflection', 'technologies',
+        'external_links', 'visibility', 'status', 'reviewed_by', 'reviewed_at',
+        'reviewer_note', 'submitted_at', 'published_at',
+    ];
+
     /** @use HasFactory<ActivityLogFactory> */
     use HasFactory, SoftDeletes;
 

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -13,9 +12,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property string $slug
  * @property int $sort_order
  */
-#[Fillable(['name', 'slug', 'description', 'sort_order'])]
 class BlogCategory extends Model
 {
+    protected $fillable = ['name', 'slug', 'description', 'sort_order'];
+
     /** @use HasFactory<BlogCategoryFactory> */
     use HasFactory;
 

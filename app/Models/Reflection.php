@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\Visibility;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,12 +21,13 @@ use Illuminate\Support\Carbon;
  * @property string $title
  * @property Visibility $visibility
  */
-#[Fillable([
-    'student_profile_id', 'project_id', 'skill_id', 'reflection_date', 'title',
-    'learned', 'challenge', 'resolution', 'improvements', 'body', 'visibility',
-])]
 class Reflection extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'project_id', 'skill_id', 'reflection_date', 'title',
+        'learned', 'challenge', 'resolution', 'improvements', 'body', 'visibility',
+    ];
+
     /** @use HasFactory<ReflectionFactory> */
     use HasFactory, SoftDeletes;
 

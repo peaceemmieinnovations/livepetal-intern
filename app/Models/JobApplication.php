@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ApplicationStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,13 +21,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $applicant_email
  * @property ApplicationStatus $status
  */
-#[Fillable([
-    'job_posting_id', 'user_id', 'document_id', 'applicant_name', 'applicant_email',
-    'applicant_phone', 'portfolio_url', 'linkedin_url', 'cover_note', 'status',
-    'internal_notes', 'reviewed_by', 'reviewed_at',
-])]
 class JobApplication extends Model
 {
+    protected $fillable = [
+        'job_posting_id', 'user_id', 'document_id', 'applicant_name', 'applicant_email',
+        'applicant_phone', 'portfolio_url', 'linkedin_url', 'cover_note', 'status',
+        'internal_notes', 'reviewed_by', 'reviewed_at',
+    ];
+
     /** @use HasFactory<JobApplicationFactory> */
     use HasFactory;
 

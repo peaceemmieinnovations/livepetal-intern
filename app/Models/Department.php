@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,9 +17,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $is_active
  * @property-read Institution $institution
  */
-#[Fillable(['institution_id', 'name', 'slug', 'code', 'is_active'])]
 class Department extends Model
 {
+    protected $fillable = ['institution_id', 'name', 'slug', 'code', 'is_active'];
+
     /** @use HasFactory<DepartmentFactory> */
     use HasFactory;
 

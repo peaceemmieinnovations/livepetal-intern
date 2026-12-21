@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ReportStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -23,13 +22,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|null $current_version_id
  * @property-read ReportVersion|null $currentVersion
  */
-#[Fillable([
-    'student_profile_id', 'cohort_id', 'report_template_id', 'title', 'status',
-    'current_version', 'current_version_id', 'submitted_at', 'approved_at',
-    'approved_by', 'finalized_at', 'finalized_by',
-])]
 class Report extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'cohort_id', 'report_template_id', 'title', 'status',
+        'current_version', 'current_version_id', 'submitted_at', 'approved_at',
+        'approved_by', 'finalized_at', 'finalized_by',
+    ];
+
     /** @use HasFactory<ReportFactory> */
     use HasFactory, SoftDeletes;
 

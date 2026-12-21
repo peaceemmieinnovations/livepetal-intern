@@ -4,17 +4,17 @@ namespace App\Models;
 
 use App\Enums\SkillLevel;
 use App\Models\Concerns\ResetsVerificationOnEdit;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'student_profile_id', 'skill_id', 'level', 'first_practiced_on', 'last_practiced_on',
-    'evidence', 'is_verified', 'verified_by', 'verified_at', 'project_id',
-])]
 class StudentSkill extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'skill_id', 'level', 'first_practiced_on', 'last_practiced_on',
+        'evidence', 'is_verified', 'verified_by', 'verified_at', 'project_id',
+    ];
+
     use HasFactory, ResetsVerificationOnEdit;
 
     protected function casts(): array
