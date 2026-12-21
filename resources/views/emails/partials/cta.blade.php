@@ -1,0 +1,1 @@
+@if(!empty($actionUrl))<p style="margin:26px 0"><a href="{{ $actionUrl }}" style="display:inline-block;background:linear-gradient(135deg,#a3e635,#059669);color:#052e16;text-decoration:none;font-weight:900;padding:15px 24px;border-radius:999px">{{ $actionLabel ?? 'Open LivePetal Intern' }} →</a></p>@endif

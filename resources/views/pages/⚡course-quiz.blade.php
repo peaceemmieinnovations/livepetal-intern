@@ -2,6 +2,7 @@
 
 use App\Models\Course;
 use App\Models\QuizAttempt;
+use App\Services\EmailAutomation;
 use Livewire\Component;
 
 new class extends Component
@@ -47,7 +48,7 @@ new class extends Component
         }
         $total = $questions->count();
         $passed = $total > 0 && ($score / $total * 100) >= $quiz->pass_percentage;
-        QuizAttempt::query()->create([
+        $attempt = QuizAttempt::query()->create([
             'quiz_id' => $quiz->id,
             'user_id' => auth()->id(),
             'answers' => $this->answers,
@@ -55,6 +56,7 @@ new class extends Component
             'total' => $total,
             'passed' => $passed,
         ]);
+        app(EmailAutomation::class)->quizResult($attempt);
         $this->lastScore = $score;
         $this->lastTotal = $total;
         $this->lastPassed = $passed;

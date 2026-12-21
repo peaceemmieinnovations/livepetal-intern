@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use App\Concerns\PasswordValidationRules;
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Services\EmailAutomation;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
@@ -31,7 +32,7 @@ class CreateNewUser implements CreatesNewUsers
             'application_note' => ['nullable', 'string', 'max:600'],
         ])->validate();
 
-        return User::create([
+        $user = User::create([
             'name' => $input['name'],
             'email' => Str::lower(trim($input['email'])),
             'password' => $input['password'],
@@ -39,5 +40,9 @@ class CreateNewUser implements CreatesNewUsers
             'role' => UserRole::Member->value,
             'applied_at' => now(),
         ]);
+
+        app(EmailAutomation::class)->welcome($user);
+
+        return $user;
     }
 }

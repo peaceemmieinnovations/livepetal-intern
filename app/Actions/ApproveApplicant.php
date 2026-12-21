@@ -7,6 +7,7 @@ use App\Models\Cohort;
 use App\Models\Placement;
 use App\Models\StudentProfile;
 use App\Models\User;
+use App\Services\EmailAutomation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -22,7 +23,7 @@ class ApproveApplicant
     {
         abort_unless($applicant->isAwaitingApproval(), 422);
 
-        return DB::transaction(function () use ($applicant, $reviewer, $cohortId, $supervisorId): User {
+        $approved = DB::transaction(function () use ($applicant, $reviewer, $cohortId, $supervisorId): User {
             $cohort = $this->resolveCohort($cohortId, $reviewer);
             $supervisor = $this->resolveSupervisor($supervisorId);
 
@@ -59,6 +60,13 @@ class ApproveApplicant
 
             return $applicant->refresh();
         });
+
+        app(EmailAutomation::class)->supervisorApproval(
+            $approved,
+            $approved->placement?->supervisor,
+        );
+
+        return $approved;
     }
 
     private function resolveCohort(?int $cohortId, User $reviewer): Cohort

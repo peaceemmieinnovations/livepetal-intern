@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Models\CourseCertificate;
 use App\Models\CourseEnrollment;
+use App\Services\EmailAutomation;
 use RuntimeException;
 
 /**
@@ -33,11 +34,15 @@ class IssueCourseCertificate
             throw new RuntimeException('Cannot issue a certificate without a recipient.');
         }
 
-        return CourseCertificate::query()->create([
+        $certificate = CourseCertificate::query()->create([
             'course_id' => $enrollment->course_id,
             'user_id' => $user->id,
             'recipient_name' => $user->name,
             'issued_at' => now(),
         ]);
+
+        app(EmailAutomation::class)->certificate($certificate);
+
+        return $certificate;
     }
 }

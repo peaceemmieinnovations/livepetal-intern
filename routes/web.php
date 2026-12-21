@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ReportDownloadController;
 use App\Http\Controllers\ReportPrintController;
 use App\Http\Controllers\SlidesController;
@@ -34,6 +35,15 @@ Route::view('products', 'marketing.products')->name('products.index');
 Route::view('services', 'marketing.services')->name('services.index');
 Route::view('hire', 'marketing.hire')->name('hire');
 Route::view('founding-cohort', 'marketing.founding')->name('founding.index');
+
+Route::post('newsletter/subscribe', [NewsletterController::class, 'subscribe'])
+    ->middleware('throttle:10,1')->name('newsletter.subscribe');
+Route::get('newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])
+    ->name('newsletter.unsubscribe');
+Route::post('newsletter/unsubscribe/{token}', [NewsletterController::class, 'confirmUnsubscribe'])
+    ->name('newsletter.unsubscribe.confirm');
+Route::post('settings/email-preferences', [NewsletterController::class, 'updatePreferences'])
+    ->middleware('auth')->name('settings.email-preferences');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function (Request $request) {
@@ -105,6 +115,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('admin/manage', 'pages::admin-manage')
         ->middleware('role:admin,super_admin')
         ->name('admin.manage');
+
+    Route::livewire('admin/newsletter', 'pages::admin-newsletter')
+        ->middleware('role:admin,super_admin')
+        ->name('admin.newsletter');
 });
 
 require __DIR__.'/settings.php';
