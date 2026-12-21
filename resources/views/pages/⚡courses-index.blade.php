@@ -74,7 +74,7 @@ new class extends Component
 };
 ?>
 
-<div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<div class="lp-academy mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <header data-reveal class="lp-course-hero px-6 py-12 sm:px-10">
         <span class="lp-eyebrow-v3">{{ __('LivePetal Academy') }}</span>
         <h1 data-hero-title class="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">{{ __('Learn it. Build it. Prove it.') }}</h1>
@@ -87,6 +87,16 @@ new class extends Component
         </div>
     </header>
 
+    <section data-reveal class="mt-8" aria-label="{{ __('Beginner to pro learning path') }}">
+        <p class="eyebrow">{{ __('Beginner to pro') }}</p>
+        <h2 class="mt-2 text-2xl font-extrabold">{{ __('One clear path. Real proof at every step.') }}</h2>
+        <div class="lp-path-rail">
+            @foreach ([[__('Start'), __('Pick a track and learn the foundations in plain language.')], [__('Practice'), __('Worked examples, exercises and diagrams in every lesson.')], [__('Build'), __('Capstone projects you can show in your portfolio.')], [__('Prove'), __('Pass the quiz and earn a verifiable certificate.')]] as $i => $step)
+                <article class="lp-path-step"><b>{{ $i + 1 }}</b><h3 class="mt-3 font-extrabold">{{ $step[0] }}</h3><p class="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ $step[1] }}</p></article>
+            @endforeach
+        </div>
+    </section>
+
     @if ($resume?->course)
         <section data-reveal class="mt-6 flex flex-col gap-4 rounded-3xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/40 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -98,7 +108,7 @@ new class extends Component
         </section>
     @endif
 
-    <section class="mt-8 rounded-3xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 sm:p-5" aria-label="{{ __('Course filters') }}">
+    <section class="lp-filter-bar mt-8 rounded-3xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 sm:p-5" aria-label="{{ __('Course filters') }}">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
             <flux:input wire:model.live.debounce.300ms="search" icon="magnifying-glass" placeholder="{{ __('Search title, skill or track…') }}" class="lg:max-w-sm" />
             <div class="flex flex-wrap gap-2" role="group" aria-label="{{ __('Level') }}">
