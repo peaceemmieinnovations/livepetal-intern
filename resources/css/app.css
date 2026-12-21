@@ -222,8 +222,8 @@ select:focus[data-flux-control] {
         linear-gradient(160deg,#07271b 0%,#04120d 52%,#0a1f16 100%); color:var(--lp-ivory); }
     .lp-hero-v3::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:overlay;
         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    .lp-hero-title-v3 { font-size:clamp(3.4rem,9vw,7.5rem); line-height:.9; letter-spacing:-.045em; font-weight:800; }
-    .lp-hero-title-v3 .lp-line { display:block; }
+    .lp-hero-title-v3 { font-size:clamp(2.5rem,12.5vw,7.5rem); line-height:.95; letter-spacing:-.045em; font-weight:800; word-break:normal; overflow-wrap:normal; hyphens:none; }
+    .lp-hero-title-v3 .lp-line { display:block; white-space:nowrap; word-break:normal; overflow-wrap:normal; hyphens:none; }
     .lp-grad-lime { background:linear-gradient(95deg,#ecfccb,#a3e635 38%,#34d399 72%,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent; }
     .lp-grad-petal { background:linear-gradient(95deg,#fff1f2,#fb7185 45%,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent; }
     .lp-eyebrow-v3 { display:inline-flex; align-items:center; gap:.6rem; padding:.45rem .9rem; border-radius:999px; border:1px solid rgb(163 230 53/.4); background:rgb(163 230 53/.1); color:#d9f99d; font-size:.78rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
@@ -239,7 +239,7 @@ select:focus[data-flux-control] {
     .lp-scroll-cue::after { content:"↓"; animation:lp-bob 1.8s ease-in-out infinite; color:var(--lp-gold); }
     @keyframes lp-bob { 50% { transform:translateY(5px); } }
     .lp-hero-v3 :focus-visible { outline:3px solid var(--lp-lime); outline-offset:3px; }
-    @media (max-width:767px){ .lp-hero-title-v3{font-size:clamp(3rem,15vw,4.6rem)} .lp-arch{border-radius:7rem 7rem 1.5rem 1.5rem} }
+    @media (max-width:767px){ .lp-hero-title-v3{font-size:clamp(2.5rem,12.5vw,4.2rem)} .lp-arch{border-radius:7rem 7rem 1.5rem 1.5rem} }
     @media (prefers-reduced-motion:reduce){ .lp-spin-badge,.lp-eyebrow-v3::before,.lp-scroll-cue::after{animation:none!important} }
 }
 
