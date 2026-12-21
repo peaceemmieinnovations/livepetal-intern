@@ -55,11 +55,23 @@ new class extends Component
         ])->save();
     }
 
+    public function acceptAnswer(int $commentId): void
+    {
+        $this->authorize('solve', $this->post);
+        abort_unless($this->post->isAnswerable(), 422);
+        DB::transaction(function () use ($commentId): void {
+            $comment = $this->post->visibleComments()->whereKey($commentId)->firstOrFail();
+            $this->post->comments()->update(['is_accepted' => false, 'accepted_at' => null]);
+            $comment->forceFill(['is_accepted' => true, 'accepted_at' => now()])->save();
+            $this->post->forceFill(['is_solved' => true, 'solved_by' => $this->post->user_id, 'solved_at' => now()])->save();
+        });
+    }
+
     public function markUnsolved(): void
     {
         $this->authorize('unsolve', $this->post);
 
-        $this->post->forceFill(['is_solved' => false, 'solved_by' => null, 'solved_at' => null])->save();
+        $this->post->comments()->update(['is_accepted' => false, 'accepted_at' => null]); $this->post->forceFill(['is_solved' => false, 'solved_by' => null, 'solved_at' => null])->save();
     }
 
     public function addComment(): void
@@ -97,7 +109,7 @@ new class extends Component
         $comments = $this->post->visibleComments()
             ->with(['author', 'replies' => fn ($query) => $query->visible()->with('author')])
             ->whereNull('parent_id')
-            ->orderBy('created_at')
+            ->orderByDesc('is_accepted')->orderBy('created_at')
             ->get();
 
         return $this->view([
@@ -190,7 +202,7 @@ new class extends Component
                             <span class="font-semibold text-zinc-700 dark:text-zinc-200">{{ $comment->author->name }}</span>
                             · {{ $comment->created_at->diffForHumans() }}
                         </div>
-                        <p class="mt-2 text-sm leading-6 text-zinc-700 dark:text-zinc-200">{{ $comment->body }}</p>
+                        <p class="mt-2 text-sm leading-6 text-zinc-700 dark:text-zinc-200">{{ $comment->body }}</p>@if($comment->is_accepted)<flux:badge color="emerald" class="mt-3">✓ Accepted answer</flux:badge>@endif @can('solve', $post)<flux:button wire:click="acceptAnswer({{ $comment->id }})" variant="ghost" size="xs" class="mt-2">Accept answer</flux:button>@endcan
 
                         @auth
                             <flux:button

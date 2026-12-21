@@ -15,10 +15,11 @@ Still to do, in order:
 3. Confirm founding cohort names/roles beyond Peace and Goodnews, with
    consent, in `config/founding.php`.
 4. Seed quiz questions per course in Admin → Manage, then publish.
-5. Written LivePetal permission for name/logo/photos/certificates and
-   any paid hybrid internship before public/paid launch.
-6. Payments (Paystack/Flutterwave) and entitlements for external paid
-   internship, only after permission and pricing decisions.
-7. Community chat/DM after moderation tooling; report PDF/DOCX export.
+5. Written LivePetal permission for name/logo/photos/certificates.
+6. Free giving-back model only: no monetization/payment suggestion;
+   organisation decides any future charging itself.
+7. Community chat/DM only after moderation tooling.
 8. Deploy: backup, migrate, seed reference data, build assets, verify
-   home/courses/community/blog/login/register and logs.
+   home/courses/community/stories/products/hire/login/register and logs.
+9. Hand backend operation to named LivePetal organisation admins
+   (see HANDOVER.md); Peace remains sole super admin.

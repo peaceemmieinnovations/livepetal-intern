@@ -1,15 +1,19 @@
 <?php
 
 use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ReportDownloadController;
+use App\Http\Controllers\ShowcaseController;
 use App\Http\Controllers\ReportPrintController;
 use App\Http\Controllers\SlidesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('auth/google', [GoogleAuthController::class, 'redirect'])->middleware('guest')->name('auth.google');
+Route::get('auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('guest')->name('auth.google.callback');
 
 Route::livewire('courses', 'pages::courses-index')->name('courses.index');
 Route::livewire('courses/{course}', 'pages::courses-show')->name('courses.show');
@@ -31,9 +35,11 @@ Route::livewire('blog/{post}', 'pages::blog-show')->name('blog.show');
 Route::livewire('students/{username}', 'pages::public-portfolio')->name('students.show');
 Route::livewire('students/{username}', 'pages::public-portfolio')->name('public.students.show');
 
-Route::view('products', 'marketing.products')->name('products.index');
+Route::get('products', [ShowcaseController::class, 'products'])->name('products.index');
+Route::get('stories', [ShowcaseController::class, 'stories'])->name('stories.index');
+Route::get('opportunities', [ShowcaseController::class, 'opportunities'])->name('opportunities.index');
 Route::view('services', 'marketing.services')->name('services.index');
-Route::view('hire', 'marketing.hire')->name('hire');
+Route::get('hire', [ShowcaseController::class, 'hire'])->name('hire');
 Route::view('founding-cohort', 'marketing.founding')->name('founding.index');
 
 Route::post('newsletter/subscribe', [NewsletterController::class, 'subscribe'])
@@ -83,6 +89,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('student/skills', 'pages::student-skills')
         ->middleware(['role:student', 'intern'])
         ->name('student.skills');
+
+    Route::livewire('student/stories', 'pages::student-stories')
+        ->middleware(['role:student', 'intern'])
+        ->name('student.stories');
 
     Route::livewire('student/portfolio', 'pages::student-portfolio')
         ->middleware(['role:student', 'intern'])

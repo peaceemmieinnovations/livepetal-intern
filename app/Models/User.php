@@ -51,7 +51,7 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'name', 'email', 'password',
-    'username', 'avatar_path', 'status', 'role',
+    'username', 'avatar_path', 'status', 'role', 'google_id',
     'onboarding_completed_at', 'applied_at', 'application_note', 'decision_note',
     'approved_at', 'approved_by', 'rejected_at', 'rejected_by', 'last_seen_at',
 ])]

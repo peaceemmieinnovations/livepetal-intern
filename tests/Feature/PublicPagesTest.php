@@ -98,11 +98,11 @@ test('a draft article is not routed to the public', function () {
 test('a guest can open the products page and the hire page', function () {
     $this->get(route('products.index'))
         ->assertOk()
-        ->assertSee(__('Thoughtful tools for work that matters.'));
+        ->assertSee('Products and student work.');
 
     $this->get(route('hire'))
         ->assertOk()
-        ->assertSee(__('Bring practical builders onto your team.'));
+        ->assertSee('Hire proven LivePetal talent.');
 });
 
 test('a guest can open the services page', function () {

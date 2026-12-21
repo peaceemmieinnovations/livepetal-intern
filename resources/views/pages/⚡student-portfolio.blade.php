@@ -23,6 +23,9 @@ new class extends Component
     public bool $show_email;
 
     public bool $show_location;
+    public bool $hire_available;
+    public string $hire_headline = '';
+    public string $hire_preference = '';
 
     public function mount(): void
     {
@@ -37,6 +40,9 @@ new class extends Component
         $this->show_links = (bool) $profile->show_links;
         $this->show_email = (bool) $profile->show_email;
         $this->show_location = (bool) $profile->show_location;
+        $this->hire_available = (bool) $profile->hire_available;
+        $this->hire_headline = (string) $profile->hire_headline;
+        $this->hire_preference = (string) $profile->hire_preference;
     }
 
     public function save(): void
@@ -51,6 +57,9 @@ new class extends Component
             'show_links' => $this->show_links,
             'show_email' => $this->show_email,
             'show_location' => $this->show_location,
+            'hire_available' => $this->hire_available,
+            'hire_headline' => $this->hire_headline ?: null,
+            'hire_preference' => $this->hire_preference ?: null,
         ]);
 
         $this->dispatch('toast-show', heading: __('Portfolio settings saved'), text: $this->is_public ? __('Your profile is now public at the link below.') : __('Your profile is hidden.'), variant: 'success');
@@ -120,6 +129,7 @@ new class extends Component
             @endforeach
         </div>
 
+        <div class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30"><div class="flex items-center justify-between gap-4"><div><p class="font-semibold">Hire-me listing</p><p class="text-sm text-zinc-500">Opt in to appear on the public hire page. Portfolio must also be public.</p></div><flux:switch wire:model="hire_available" /></div><div class="mt-4 grid gap-4 md:grid-cols-2"><flux:input wire:model="hire_headline" label="Hire headline" placeholder="Laravel developer · SIWES graduate" /><flux:input wire:model="hire_preference" label="Work preference" placeholder="Remote / Akure / Hybrid" /></div></div>
         <flux:button wire:click="save" wire:loading.attr="disabled" variant="primary" class="mt-5">
             {{ __('Save portfolio settings') }}
         </flux:button>

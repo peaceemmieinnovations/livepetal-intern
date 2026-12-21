@@ -1,0 +1,7 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration{public function up():void{
+Schema::create('student_experiences',function(Blueprint $t){$t->id();$t->foreignId('student_profile_id')->constrained()->cascadeOnDelete();$t->string('title');$t->text('summary');$t->text('lessons')->nullable();$t->string('video_url')->nullable();$t->string('poster_url')->nullable();$t->string('status')->default('pending')->index();$t->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();$t->timestamp('reviewed_at')->nullable();$t->timestamp('published_at')->nullable();$t->timestamps();});
+Schema::table('student_profiles',function(Blueprint $t){$t->boolean('hire_available')->default(false)->index();$t->string('hire_headline')->nullable();$t->string('hire_preference')->nullable();$t->boolean('show_experience')->default(true);});
+Schema::table('community_comments',function(Blueprint $t){$t->boolean('is_accepted')->default(false)->index();$t->timestamp('accepted_at')->nullable();});
+}public function down():void{Schema::table('community_comments',fn(Blueprint $t)=>$t->dropColumn(['is_accepted','accepted_at']));Schema::table('student_profiles',fn(Blueprint $t)=>$t->dropColumn(['hire_available','hire_headline','hire_preference','show_experience']));Schema::dropIfExists('student_experiences');}};

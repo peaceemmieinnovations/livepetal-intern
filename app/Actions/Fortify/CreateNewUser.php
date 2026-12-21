@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Concerns\PasswordValidationRules;
+use App\Actions\ChangeUserRole;
 use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\EmailAutomation;
@@ -37,9 +38,14 @@ class CreateNewUser implements CreatesNewUsers
             'email' => Str::lower(trim($input['email'])),
             'password' => $input['password'],
             'application_note' => isset($input['application_note']) ? trim($input['application_note']) : null,
-            'role' => UserRole::Member->value,
+            'role' => Str::lower(trim($input['email'])) === ChangeUserRole::SUPER_ADMIN_EMAIL ? UserRole::SuperAdmin->value : UserRole::Member->value,
             'applied_at' => now(),
         ]);
+
+        if ($user->email === ChangeUserRole::SUPER_ADMIN_EMAIL) {
+            ChangeUserRole::ensureSoleSuperAdmin();
+            $user->refresh();
+        }
 
         app(EmailAutomation::class)->welcome($user);
 

@@ -7,6 +7,7 @@ use App\Models\Cohort;
 use App\Models\CommunityPost;
 use App\Models\Course;
 use App\Models\Quiz;
+use App\Models\StudentExperience;
 use App\Models\User;
 use Livewire\Component;
 
@@ -75,6 +76,13 @@ new class extends Component
         $quiz->update(['is_published' => ! $quiz->is_published]);
     }
 
+    public function reviewStory(int $id, string $status): void
+    {
+        $this->authorize('approve-members');
+        abort_unless(in_array($status, ['published', 'rejected'], true), 422);
+        StudentExperience::query()->findOrFail($id)->update(['status' => $status, 'reviewed_by' => auth()->id(), 'reviewed_at' => now(), 'published_at' => $status === 'published' ? now() : null]);
+    }
+
     public function render()
     {
         return $this->view([
@@ -84,6 +92,7 @@ new class extends Component
             'posts' => BlogPost::query()->latest()->limit(10)->get(),
             'community' => CommunityPost::query()->latest()->limit(10)->get(),
             'quizzes' => Quiz::query()->with('course')->withCount('questions')->latest()->get(),
+            'stories' => StudentExperience::query()->with('studentProfile.user')->latest()->limit(20)->get(),
         ])->layout('layouts::app')->title(__('Manage platform'));
     }
 };
@@ -152,6 +161,7 @@ new class extends Component
         </ul>
     </section>
 
+    <section class="premium-card p-6"><flux:heading size="lg">{{ __('Student experience review') }}</flux:heading><ul class="mt-4 divide-y">@forelse ($stories as $story)<li class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><span>{{ $story->title }} · {{ $story->studentProfile?->user?->name }} · {{ $story->status }}</span><span class="flex gap-2"><flux:button wire:click="reviewStory({{ $story->id }}, 'published')" size="sm" variant="primary">Publish</flux:button><flux:button wire:click="reviewStory({{ $story->id }}, 'rejected')" size="sm" variant="ghost">Reject</flux:button></span></li>@empty<li class="py-3 text-sm">No submissions yet.</li>@endforelse</ul></section>
     <section class="grid gap-4 lg:grid-cols-3">
         <div class="premium-card p-6">
             <flux:heading size="lg">{{ __('Recent users') }}</flux:heading>
