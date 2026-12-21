@@ -108,12 +108,25 @@
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{{ __('Contact') }}</p>
                         <ul class="mt-4 space-y-3 text-sm">
-                            <li><a href="mailto:peaceemmieinnovations@gmail.com" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">peaceemmieinnovations@gmail.com</a></li>
+                            <li><a href="mailto:hello@livepetalintern.com.ng" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">hello@livepetalintern.com.ng</a></li>
+                            <li><a href="mailto:support@livepetalintern.com.ng" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">support@livepetalintern.com.ng</a></li>
+                            <li><a href="mailto:careers@livepetalintern.com.ng" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">careers@livepetalintern.com.ng</a></li>
                             <li><a href="{{ route('login') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Sign in') }}</a></li>
                         </ul>
                     </div>
                 </div>
 
+                <div class="border-t border-zinc-200 px-4 py-8 sm:px-6 lg:px-8 dark:border-zinc-800">
+                    <div class="mx-auto grid w-full max-w-7xl items-center gap-5 lg:grid-cols-2">
+                        <div><p class="text-lg font-extrabold">{{ __('Get LivePetal in your inbox') }}</p>
+                        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ __('Course drops, cohort stories and practical IT growth. Unsubscribe anytime.') }}</p></div>
+                        <form method="POST" action="{{ route('newsletter.subscribe') }}" class="flex flex-col gap-3 sm:flex-row">@csrf
+                            <input type="email" name="email" required placeholder="you@example.com" class="min-w-0 flex-1 rounded-full border border-zinc-300 bg-white px-5 py-3 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                            <button class="rounded-full bg-brand-600 px-6 py-3 text-sm font-bold text-white hover:bg-brand-500">{{ __('Subscribe') }}</button>
+                        </form>
+                        @if(session('newsletter-status'))<p class="text-sm font-semibold text-brand-500">{{ session('newsletter-status') }}</p>@endif
+                    </div>
+                </div>
                 <div class="border-t border-zinc-200 dark:border-zinc-800">
                     <div class="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-zinc-400">
                         <p>&copy; {{ date('Y') }} LivePetal Intern. {{ __('Learn it. Build it. Prove it.') }}</p>

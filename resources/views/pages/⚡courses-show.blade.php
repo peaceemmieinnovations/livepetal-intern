@@ -3,6 +3,7 @@
 use App\Actions\CompleteCourseModule;
 use App\Enums\ContentStatus;
 use App\Models\Course;
+use App\Services\EmailAutomation;
 use Livewire\Component;
 
 new class extends Component
@@ -23,12 +24,13 @@ new class extends Component
         }
         $this->authorize('enroll', $this->course);
         if ($this->course->enrollmentFor(auth()->user()) === null) {
-            auth()->user()->courseEnrollments()->create([
+            $enrollment = auth()->user()->courseEnrollments()->create([
                 'course_id' => $this->course->id,
                 'enrolled_at' => now(),
                 'started_at' => now(),
                 'progress_percent' => 0,
             ]);
+            app(EmailAutomation::class)->courseEnrolled($enrollment);
         }
     }
 

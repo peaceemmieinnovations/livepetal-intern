@@ -1,6 +1,7 @@
 <?php
 
 use App\Concerns\ProfileValidationRules;
+use App\Models\EmailPreference;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
@@ -14,6 +15,11 @@ new #[Title('Profile settings')] class extends Component {
 
     public string $name = '';
     public string $email = '';
+    public bool $courseUpdates = true;
+    public bool $quizResults = true;
+    public bool $certificates = true;
+    public bool $weeklyDigest = true;
+    public bool $newsletter = true;
 
     /**
      * Mount the component.
@@ -22,6 +28,24 @@ new #[Title('Profile settings')] class extends Component {
     {
         $this->name = Auth::user()->name;
         $this->email = Auth::user()->email;
+        $preference = EmailPreference::forUser(Auth::user());
+        $this->courseUpdates = $preference->course_updates;
+        $this->quizResults = $preference->quiz_results;
+        $this->certificates = $preference->certificates;
+        $this->weeklyDigest = $preference->weekly_digest;
+        $this->newsletter = $preference->newsletter;
+    }
+
+    public function updateEmailPreferences(): void
+    {
+        EmailPreference::forUser(Auth::user())->update([
+            'course_updates' => $this->courseUpdates,
+            'quiz_results' => $this->quizResults,
+            'certificates' => $this->certificates,
+            'weekly_digest' => $this->weeklyDigest,
+            'newsletter' => $this->newsletter,
+        ]);
+        Flux::toast(variant: 'success', text: __('Email preferences updated.'));
     }
 
     /**
@@ -115,6 +139,15 @@ new #[Title('Profile settings')] class extends Component {
                 </div>
 
             </div>
+        </form>
+
+        <form wire:submit="updateEmailPreferences" class="my-8 w-full space-y-4">
+            <flux:heading level="3">{{ __('Email preferences') }}</flux:heading>
+            <flux:text>{{ __('Choose optional updates. Verification, password and approval emails always send.') }}</flux:text>
+            @foreach ([['courseUpdates', __('Course enrolment and progress')], ['quizResults', __('Quiz results')], ['certificates', __('Certificates')], ['weeklyDigest', __('Weekly digest')], ['newsletter', __('Newsletter')]] as [$field, $label])
+                <label class="flex items-center gap-3 text-sm"><input type="checkbox" wire:model="{{ $field }}" class="size-4 accent-emerald-600"> {{ $label }}</label>
+            @endforeach
+            <flux:button variant="primary" type="submit">{{ __('Save email preferences') }}</flux:button>
         </form>
 
         @if ($this->showDeleteUser)

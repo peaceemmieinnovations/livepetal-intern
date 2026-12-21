@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Models\CourseEnrollment;
 use App\Models\CourseModule;
+use App\Services\EmailAutomation;
 
 /**
  * Marks a module finished for one enrolment, recomputes progress and issues the
@@ -29,6 +30,8 @@ class CompleteCourseModule
 
         $enrollment->recalculateProgress();
         $enrollment->refresh();
+
+        app(EmailAutomation::class)->courseProgress($enrollment);
 
         if ($enrollment->isComplete()) {
             app(IssueCourseCertificate::class)->execute($enrollment);
