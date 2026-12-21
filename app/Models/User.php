@@ -94,6 +94,16 @@ class User extends Authenticatable implements MustVerifyEmail
         $this->notify(new ResetPasswordNotification($token));
     }
 
+    public function emailPreference(): HasOne
+    {
+        return $this->hasOne(EmailPreference::class);
+    }
+
+    public function newsletterSubscriber(): HasOne
+    {
+        return $this->hasOne(NewsletterSubscriber::class);
+    }
+
     public function studentProfile(): HasOne
     {
         return $this->hasOne(StudentProfile::class);
