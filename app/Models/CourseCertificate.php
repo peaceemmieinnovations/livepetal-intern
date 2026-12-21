@@ -33,13 +33,20 @@ class CourseCertificate extends Model
         });
     }
 
+    /**
+     * Random serial, not count()+1: counting races under concurrent
+     * issuance (two learners finishing together pick the same next
+     * number) and reuses numbers after deletions. The unique index on
+     * serial_number remains the backstop; the issuer retries on the
+     * rare collision.
+     */
     public static function generateSerialNumber(): string
     {
         do {
             $serial = sprintf(
                 'LIVEPETAL-%s-%s',
                 now()->format('Y'),
-                str_pad((string) (static::query()->count() + 1), 4, '0', STR_PAD_LEFT),
+                strtoupper(Str::random(6)),
             );
         } while (static::query()->where('serial_number', $serial)->exists());
 
