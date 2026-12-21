@@ -126,7 +126,7 @@
                 <div class="border-t border-zinc-200 dark:border-zinc-800">
                     <div class="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-zinc-400">
                         <p>&copy; {{ date('Y') }} LivePetal Intern. {{ __('Learn it. Build it. Prove it.') }}</p>
-                        <p>{{ __('Built with PEl for honest trainee documentation.') }}</p>
+                        <p class="flex flex-wrap gap-x-4 gap-y-2"><a href="{{ route('privacy') }}" wire:navigate class="hover:text-brand-600">{{ __('Privacy Policy') }}</a><a href="{{ route('terms') }}" wire:navigate class="hover:text-brand-600">{{ __('Terms of Use') }}</a><span>{{ __('Built with PEl for honest trainee documentation.') }}</span></p>
                     </div>
                 </div>
             </footer>
