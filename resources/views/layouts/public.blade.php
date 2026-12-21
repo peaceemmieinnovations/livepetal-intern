@@ -11,58 +11,52 @@
                 $publicNav = [
                     ['label' => __('Courses'), 'route' => 'courses.index'],
                     ['label' => __('Community'), 'route' => 'community.index'],
-                    ['label' => __('Insights'), 'route' => 'blog.index'],
-                    ['label' => __('Founding cohort'), 'route' => 'founding.index'],
                     ['label' => __('Products'), 'route' => 'products.index'],
                     ['label' => __('Stories'), 'route' => 'stories.index'],
-                    ['label' => __('Opportunities'), 'route' => 'opportunities.index'],
-                    ['label' => __('Services'), 'route' => 'services.index'],
                     ['label' => __('Hire an Expert'), 'route' => 'hire'],
                 ];
+                $moreNav = [
+                    ['label' => __('Founding cohort'), 'route' => 'founding.index'],
+                    ['label' => __('Insights'), 'route' => 'blog.index'],
+                    ['label' => __('Opportunities'), 'route' => 'opportunities.index'],
+                    ['label' => __('Services'), 'route' => 'services.index'],
+                ];
+                $navItems = collect($publicNav)->filter(fn (array $item): bool => Route::has($item['route']));
+                $moreItems = collect($moreNav)->filter(fn (array $item): bool => Route::has($item['route']));
             @endphp
 
-            <header data-site-header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl">
-                <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
-                    <a href="{{ route('home') }}" wire:navigate class="flex shrink-0 items-center gap-2 text-[13px] font-bold tracking-tight text-white sm:gap-2.5 sm:text-sm">
-                        <span class="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-brand-600 text-white shadow-lg shadow-brand-900/40 sm:size-9 sm:rounded-xl">
-                            <x-app-logo-icon class="size-5 fill-current sm:size-6" />
-                        </span>
-                        <span class="whitespace-nowrap">LivePetal <span class="text-brand-400">Intern</span></span>
+            <header data-site-header class="lp-header">
+                <div class="lp-header-inner">
+                    <a href="{{ route('home') }}" wire:navigate class="lp-brand" aria-label="LivePetal Intern home">
+                        <span class="lp-brand-mark"><x-app-logo-icon class="size-6 fill-current" /></span>
+                        <span class="whitespace-nowrap">LivePetal <span class="text-brand-400">Intern</span><small>{{ __('Learn · Build · Prove') }}</small></span>
                     </a>
 
-                    <nav class="hidden items-center gap-6 text-sm font-medium text-zinc-300 lg:flex">
-                        @foreach (collect($publicNav)->filter(fn (array $item): bool => Route::has($item['route'])) as $item)
-                            <a href="{{ route($item['route']) }}" wire:navigate
-                               class="{{ request()->routeIs($item['route']) ? 'text-brand-400' : 'transition hover:text-white' }}">
-                                {{ $item['label'] }}
-                            </a>
+                    <nav class="lp-nav" aria-label="Primary">
+                        @foreach ($navItems as $item)
+                            <a href="{{ route($item['route']) }}" wire:navigate class="{{ request()->routeIs($item['route']) ? 'is-current' : '' }}">{{ $item['label'] }}</a>
                         @endforeach
                     </nav>
 
-                    <div class="flex shrink-0 items-center gap-2">
+                    <div class="lp-actions">
                         @auth
-                            <flux:button :href="route(auth()->user()->dashboardRouteName())" variant="primary" size="sm" wire:navigate>
-                                {{ __('Dashboard') }}
-                            </flux:button>
+                            <a href="{{ route(auth()->user()->dashboardRouteName()) }}" wire:navigate class="lp-btn lp-btn-primary">{{ __('Dashboard') }}</a>
                         @else
-                            <a href="{{ route('login') }}" wire:navigate class="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:px-3 sm:text-sm">
-                                {{ __('Sign in') }}
-                            </a>
+                            <a href="{{ route('login') }}" wire:navigate class="lp-btn lp-btn-ghost">{{ __('Sign in') }}</a>
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" wire:navigate class="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-600 px-2.5 text-[13px] font-semibold text-white shadow-lg shadow-brand-900/40 transition hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:px-3.5 sm:text-sm">
-                                    {{ __('Create account') }}
-                                </a>
+                                <a href="{{ route('register') }}" wire:navigate class="lp-btn lp-btn-primary">{{ __('Create account') }}</a>
                             @endif
                         @endauth
+                        <button type="button" class="lp-menu-btn" aria-label="{{ __('Open menu') }}" aria-expanded="false" aria-controls="lp-mobile-menu"
+                                onclick="const m=document.getElementById('lp-mobile-menu');const open=m.classList.toggle('is-open');this.setAttribute('aria-expanded',open)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                        </button>
                     </div>
                 </div>
 
-                <nav aria-label="Primary" class="flex snap-x items-center gap-1 overflow-x-auto overscroll-x-contain border-t border-white/10 px-3 py-1.5 text-sm font-medium text-zinc-200 [mask-image:linear-gradient(to_right,black_92%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
-                    @foreach (collect($publicNav)->filter(fn (array $item): bool => Route::has($item['route'])) as $item)
-                        <a href="{{ route($item['route']) }}" wire:navigate
-                           class="shrink-0 snap-start whitespace-nowrap rounded-full px-2.5 py-1.5 transition {{ request()->routeIs($item['route']) ? 'bg-brand-600/20 text-brand-300' : 'hover:bg-white/10 hover:text-white' }}">
-                            {{ $item['label'] }}
-                        </a>
+                <nav id="lp-mobile-menu" class="lp-mobile-menu" aria-label="Mobile">
+                    @foreach ($navItems->concat($moreItems) as $item)
+                        <a href="{{ route($item['route']) }}" wire:navigate class="{{ request()->routeIs($item['route']) ? 'is-current' : '' }}">{{ $item['label'] }}<span aria-hidden="true">→</span></a>
                     @endforeach
                 </nav>
             </header>

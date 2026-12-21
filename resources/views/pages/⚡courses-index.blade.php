@@ -141,7 +141,7 @@ new class extends Component
         <div data-reveal-group class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($courses as $course)
                 @php($enrollment = $enrollments->get($course->id))
-                <article data-course-card data-tilt class="relative flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                <article data-course-card class="lp-course-card relative flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
                     <div class="lp-course-cover p-5" data-initial="{{ strtoupper(substr($course->title, 0, 1)) }}">
                         <div class="relative z-10 flex flex-wrap gap-2">
                             <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-emerald-900">{{ $course->level->label() }}</span>
@@ -155,7 +155,7 @@ new class extends Component
                         <dl class="mt-5 grid grid-cols-3 gap-2 text-center text-xs">
                             <div class="rounded-2xl bg-zinc-50 p-2 dark:bg-zinc-800"><dt class="text-zinc-500">{{ __('Lessons') }}</dt><dd class="font-extrabold">{{ $course->module_count ?? 0 }}</dd></div>
                             <div class="rounded-2xl bg-zinc-50 p-2 dark:bg-zinc-800"><dt class="text-zinc-500">{{ __('Time') }}</dt><dd class="font-extrabold">{{ $course->estimated_minutes }}m</dd></div>
-                            <div class="rounded-2xl bg-zinc-50 p-2 dark:bg-zinc-800"><dt class="text-zinc-500">{{ __('Quiz') }}</dt><dd class="font-extrabold">{{ ($course->quizzes_count ?? 0) > 0 ? __('Yes') : __('—') }}</dd></div>
+                            <div class="rounded-2xl bg-zinc-50 p-2 dark:bg-zinc-800"><dt class="text-zinc-500">{{ __('Quizzes') }}</dt><dd class="font-extrabold">{{ $course->quizzes_count ?? 0 }}</dd></div>
                         </dl>
                         @if ($enrollment)
                             <div data-progress="{{ $enrollment->progress_percent }}" class="lp-progress mt-5 h-2 rounded-full bg-zinc-100 dark:bg-zinc-800" role="progressbar" aria-valuenow="{{ $enrollment->progress_percent }}" aria-valuemin="0" aria-valuemax="100"><span></span></div>

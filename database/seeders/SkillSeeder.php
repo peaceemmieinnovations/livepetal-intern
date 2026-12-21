@@ -16,7 +16,7 @@ class SkillSeeder extends Seeder
      */
     private const SKILLS = [
         'backend' => ['PHP', 'Laravel', 'REST API Design', 'Queue & Jobs', 'Testing with PHPUnit'],
-        'frontend' => ['JavaScript', 'TypeScript', 'Vue.js', 'Livewire', 'Tailwind CSS'],
+        'frontend' => ['HTML & CSS', 'JavaScript', 'TypeScript', 'Vue.js', 'Livewire', 'Tailwind CSS'],
         'database' => ['MySQL', 'Database Design', 'Query Optimisation'],
         'devops' => ['Git', 'Docker', 'Linux', 'CI/CD'],
         'design' => ['Figma', 'UI Design', 'Accessibility'],

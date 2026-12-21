@@ -138,7 +138,7 @@ new class extends Component
                             </summary>
                             <div class="lp-acc-body px-5 pb-5 pl-[4.25rem]">
                                 @if ($module->content)
-                                    <div class="max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-400">{!! nl2br(e($module->content)) !!}</div>
+                                    <div class="lp-lesson-body max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-400">{{ $module->content }}</div>
                                 @endif
                                 <div class="mt-4">
                                     @if ($done)

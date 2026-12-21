@@ -3,7 +3,7 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
+    <body class="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 lg:pb-0">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
@@ -22,15 +22,6 @@
                 </span>
             </div>
 
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
@@ -91,6 +82,14 @@
         </flux:header>
 
         {{ $slot }}
+
+        <nav class="lp-bottom-nav" aria-label="App">
+            <a href="{{ route(auth()->user()->dashboardRouteName()) }}" wire:navigate class="{{ request()->routeIs(auth()->user()->dashboardRouteName()) ? 'is-current' : '' }}"><span aria-hidden="true">⌂</span>{{ __('Home') }}</a>
+            <a href="{{ route('courses.index') }}" wire:navigate class="{{ request()->routeIs('courses.*') ? 'is-current' : '' }}"><span aria-hidden="true">🎓</span>{{ __('Courses') }}</a>
+            <a href="{{ route('community.index') }}" wire:navigate class="{{ request()->routeIs('community.*') ? 'is-current' : '' }}"><span aria-hidden="true">💬</span>{{ __('Community') }}</a>
+            <a href="{{ route('home') }}" wire:navigate><span aria-hidden="true">✦</span>{{ __('Site') }}</a>
+        </nav>
+
 
         @persist('toast')
             <flux:toast.group>
