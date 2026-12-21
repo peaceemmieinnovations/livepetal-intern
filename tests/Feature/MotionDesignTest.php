@@ -21,7 +21,8 @@ test('founding page exposes gallery motion hooks', function () {
 test('courses page exposes course card motion hooks', function () {
     $this->get(route('courses.index'))
         ->assertOk()
-        ->assertSee('Free courses');
+        ->assertSee('Learn it. Build it. Prove it.')
+        ->assertSee('lp-course-hero', false);
 });
 
 test('home exposes cinematic v2 motion hooks', function () {

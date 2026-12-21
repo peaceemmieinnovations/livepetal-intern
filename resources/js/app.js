@@ -238,3 +238,15 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
         });
     });
 }
+
+// Course quiz answered-progress (progressive enhancement)
+document.addEventListener('change', (e) => {
+  const form = e.target.closest?.('[data-quiz-form]');
+  if (!form) return;
+  const total = Number(form.dataset.quizTotal || 0);
+  const answered = new Set([...form.querySelectorAll('input[type=radio]:checked')].map(i => i.name)).size;
+  const bar = form.querySelector('[data-quiz-bar]');
+  const label = form.querySelector('[data-quiz-label]');
+  if (bar && total) bar.style.width = Math.round(answered / total * 100) + '%';
+  if (label) label.textContent = answered + ' of ' + total + ' answered';
+});

@@ -12,7 +12,6 @@ new class extends Component
     public function mount(Course $course): void
     {
         abort_unless($course->status === ContentStatus::Published, 404);
-
         $this->course = $course->load(['skill', 'author']);
     }
 
@@ -20,12 +19,9 @@ new class extends Component
     {
         if (! auth()->check()) {
             $this->redirect(route('login'));
-
             return;
         }
-
         $this->authorize('enroll', $this->course);
-
         if ($this->course->enrollmentFor(auth()->user()) === null) {
             auth()->user()->courseEnrollments()->create([
                 'course_id' => $this->course->id,
@@ -42,14 +38,10 @@ new class extends Component
             $this->redirect(route('login'));
             return;
         }
-
         $enrollment = $this->course->enrollmentFor(auth()->user());
         abort_unless($enrollment !== null, 403);
-
         $this->authorize('complete', $enrollment);
-
         $module = $this->course->publishedModules()->findOrFail($moduleId);
-
         app(CompleteCourseModule::class)->execute($module, $enrollment);
     }
 
@@ -57,125 +49,189 @@ new class extends Component
     {
         $user = auth()->user();
         $enrollment = $user ? $this->course->enrollmentFor($user) : null;
+        $modules = $this->course->publishedModules()->get();
+        $nextModule = $enrollment
+            ? $modules->first(fn ($module) => ! $module->isCompletedBy($enrollment))
+            : $modules->first();
+        $quiz = $this->course->quizzes()->published()->withCount('questions')->first();
+        $quizUnlocked = $enrollment && $modules->isNotEmpty() && $nextModule === null;
 
         return $this->view([
             'course' => $this->course,
             'user' => $user,
             'enrollment' => $enrollment,
-            'modules' => $this->course->publishedModules()->get(),
+            'modules' => $modules,
+            'nextModule' => $nextModule,
+            'quiz' => $quiz,
+            'quizUnlocked' => $quizUnlocked,
             'certificate' => $enrollment?->certificate(),
+            'related' => Course::query()->published()->whereKeyNot($this->course->id)
+                ->when($this->course->category_id, fn ($q) => $q->where('category_id', $this->course->category_id))
+                ->withCount(['modules as module_count' => fn ($q) => $q->where('is_published', true)])
+                ->latest('published_at')->take(3)->get(),
         ])->layout('layouts::public')->title($this->course->title);
     }
 };
 ?>
 
-<div class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+<div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <flux:breadcrumbs class="mb-6">
         <flux:breadcrumbs.item :href="route('courses.index')" wire:navigate>{{ __('Courses') }}</flux:breadcrumbs.item>
         <flux:breadcrumbs.item :href="route('courses.show', $course)" wire:navigate>{{ $course->title }}</flux:breadcrumbs.item>
     </flux:breadcrumbs>
 
-    <header class="max-w-3xl">
-        <div class="flex flex-wrap items-center gap-2">
-            <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom">
-                {{ $course->level->label() }}
-            </flux:badge>
-            <flux:badge variant="subtle" size="sm" inset="top bottom">
-                {{ __(':minutes min', ['minutes' => $course->estimated_minutes]) }}
-            </flux:badge>
-            @if ($course->skill)
-                <flux:badge variant="subtle" size="sm" inset="top bottom">
-                    {{ $course->skill->name }}
-                </flux:badge>
-            @endif
-        </div>
-
-        <flux:heading size="2xl" class="mt-4">{{ $course->title }}</flux:heading>
-        <flux:text class="mt-3 block">{{ $course->summary }}</flux:text>
-
-        @if ($course->description && $course->description !== $course->summary)
-            <p class="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ $course->description }}</p>
-        @endif
-    </header>
-
-    @if ($enrollment && $enrollment->isComplete())
-        <flux:callout variant="success" icon="check-circle" class="mt-6 items-start">
-            <flux:heading>{{ __('Course completed') }}</flux:heading>
-            <flux:callout.text>
-                {{ __('You finished every module. Your certificate is ready — it is signed and verifiable against the serial number.') }}
-            </flux:callout.text>
-        </flux:callout>
-    @endif
-
-    <section class="mt-8">
-        <div class="flex items-center justify-between gap-4">
-            <flux:heading size="lg">{{ __('Modules') }}</flux:heading>
-            @if ($enrollment)
-                <div class="flex w-36 items-center gap-2">
-                    <div class="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-                        <div class="h-full rounded-full bg-brand-500" style="width: {{ min($enrollment->progress_percent, 100) }}%"></div>
-                    </div>
-                    <span class="text-xs text-zinc-500 dark:text-zinc-400">{{ $enrollment->progress_percent }}%</span>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div class="min-w-0">
+            <header data-reveal class="lp-course-hero px-6 py-10 sm:px-9">
+                <div class="flex flex-wrap gap-2">
+                    <span class="rounded-full bg-lime-300 px-3 py-1 text-xs font-extrabold text-emerald-950">{{ $course->level->label() }}</span>
+                    <span class="lp-chip">{{ $course->skill?->name ?? __('General track') }}</span>
+                    <span class="lp-chip"><b>{{ $course->estimated_minutes }}m</b> {{ __('self-paced') }}</span>
                 </div>
-            @endif
-        </div>
+                <h1 data-hero-title class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ $course->title }}</h1>
+                <p class="mt-4 max-w-2xl leading-7 text-emerald-50/85">{{ $course->summary }}</p>
+                <p class="mt-5 text-sm text-emerald-100/80">{{ __('Instructor') }}: <strong class="text-white">{{ $course->author?->name ?? __('LivePetal Intern team') }}</strong></p>
+            </header>
 
-        <div class="mt-4 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-            @foreach ($modules as $index => $module)
-                <div class="flex items-start justify-between gap-4 border-b border-zinc-100 px-5 py-4 last:border-0 dark:border-zinc-800">
-                    <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                            <span class="font-semibold text-zinc-700 dark:text-zinc-200">{{ __('Module :n', ['n' => $index + 1]) }}</span>
-                            <span>·</span>
-                            <span>{{ $module->content_type->label() }}</span>
-                            <span>·</span>
-                            <span>{{ __(':minutes min', ['minutes' => $module->duration_minutes]) }}</span>
-                        </div>
-                        <h3 class="mt-1 text-sm font-semibold text-zinc-800 dark:text-zinc-100">{{ $module->title }}</h3>
-                        @if ($module->content)
-                            <div class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400 [&:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-4">
-                                {!! nl2br(e($module->content)) !!}
+            @if ($course->description && $course->description !== $course->summary)
+                <section data-reveal class="mt-8">
+                    <h2 class="text-2xl font-extrabold">{{ __('About this course') }}</h2>
+                    <p class="mt-3 leading-7 text-zinc-600 dark:text-zinc-400">{{ $course->description }}</p>
+                </section>
+            @endif
+
+            <section data-reveal class="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 dark:border-emerald-900 dark:bg-emerald-950/30">
+                <h2 class="text-2xl font-extrabold">{{ __("What you'll learn") }}</h2>
+                <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+                    @forelse ($modules->take(8) as $module)
+                        <li class="flex gap-3 text-sm leading-6"><span class="lp-step-dot shrink-0 {{ $module->isCompletedBy($enrollment) ? 'is-done' : '' }}">{{ $module->isCompletedBy($enrollment) ? '✓' : $loop->iteration }}</span><span>{{ $module->title }}</span></li>
+                    @empty
+                        <li class="text-sm text-zinc-500">{{ __('Lessons are being prepared.') }}</li>
+                    @endforelse
+                </ul>
+            </section>
+
+            <section class="mt-10" aria-label="{{ __('Curriculum') }}">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <p class="eyebrow">{{ __('Curriculum') }}</p>
+                        <h2 class="mt-2 text-2xl font-extrabold">{{ __(':count lessons · :minutes minutes', ['count' => $modules->count(), 'minutes' => $modules->sum('duration_minutes')]) }}</h2>
+                    </div>
+                    @if ($enrollment)
+                        <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300">{{ __(':percent% complete', ['percent' => $enrollment->progress_percent]) }}</p>
+                    @endif
+                </div>
+
+                <div class="lp-accordion mt-5 overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                    @foreach ($modules as $index => $module)
+                        @php($done = $module->isCompletedBy($enrollment))
+                        <details @if ($nextModule?->id === $module->id) open @endif>
+                            <summary class="flex items-center gap-4 px-5 py-4 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/30">
+                                <span class="lp-step-dot shrink-0 {{ $done ? 'is-done' : '' }}">{{ $done ? '✓' : $index + 1 }}</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate font-bold">{{ $module->title }}</span>
+                                    <span class="text-xs text-zinc-500">{{ $module->content_type->label() }} · {{ $module->duration_minutes }}m @if ($nextModule?->id === $module->id && $enrollment) · <strong class="text-emerald-700 dark:text-emerald-300">{{ __('Up next') }}</strong> @endif</span>
+                                </span>
+                                <span class="lp-chev" aria-hidden="true">⌄</span>
+                            </summary>
+                            <div class="lp-acc-body px-5 pb-5 pl-[4.25rem]">
+                                @if ($module->content)
+                                    <div class="max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-400">{!! nl2br(e($module->content)) !!}</div>
+                                @endif
+                                <div class="mt-4">
+                                    @if ($done)
+                                        <flux:badge variant="success" inset="top bottom">{{ __('Completed') }}</flux:badge>
+                                    @elseif ($enrollment)
+                                        <flux:button wire:click="completeModule({{ $module->id }})" size="sm" variant="primary">{{ __('Mark lesson complete') }}</flux:button>
+                                    @else
+                                        <flux:button wire:click="enroll" size="sm">{{ $user ? __('Enrol to track progress') : __('Sign in to enrol free') }}</flux:button>
+                                    @endif
+                                </div>
                             </div>
-                        @endif
-                    </div>
+                        </details>
+                    @endforeach
+                </div>
+            </section>
 
-                    <div class="shrink-0">
-                        @if ($module->isCompletedBy($enrollment))
-                            <flux:badge variant="success" inset="top bottom">
-                                {{ __('Done') }}
-                            </flux:badge>
-                        @elseif ($enrollment)
-                            <flux:button
-                                wire:click="completeModule({{ $module->id }})"
-                                size="sm"
-                            >
-                                {{ __('Mark complete') }}
-                            </flux:button>
+            <section data-reveal class="mt-10 rounded-3xl border border-zinc-200 p-6 dark:border-zinc-800">
+                <h2 class="text-2xl font-extrabold">{{ __('Certificate path') }}</h2>
+                <ol class="mt-6 grid gap-4 sm:grid-cols-3">
+                    <li class="flex gap-3"><span class="lp-step-dot {{ $enrollment ? 'is-done' : '' }}">1</span><span class="text-sm"><strong class="block">{{ __('Finish lessons') }}</strong>{{ __('Complete every module.') }}</span></li>
+                    <li class="flex gap-3"><span class="lp-step-dot {{ $quizUnlocked ? 'is-done' : '' }}">2</span><span class="text-sm"><strong class="block">{{ __('Pass the quiz') }}</strong>{{ $quiz ? __(':count questions · :percent% pass mark', ['count' => $quiz->questions_count, 'percent' => $quiz->pass_percentage]) : __('Quiz coming soon.') }}</span></li>
+                    <li class="flex gap-3"><span class="lp-step-dot {{ $certificate ? 'is-done' : '' }}">3</span><span class="text-sm"><strong class="block">{{ __('Share proof') }}</strong>{{ __('Verifiable certificate + portfolio.') }}</span></li>
+                </ol>
+                @if ($certificate)
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <flux:button variant="primary" :href="route('certificates.download', $certificate->uuid)">{{ __('Download certificate') }}</flux:button>
+                        <flux:button :href="route('certificates.verify', $certificate->uuid)">{{ __('Verify :serial', ['serial' => $certificate->serial_number]) }}</flux:button>
+                    </div>
+                @endif
+            </section>
+
+            @if ($related->isNotEmpty())
+                <section class="mt-12">
+                    <h2 class="text-2xl font-extrabold">{{ __('Keep learning') }}</h2>
+                    <div data-reveal-group class="mt-5 grid gap-4 sm:grid-cols-3">
+                        @foreach ($related as $item)
+                            <a href="{{ route('courses.show', $item) }}" wire:navigate data-tilt class="rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                                <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">{{ $item->level->label() }} · {{ $item->estimated_minutes }}m</p>
+                                <h3 class="mt-2 font-extrabold">{{ $item->title }}</h3>
+                                <p class="mt-2 line-clamp-2 text-sm text-zinc-500">{{ $item->summary }}</p>
+                            </a>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+        </div>
+
+        <aside class="lg:pt-0">
+            <div class="lp-sticky-card overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl shadow-emerald-950/5 dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="lp-course-cover p-6" data-initial="{{ strtoupper(substr($course->title, 0, 1)) }}">
+                    <div class="relative z-10 flex items-center gap-4">
+                        @if ($enrollment)
+                            <div class="lp-ring" style="--p:{{ min($enrollment->progress_percent, 100) }}"><span>{{ $enrollment->progress_percent }}%</span></div>
                         @endif
+                        <div class="text-white">
+                            <p class="text-3xl font-black">{{ __('Free') }}</p>
+                            <p class="text-sm text-emerald-50/85">{{ __('Full access · no card') }}</p>
+                        </div>
                     </div>
                 </div>
-            @endforeach
-        </div>
+                <div class="p-6">
+                    @if ($enrollment?->isComplete())
+                        <flux:callout variant="success" icon="check-circle">{{ __('Course completed — certificate ready.') }}</flux:callout>
+                    @elseif ($enrollment && $nextModule)
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">{{ __('Resume') }}</p>
+                        <p class="mt-1 font-bold">{{ $nextModule->title }}</p>
+                        <div data-progress="{{ $enrollment->progress_percent }}" class="lp-progress mt-4 h-2 rounded-full bg-zinc-100 dark:bg-zinc-800" role="progressbar" aria-valuenow="{{ $enrollment->progress_percent }}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+                    @endif
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-            @if ($enrollment)
-                <flux:button variant="primary" :href="route('courses.index')" wire:navigate>
-                    {{ __('Browse more courses') }}
-                </flux:button>
-            @else
-                <flux:button variant="primary" wire:click="enroll">
-                    {{ $user ? __('Start this course') : __('Sign in to start this course') }}
-                </flux:button>
-                @if (! $user)
-                    <flux:text>{{ __('Or continue browsing the catalogue as a guest — enrolling is free.') }}</flux:text>
-                @endif
-            @endif
+                    <div class="mt-5 grid gap-3">
+                        @if (! $enrollment)
+                            <flux:button variant="primary" wire:click="enroll" class="justify-center" data-magnetic>{{ $user ? __('Enrol free now') : __('Sign in to enrol free') }}</flux:button>
+                        @elseif ($quiz && $quizUnlocked)
+                            <flux:button variant="primary" :href="route('courses.quiz', $course)" wire:navigate class="justify-center" data-magnetic>{{ __('Take the quiz') }}</flux:button>
+                        @elseif ($quiz)
+                            <flux:button disabled class="justify-center">{{ __('Quiz unlocks after lessons') }}</flux:button>
+                        @endif
+                        <flux:button :href="route('courses.index')" wire:navigate class="justify-center">{{ __('Browse all courses') }}</flux:button>
+                    </div>
 
-            @if ($certificate)
-                <flux:badge variant="success" inset="top bottom">
-                    {{ __('Certificate :serial', ['serial' => $certificate->serial_number]) }}
-                </flux:badge>
-            @endif
-        </div>
-    </section>
+                    <ul class="mt-6 space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+                        <li>✓ {{ __(':count lessons', ['count' => $modules->count()]) }} · {{ $course->estimated_minutes }}m</li>
+                        <li>✓ {{ $quiz ? __('Quiz · :percent% pass mark', ['percent' => $quiz->pass_percentage]) : __('Quiz coming soon') }}</li>
+                        <li>✓ {{ __('Progress saved automatically') }}</li>
+                        <li>✓ {{ __('Verifiable certificate path') }}</li>
+                        <li>✓ {{ __('Mobile friendly · learn anywhere') }}</li>
+                    </ul>
+
+                    <div class="mt-6 rounded-3xl bg-emerald-50 p-4 text-sm dark:bg-emerald-950/40">
+                        <strong>{{ __('Built by the founding cohort.') }}</strong>
+                        <p class="mt-1 text-zinc-600 dark:text-zinc-400">{{ __('Peace, Goodnews and their LivePetal IT set built this for the students coming after them.') }}</p>
+                        <a href="{{ route('founding.index') }}" wire:navigate class="mt-2 inline-block font-bold text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-300">{{ __('See their story →') }}</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
 </div>
