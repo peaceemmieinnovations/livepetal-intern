@@ -6,7 +6,6 @@ use App\Enums\CommentStatus;
 use App\Enums\CommunityPostType;
 use App\Enums\Visibility;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -108,8 +107,7 @@ class CommunityPost extends Model
      * @param  Builder<CommunityPost>  $query
      * @return Builder<CommunityPost>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', CommentStatus::Published->value);
     }
@@ -118,8 +116,7 @@ class CommunityPost extends Model
      * @param  Builder<CommunityPost>  $query
      * @return Builder<CommunityPost>
      */
-    #[Scope]
-    public function ranked(Builder $query): Builder
+    public function scopeRanked(Builder $query): Builder
     {
         return $query->orderByDesc('is_pinned')->orderByDesc('likes_count')->orderByDesc('created_at');
     }
@@ -131,8 +128,7 @@ class CommunityPost extends Model
      * @param  Builder<CommunityPost>  $query
      * @return Builder<CommunityPost>
      */
-    #[Scope]
-    public function problems(Builder $query): Builder
+    public function scopeProblems(Builder $query): Builder
     {
         return $query->published()
             ->whereIn('post_type', CommunityPostType::answerable())
@@ -144,8 +140,7 @@ class CommunityPost extends Model
      * @param  Builder<CommunityPost>  $query
      * @return Builder<CommunityPost>
      */
-    #[Scope]
-    public function unsolved(Builder $query): Builder
+    public function scopeUnsolved(Builder $query): Builder
     {
         return $query->where('is_solved', false);
     }

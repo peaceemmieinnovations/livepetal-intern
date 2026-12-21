@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\ContentStatus;
 use App\Enums\CourseLevel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -115,8 +114,7 @@ class Course extends Model
         return $this->certificates()->where('user_id', $user->id)->first();
     }
 
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', ContentStatus::Published->value)
             ->whereNotNull('published_at');

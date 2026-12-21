@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\CommentStatus;
 use App\Enums\ContentStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -116,8 +115,7 @@ class BlogPost extends Model
      * @param  Builder<BlogPost>  $query
      * @return Builder<BlogPost>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', ContentStatus::Published->value)
             ->whereNotNull('published_at')

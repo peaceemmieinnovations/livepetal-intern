@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ApplicationStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -65,8 +64,7 @@ class JobApplication extends Model
      * @param  Builder<JobApplication>  $query
      * @return Builder<JobApplication>
      */
-    #[Scope]
-    public function active(Builder $query): Builder
+    public function scopeActive(Builder $query): Builder
     {
         return $query->whereNotIn('status', [
             ApplicationStatus::Rejected->value,
@@ -78,8 +76,7 @@ class JobApplication extends Model
      * @param  Builder<JobApplication>  $query
      * @return Builder<JobApplication>
      */
-    #[Scope]
-    public function submittedBy(Builder $query, string $email): Builder
+    public function scopeSubmittedBy(Builder $query, string $email): Builder
     {
         return $query->where('applicant_email', $email);
     }

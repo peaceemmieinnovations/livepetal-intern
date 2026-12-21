@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -49,8 +48,7 @@ class AuditLog extends Model
      * @param  Builder<AuditLog>  $query
      * @return Builder<AuditLog>
      */
-    #[Scope]
-    public function forAction(Builder $query, string $action): Builder
+    public function scopeForAction(Builder $query, string $action): Builder
     {
         return $query->where('action', $action);
     }
@@ -59,8 +57,7 @@ class AuditLog extends Model
      * @param  Builder<AuditLog>  $query
      * @return Builder<AuditLog>
      */
-    #[Scope]
-    public function forTarget(Builder $query, Model $target): Builder
+    public function scopeForTarget(Builder $query, Model $target): Builder
     {
         return $query->where('target_type', $target->getMorphClass())
             ->where('target_id', $target->getKey());

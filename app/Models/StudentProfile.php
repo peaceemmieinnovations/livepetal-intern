@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -143,14 +142,12 @@ class StudentProfile extends Model
         return $this->hasMany(LearningPlan::class);
     }
 
-    #[Scope]
-    public function approved(Builder $query): Builder
+    public function scopeApproved(Builder $query): Builder
     {
         return $query->whereNotNull('approved_at');
     }
 
-    #[Scope]
-    public function publicProfiles(Builder $query): Builder
+    public function scopePublicProfiles(Builder $query): Builder
     {
         return $query->where('is_public', true)->whereNotNull('approved_at');
     }
