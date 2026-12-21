@@ -16,9 +16,11 @@ return [
     'people' => [
         ['name' => 'Abel', 'role' => 'CEO, abconnect · Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
         ['name' => 'Timmy', 'role' => 'Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
-        ['name' => 'Marvelous', 'role' => 'Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
-        ['name' => 'Goodnews', 'role' => 'Mobile App Developer · Founding intern', 'photo' => '/images/founding/goodnews-1.svg', 'photo_alt' => '/images/founding/goodnews-2.svg', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member building mobile experiences and teaching fellow trainees.'],
-        ['name' => 'Kenny', 'role' => 'Co-Founder, Linkpals · Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
+        ['name' => 'Marvellous', 'role' => 'Salem.Edu · Founding intern', 'photo' => '/images/founding/marvellous.svg', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member presenting Salem.Edu, a structured learning platform for students.'],
+        ['name' => 'Goodnews', 'role' => 'Mobile App Developer · Founding intern', 'photo' => '/images/founding/goodnews.svg', 'photo_alt' => '/images/founding/goodnews-1.svg', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member building mobile experiences and teaching fellow trainees.'],
+        ['name' => 'Kenny', 'role' => 'Co-Founder, Linkpals · Founding intern', 'photo' => '/images/founding/kenny.svg', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
+        ['name' => 'Heskay', 'role' => 'Frontend Developer · Founding intern', 'photo' => '/images/founding/heskay.svg', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member building frontend experiences and presenting his portfolio work.'],
+        ['name' => 'Messianic Pen', 'role' => 'Founding intern', 'photo' => '/images/founding/messianic-pen.svg', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
         ['name' => 'Peace Olamiposi Folorunso', 'role' => 'CEO, Peace Emmie Innovations (PEI) · Founding intern', 'photo' => '/images/founding/peace-1.svg', 'photo_alt' => '/images/founding/peace-2.svg', 'email' => 'peaceemmieinnovations@gmail.com', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
     ],
     'gallery' => [
@@ -44,6 +46,10 @@ return [
         ['image' => '/images/founding/abconnect.svg', 'caption' => 'abconnect presentation'],
         ['image' => '/images/founding/making-world.svg', 'caption' => 'Making The World presentation'],
         ['image' => '/images/founding/heekoy.svg', 'caption' => 'Heekoy frontend portfolio'],
+        ['image' => '/images/founding/heskay.svg', 'caption' => 'Heskay presenting his frontend portfolio — founding cohort'],
+        ['image' => '/images/founding/marvellous.svg', 'caption' => 'Marvellous presenting Salem.Edu — founding cohort'],
+        ['image' => '/images/founding/messianic-pen.svg', 'caption' => 'Messianic Pen at work — founding cohort'],
+        ['image' => '/images/founding/goodnews.svg', 'caption' => 'Goodnews — founding cohort'],
         ['image' => '/images/founding/full-cohort.svg', 'caption' => 'The full founding cohort'],
     ],
     'video' => [
@@ -57,7 +63,7 @@ return [
             'summary' => 'Product presented by the founding cohort during their LivePetal IT.',
             'image' => '/images/founding/salem-edu-1.svg',
             'url' => '',
-            'builders' => 'Founding cohort',
+            'builders' => 'Marvellous · Founding cohort',
         ],
         [
             'name' => 'abconnect',
