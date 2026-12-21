@@ -6,7 +6,8 @@
         <x-auth-session-status class="text-center" :status="session('status')" />
 
 
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
+        <a href="{{ route('auth.google') }}" class="flex w-full items-center justify-center gap-3 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"><span aria-hidden="true" class="grid size-6 place-items-center rounded-full bg-white font-bold text-[#4285f4] shadow-sm">G</span>{{ __('Continue with Google') }}</a><div class="flex items-center gap-3 text-xs uppercase tracking-widest text-zinc-400"><span class="h-px flex-1 bg-zinc-200 dark:bg-zinc-800"></span>{{ __('or') }}<span class="h-px flex-1 bg-zinc-200 dark:bg-zinc-800"></span></div>
+<form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
             @csrf
 
             <!-- Email Address -->
