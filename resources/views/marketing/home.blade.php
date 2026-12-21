@@ -59,8 +59,8 @@
                             <img src="/images/founding/goodnews-teaching.svg" alt="{{ __('Goodnews teaching students') }}" class="h-36 w-full object-cover sm:h-48" />
                         </figure>
                         <div data-float-card data-depth="18" class="glass-panel border border-amber-200/25 p-5 sm:p-6">
-                            <p class="text-sm font-semibold text-white">{{ __('Peace Olamiposi Folorunso') }}</p>
-                            <p class="mt-1 text-sm leading-5 text-zinc-300">{{ __('CEO, Peace Emmie Innovations (PEI) · Founding intern') }}</p>
+                            <p class="text-sm font-semibold text-white">{{ __('Founding cohort') }}</p>
+                            <p class="mt-2 text-sm leading-6 text-zinc-200">Abel · Timmy · Marvelous · Goodnews · Kenny · Peace</p>
                         </div>
                     </div>
                 </div>
@@ -190,7 +190,7 @@
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($founding['people'] ?? [] as $person)
                     <article data-gallery-card data-tilt class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
-                        <img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />
+                        @if (! empty($person['photo']))<img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />@else<div class="grid aspect-[4/5] w-full place-items-center bg-gradient-to-br from-emerald-900 to-zinc-900 text-6xl font-black text-lime-300" aria-hidden="true">{{ Str::substr($person['name'], 0, 1) }}</div>@endif
                         <div class="p-6">
                             <h3 class="font-semibold text-white">{{ $person['name'] }}</h3>
                             <p class="mt-1 text-sm text-brand-300">{{ $person['role'] }}</p>
