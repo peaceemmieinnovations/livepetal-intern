@@ -187,6 +187,8 @@ select:focus[data-flux-control] {
 @layer utilities {
     .lp-cursor-glow { position: fixed; z-index: 70; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; border-radius: 999px; pointer-events: none; background: radial-gradient(circle, rgb(52 211 153 / .14), rgb(34 211 238 / .06) 42%, transparent 68%); mix-blend-mode: screen; will-change: transform; }
     .lp-veil { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: linear-gradient(120deg,#022c22,#09090b 55%,#083344); clip-path: inset(100% 0 0 0); }
+    [data-split] { word-break: normal; overflow-wrap: normal; hyphens: none; text-wrap: balance; }
+    [data-split] .lp-split-word { display: inline-block; white-space: nowrap; word-break: normal; overflow-wrap: normal; hyphens: none; }
     [data-split] .lp-char { display: inline-block; will-change: transform,opacity; }
     [data-cinematic] { perspective: 1200px; }
     [data-cinematic] .hero-grid { will-change: transform,opacity; }
