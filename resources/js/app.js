@@ -135,8 +135,15 @@ function splitChars(el) {
     if (!el || el.dataset.chars) return;
     el.dataset.chars = '1';
     el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = [...el.textContent.trim()].map((c) =>
-        c === ' ' ? ' ' : `<span class="lp-char" aria-hidden="true">${c}</span>`).join('');
+    // Group chars inside a nowrap word wrapper: bare inline-block chars let
+    // the browser break mid-word on mobile ("stud / ents").
+    const escapeHtml = (c) => c.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[m]));
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((word) =>
+        `<span class="lp-split-word" aria-hidden="true">${[...word].map((c) =>
+            `<span class="lp-char" aria-hidden="true">${escapeHtml(c)}</span>`).join('')}</span>`
+    ).join(' ');
 }
 
 function cinematic() {

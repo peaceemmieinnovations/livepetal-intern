@@ -41,3 +41,11 @@ test('v3 hero palette hooks present', function () {
     expect($home)->toContain('lp-hero-v3')->toContain('lp-grad-lime')->toContain('lp-chip')
         ->and($css)->toContain('--lp-lime')->toContain('prefers-reduced-motion');
 });
+
+test('split headings group chars by word so mobile never breaks mid-word', function () {
+    $js = file_get_contents(resource_path('js/app.js'));
+    $css = file_get_contents(resource_path('css/app.css'));
+    expect($js)->toContain('lp-split-word')
+        ->and($css)->toContain('[data-split] .lp-split-word')
+        ->toContain('white-space: nowrap');
+});
