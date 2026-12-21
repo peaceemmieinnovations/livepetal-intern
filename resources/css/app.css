@@ -314,3 +314,28 @@ select:focus[data-flux-control] {
  .lp-lesson-body{white-space:pre-line}
  @media(prefers-reduced-motion:reduce){.lp-mobile-menu.is-open{animation:none}.lp-brand:hover .lp-brand-mark,.lp-btn-primary:hover,.lp-course-card:hover{transform:none}}
 }
+
+/* LivePetal Academy v5 — Coursera clarity, HubSpot warmth, LivePetal proof */
+@layer utilities{
+ .lp-academy{--lp-academy-shadow:0 30px 80px -36px rgb(2 44 34/.5)}
+ .lp-path-rail{display:grid;gap:.75rem;margin-top:1.5rem}
+ @media(min-width:768px){.lp-path-rail{grid-template-columns:repeat(4,1fr)}}
+ .lp-path-step{position:relative;border:1px solid rgb(6 78 59/.14);border-radius:1.4rem;padding:1rem;background:linear-gradient(160deg,#fff,#ecfdf5);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+ .dark .lp-path-step{background:linear-gradient(160deg,#18181b,#052e22)}
+ .lp-path-step:hover{transform:translateY(-4px);box-shadow:var(--lp-academy-shadow)}
+ .lp-path-step b{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:999px;background:#064e3b;color:#ecfccb}
+ .lp-filter-bar{position:sticky;top:5rem;z-index:30;box-shadow:0 22px 50px -32px rgb(2 44 34/.55);backdrop-filter:blur(16px)}
+ @media(max-width:767px){.lp-filter-bar{top:4.6rem}}
+ .lp-outcome-grid{display:grid;gap:.75rem;margin-top:1.25rem}
+ @media(min-width:640px){.lp-outcome-grid{grid-template-columns:repeat(3,1fr)}}
+ .lp-outcome{border-radius:1.3rem;padding:1rem;background:rgb(255 251 235/.1);border:1px solid rgb(255 251 235/.16)}
+ .lp-lesson-focus .lp-lesson-body{font-size:1rem;line-height:1.85}
+ .lp-lesson-focus details[open]{background:linear-gradient(180deg,rgb(236 253 245/.75),transparent)}
+ .dark .lp-lesson-focus details[open]{background:linear-gradient(180deg,rgb(6 78 59/.28),transparent)}
+ .lp-cert-shine{position:relative;overflow:hidden}
+ .lp-cert-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.35) 50%,transparent 65%);transform:translateX(-120%);animation:lp-cert 3.6s ease-in-out infinite;pointer-events:none}
+ @keyframes lp-cert{55%,100%{transform:translateX(120%)}}
+ .lp-mobile-course-cta{display:none}
+ @media(max-width:1023px){.lp-mobile-course-cta{display:flex;position:sticky;bottom:5.8rem;z-index:35;gap:.6rem;margin-top:1rem;padding:.6rem;border-radius:1.3rem;background:rgb(4 18 13/.94);backdrop-filter:blur(16px);box-shadow:var(--lp-academy-shadow)}.lp-mobile-course-cta a{flex:1;text-align:center;border-radius:1rem;padding:.8rem;font-weight:800;background:linear-gradient(120deg,#bef264,#34d399);color:#052e16}}
+ @media(prefers-reduced-motion:reduce){.lp-cert-shine::after{animation:none}.lp-path-step:hover{transform:none}}
+}
