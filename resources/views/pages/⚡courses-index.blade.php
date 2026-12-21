@@ -67,7 +67,7 @@ new class extends Component
             'resume' => $resume,
             'user' => $user,
             'levels' => CourseLevel::cases(),
-            'tracks' => Skill::query()->whereHas('courses', fn ($q) => $q->published())->orderBy('name')->get(),
+            'tracks' => Skill::query()->whereIn('id', Course::query()->published()->select('category_id'))->orderBy('name')->get(),
             'totalCourses' => Course::query()->published()->count(),
         ])->layout('layouts::public')->title(__('Courses'));
     }
