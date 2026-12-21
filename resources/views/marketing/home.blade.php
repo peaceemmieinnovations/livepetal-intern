@@ -59,8 +59,8 @@
                             <img src="/images/founding/goodnews-teaching.svg" alt="{{ __('Goodnews teaching students') }}" class="h-36 w-full object-cover sm:h-48" />
                         </figure>
                         <div data-float-card data-depth="18" class="glass-panel border border-amber-200/25 p-5 sm:p-6">
-                            <p class="text-sm font-semibold text-white">{{ __('Peace Olamiposi Folorunso') }}</p>
-                            <p class="mt-1 text-sm leading-5 text-zinc-300">{{ __('CEO, Peace Emmie Innovations (PEI) · Founding intern') }}</p>
+                            <p class="text-sm font-semibold text-white">{{ __('Founding cohort') }}</p>
+                            <p class="mt-2 text-sm leading-6 text-zinc-200">Abel · Timmy · Marvelous · Goodnews · Kenny · Peace</p>
                         </div>
                     </div>
                 </div>
@@ -82,7 +82,7 @@
             <div class="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
                 @foreach ($stats as $stat)
                     <div class="text-center">
-                        <p data-counter="{{ $stat['value'] }}" class="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $stat['value'] }}</p>
+                        <p data-counter="{{ $stat['value'] }}" aria-label="{{ $stat['value'] }} {{ $stat['label'] }}" class="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $stat['value'] }}</p>
                         <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ $stat['label'] }}</p>
                     </div>
                 @endforeach
@@ -162,7 +162,7 @@
                 @foreach ($featuredCourses as $course)
                     <article data-course-card data-tilt class="premium-card relative flex flex-col overflow-hidden p-6">
                         <div class="flex items-center justify-between gap-3">
-                            <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom">{{ $course->level->label() }}</flux:badge>
+                            <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom" class="lp-badge-contrast">{{ $course->level->label() }}</flux:badge>
                             <span class="text-xs text-zinc-500 dark:text-zinc-400">{{ __(':minutes min', ['minutes' => $course->estimated_minutes]) }}</span>
                         </div>
                         <h3 class="mt-6 text-lg font-semibold">
@@ -187,10 +187,10 @@
             <h2 data-split class="mt-4 text-3xl font-semibold tracking-tight text-white">{{ __('The students who brought this initiative') }}</h2>
             <p class="mt-3 max-w-2xl text-zinc-300">{{ $founding['credit'] ?? '' }}</p>
 
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($founding['people'] ?? [] as $person)
                     <article data-gallery-card data-tilt class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
-                        <img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />
+                        @if (! empty($person['photo']))<img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />@else<div class="grid aspect-[4/5] w-full place-items-center bg-gradient-to-br from-emerald-900 to-zinc-900 text-6xl font-black text-lime-300" aria-hidden="true">{{ Str::substr($person['name'], 0, 1) }}</div>@endif
                         <div class="p-6">
                             <h3 class="font-semibold text-white">{{ $person['name'] }}</h3>
                             <p class="mt-1 text-sm text-brand-300">{{ $person['role'] }}</p>
@@ -215,7 +215,7 @@
                 @endforeach
             </div>
 
-            <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div class="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach (array_slice($founding['gallery'] ?? [], 0, 10) as $photo)
                     <figure data-gallery-item class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
                         <img src="{{ $photo['image'] }}" alt="{{ $photo['caption'] }}" class="aspect-[3/4] w-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
@@ -226,7 +226,7 @@
 
             @if (! empty($founding['video']))
                 <figure class="mx-auto mt-10 max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
-                    <video controls preload="none" poster="{{ $founding['video']['poster'] }}" class="aspect-[9/16] w-full object-cover">
+                    <video controls preload="metadata" playsinline poster="{{ $founding['video']['poster'] }}" class="aspect-[9/16] w-full object-cover">
                         <source src="{{ $founding['video']['src'] }}" type="video/mp4">
                     </video>
                     <figcaption class="px-4 py-3 text-sm text-zinc-300">{{ $founding['video']['caption'] }}</figcaption>

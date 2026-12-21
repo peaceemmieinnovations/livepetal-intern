@@ -339,3 +339,20 @@ select:focus[data-flux-control] {
  @media(max-width:1023px){.lp-mobile-course-cta{display:flex;position:sticky;bottom:5.8rem;z-index:35;gap:.6rem;margin-top:1rem;padding:.6rem;border-radius:1.3rem;background:rgb(4 18 13/.94);backdrop-filter:blur(16px);box-shadow:var(--lp-academy-shadow)}.lp-mobile-course-cta a{flex:1;text-align:center;border-radius:1rem;padding:.8rem;font-weight:800;background:linear-gradient(120deg,#bef264,#34d399);color:#052e16}}
  @media(prefers-reduced-motion:reduce){.lp-cert-shine::after{animation:none}.lp-path-step:hover{transform:none}}
 }
+
+/* QA: badge contrast + hero period safety */
+@layer utilities {
+    .lp-hero-title-v3 .lp-line { white-space: nowrap !important; }
+    [data-hero-badge] { background: rgb(4 47 36 / .92) !important; color: #ecfccb !important; border-color: rgb(163 230 53 / .55) !important; font-weight: 700; }
+    .lp-badge-contrast { font-weight: 800 !important; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+}
+
+/* QA: founding mobile pills/cards never cut off */
+@layer utilities {
+    .lp-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+    @media (max-width: 767px) {
+        .lp-chip { flex: 1 1 calc(50% - .625rem); justify-content: center; text-align: center; padding: .55rem .7rem; }
+        [data-gallery-card], [data-gallery-item] { min-width: 0; }
+        [data-gallery-card] img, [data-gallery-item] img { max-width: 100%; }
+    }
+}

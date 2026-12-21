@@ -37,15 +37,18 @@ new class extends Component
         $this->authorize('approve-members');
         $validated = $this->validate(['cohortName' => ['required', 'string', 'max:120']]);
 
-        Cohort::query()->create([
+        $slug = str($validated['cohortName'])->slug()->value();
+        Cohort::query()->firstOrCreate(
+            ['slug' => $slug],
+            [
             'name' => $validated['cohortName'],
-            'slug' => str($validated['cohortName'])->slug()->append('-'.now()->format('YmdHis'))->value(),
             'academic_year' => now()->format('Y'),
             'starts_on' => today(),
             'ends_on' => today()->addMonths(6)->subDay(),
             'status' => Cohort::STATUS_PLANNED,
             'created_by' => auth()->id(),
-        ]);
+            ],
+        );
 
         $this->cohortName = '';
         $this->dispatch('toast-show', heading: __('Cohort created'), variant: 'success');
@@ -87,7 +90,7 @@ new class extends Component
     {
         return $this->view([
             'users' => User::query()->latest()->limit(20)->get(),
-            'cohorts' => Cohort::query()->withCount('students')->latest()->get(),
+            'cohorts' => Cohort::query()->withCount('students')->latest()->get()->unique(fn ($cohort) => str($cohort->name)->lower()->squish()->value())->values(),
             'courses' => Course::query()->latest()->limit(20)->get(),
             'posts' => BlogPost::query()->latest()->limit(10)->get(),
             'community' => CommunityPost::query()->latest()->limit(10)->get(),

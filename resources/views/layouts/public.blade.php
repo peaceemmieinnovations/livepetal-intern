@@ -17,7 +17,7 @@
                 ];
                 $moreNav = [
                     ['label' => __('Founding cohort'), 'route' => 'founding.index'],
-                    ['label' => __('Insights'), 'route' => 'blog.index'],
+                    ['label' => __('Insights'), 'route' => 'insights.index'],
                     ['label' => __('Opportunities'), 'route' => 'opportunities.index'],
                     ['label' => __('Services'), 'route' => 'services.index'],
                 ];
@@ -87,7 +87,7 @@
                         <ul class="mt-4 space-y-3 text-sm">
                             <li><a href="{{ route('courses.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Courses & quizzes') }}</a></li>
                             <li><a href="{{ route('community.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Community') }}</a></li>
-                            <li><a href="{{ route('blog.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Insights') }}</a></li>
+                            <li><a href="{{ route('insights.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Insights') }}</a></li>
                         </ul>
                     </div>
 
@@ -97,6 +97,9 @@
                             <li><a href="{{ route('home') }}#six-month-plan" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Six-month plan') }}</a></li>
                             <li><a href="{{ route('founding.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Founding cohort') }}</a></li>
                             <li><a href="{{ route('products.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Products') }}</a></li>
+                            <li><a href="{{ route('stories.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Stories') }}</a></li>
+                            <li><a href="{{ route('opportunities.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Opportunities') }}</a></li>
+                            <li><a href="{{ route('reports.index') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Reports') }}</a></li>
                             <li><a href="{{ route('hire') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Hire an expert') }}</a></li>
                         </ul>
                     </div>
@@ -107,7 +110,7 @@
                             <li><a href="mailto:hello@livepetalintern.com.ng" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">hello@livepetalintern.com.ng</a></li>
                             <li><a href="mailto:support@livepetalintern.com.ng" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">support@livepetalintern.com.ng</a></li>
                             <li><a href="mailto:careers@livepetalintern.com.ng" class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">careers@livepetalintern.com.ng</a></li>
-                            <li><a href="{{ route('login') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Sign in') }}</a></li>
+                            @auth<li><a href="{{ route(auth()->user()->dashboardRouteName()) }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Dashboard') }}</a></li>@else<li><a href="{{ route('login') }}" wire:navigate class="text-zinc-600 hover:text-brand-600 dark:text-zinc-300">{{ __('Sign in') }}</a></li>@endauth
                         </ul>
                     </div>
                 </div>
@@ -126,7 +129,7 @@
                 <div class="border-t border-zinc-200 dark:border-zinc-800">
                     <div class="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-zinc-400">
                         <p>&copy; {{ date('Y') }} LivePetal Intern. {{ __('Learn it. Build it. Prove it.') }}</p>
-                        <p>{{ __('Built with PEl for honest trainee documentation.') }}</p>
+                        <p class="flex flex-wrap gap-x-4 gap-y-2"><a href="{{ route('privacy') }}" wire:navigate class="hover:text-brand-600">{{ __('Privacy Policy') }}</a><a href="{{ route('terms') }}" wire:navigate class="hover:text-brand-600">{{ __('Terms of Use') }}</a><span>{{ __('Built with PEl for honest trainee documentation.') }}</span></p>
                     </div>
                 </div>
             </footer>

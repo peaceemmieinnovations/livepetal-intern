@@ -36,11 +36,16 @@ Route::livewire('students/{username}', 'pages::public-portfolio')->name('student
 Route::livewire('students/{username}', 'pages::public-portfolio')->name('public.students.show');
 
 Route::get('products', [ShowcaseController::class, 'products'])->name('products.index');
+Route::get('products/{product}', [ShowcaseController::class, 'product'])->name('products.show');
+Route::redirect('insights', '/blog', 302)->name('insights.index');
+Route::get('reports', fn () => auth()->check() ? redirect()->route(auth()->user()->role->value === 'student' ? 'student.reports.index' : 'dashboard') : redirect()->route('login'))->name('reports.index');
 Route::get('stories', [ShowcaseController::class, 'stories'])->name('stories.index');
 Route::get('opportunities', [ShowcaseController::class, 'opportunities'])->name('opportunities.index');
 Route::view('services', 'marketing.services')->name('services.index');
 Route::get('hire', [ShowcaseController::class, 'hire'])->name('hire');
 Route::view('founding-cohort', 'marketing.founding')->name('founding.index');
+Route::view('privacy', 'marketing.privacy')->name('privacy');
+Route::view('terms', 'marketing.terms')->name('terms');
 
 Route::post('newsletter/subscribe', [NewsletterController::class, 'subscribe'])
     ->middleware('throttle:10,1')->name('newsletter.subscribe');

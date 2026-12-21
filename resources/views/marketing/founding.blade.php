@@ -13,10 +13,10 @@
     </section>
 
     <section class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($founding['people'] ?? [] as $person)
                 <article data-gallery-card data-tilt class="premium-card overflow-hidden">
-                    <img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />
+                    @if (! empty($person['photo']))<img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />@else<div class="grid aspect-[4/5] w-full place-items-center bg-gradient-to-br from-emerald-900 to-zinc-900 text-6xl font-black text-lime-300" aria-hidden="true">{{ Str::substr($person['name'], 0, 1) }}</div>@endif
                     <div class="p-6">
                         <h2 class="font-semibold">{{ $person['name'] }}</h2>
                         <p class="mt-1 text-sm text-brand-600 dark:text-brand-400">{{ $person['role'] }}</p>
@@ -30,7 +30,7 @@
         </div>
 
         <flux:heading size="2xl" class="mt-16">{{ __('Cohort moments') }}</flux:heading>
-        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
             @foreach ($founding['gallery'] ?? [] as $photo)
                 <figure data-gallery-item class="premium-card overflow-hidden">
                     <img src="{{ $photo['image'] }}" alt="{{ $photo['caption'] }}" class="aspect-[3/4] w-full object-cover" loading="lazy" />

@@ -14,24 +14,12 @@
 return [
     'credit' => 'Initiated by the founding LivePetal IT cohort, built with PEl.',
     'people' => [
-        [
-            'name' => 'Peace Olamiposi Folorunso',
-            'role' => 'CEO, Peace Emmie Innovations (PEI) · Founding intern',
-            'photo' => '/images/founding/peace-1.svg',
-            'photo_alt' => '/images/founding/peace-2.svg',
-            'email' => 'peaceemmieinnovations@gmail.com',
-            'portfolio_url' => '',
-            'bio' => 'Built LivePetal Intern for the IT students coming after the founding set: learn, document honestly, and leave with proof of work.',
-        ],
-        [
-            'name' => 'Goodnews',
-            'role' => 'Mobile App Developer · Founding intern',
-            'photo' => '/images/founding/goodnews-1.svg',
-            'photo_alt' => '/images/founding/goodnews-2.svg',
-            'email' => '',
-            'portfolio_url' => '',
-            'bio' => 'Founding cohort member building mobile experiences and teaching fellow trainees.',
-        ],
+        ['name' => 'Abel', 'role' => 'CEO, abconnect · Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
+        ['name' => 'Timmy', 'role' => 'Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
+        ['name' => 'Marvelous', 'role' => 'Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
+        ['name' => 'Goodnews', 'role' => 'Mobile App Developer · Founding intern', 'photo' => '/images/founding/goodnews-1.svg', 'photo_alt' => '/images/founding/goodnews-2.svg', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member building mobile experiences and teaching fellow trainees.'],
+        ['name' => 'Kenny', 'role' => 'Co-Founder, Linkpals · Founding intern', 'photo' => '', 'photo_alt' => '', 'email' => '', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
+        ['name' => 'Peace Olamiposi Folorunso', 'role' => 'CEO, Peace Emmie Innovations (PEI) · Founding intern', 'photo' => '/images/founding/peace-1.svg', 'photo_alt' => '/images/founding/peace-2.svg', 'email' => 'peaceemmieinnovations@gmail.com', 'portfolio_url' => '', 'bio' => 'Founding cohort member.'],
     ],
     'gallery' => [
         ['image' => '/images/founding/cohort-1.svg', 'caption' => 'Peace Olamiposi Folorunso — founding intern'],
@@ -76,7 +64,7 @@ return [
             'summary' => 'Product presented by the founding cohort during their LivePetal IT.',
             'image' => '/images/founding/abconnect.svg',
             'url' => '',
-            'builders' => 'Founding cohort',
+            'builders' => 'Abel · Founding cohort',
         ],
         [
             'name' => 'Making The World',

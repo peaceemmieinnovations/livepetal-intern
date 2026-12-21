@@ -17,7 +17,7 @@ function splitTitle(el) {
 }
 
 function counters() {
-    document.querySelectorAll('[data-counter]').forEach((el) => {
+    document.querySelectorAll('[data-counter]:not([data-counted])').forEach((el) => { el.dataset.counted = '1';
         const raw = (el.dataset.counter || el.textContent).trim();
         const match = raw.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
         if (!match) return;
@@ -25,7 +25,7 @@ function counters() {
         const suffix = match[2] || '';
         const decimals = (match[1].split('.')[1] || '').length;
         const obj = { value: 0 };
-        gsap.to(obj, {
+        gsap.fromTo(obj, { value: 0 }, {
             value: end, duration: 1.6, ease: 'power3.out',
             scrollTrigger: { trigger: el, start: 'top 88%', once: true },
             onUpdate: () => { el.textContent = obj.value.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix; },
@@ -46,7 +46,8 @@ function initMotion() {
     ctx = gsap.context(() => {
         gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
-        splitTitle(document.querySelector('[data-hero-title]'));
+        // Hero lines are authored as nowrap spans; splitting words here
+        // destroyed the lines and let the final period wrap alone.
         const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
         hero.from('[data-hero-badge]', { autoAlpha: 0, y: 16, duration: .6 })
             .from('[data-hero-title] .lp-word > span', { yPercent: 115, rotate: 2, duration: .9, stagger: .09 }, '-=.3')
