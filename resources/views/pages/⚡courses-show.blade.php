@@ -3,12 +3,24 @@
 use App\Actions\CompleteCourseModule;
 use App\Enums\ContentStatus;
 use App\Models\Course;
+use App\Services\AiTutor;
 use App\Services\EmailAutomation;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 new class extends Component
 {
     public Course $course;
+
+    public string $tutorQuestion = '';
+
+    public string $tutorMode = 'explain';
+
+    public ?string $tutorAnswer = null;
+
+    public ?string $tutorError = null;
+
+    public ?int $tutorModuleId = null;
 
     public function mount(Course $course): void
     {
@@ -47,6 +59,84 @@ new class extends Component
         app(CompleteCourseModule::class)->execute($module, $enrollment);
     }
 
+    public function askTutor(int $moduleId): void
+    {
+        if (! auth()->check()) {
+            $this->redirect(route('login'));
+            return;
+        }
+
+        $this->validate([
+            'tutorQuestion' => ['required', 'string', 'min:3', 'max:1000'],
+            'tutorMode' => ['required', 'in:explain,example,debug,project'],
+        ]);
+
+        $this->tutorModuleId = $moduleId;
+        $this->tutorAnswer = null;
+        $this->tutorError = null;
+
+        $key = 'ai-tutor:'.auth()->id();
+        if (RateLimiter::tooManyAttempts($key, 10)) {
+            $this->tutorError = __('AI tutor limit reached for this hour. Try the lesson exercise, or ask in the community.');
+            return;
+        }
+        RateLimiter::hit($key, 3600);
+
+        $module = $this->course->publishedModules()->findOrFail($moduleId);
+        $answer = app(AiTutor::class)->answer(
+            $this->course->title,
+            $module->title,
+            (string) $module->content,
+            $this->tutorQuestion,
+            $this->tutorMode,
+        );
+
+        if ($answer === null) {
+            $this->tutorError = __('AI help is not configured yet. Ask in the community and a mentor will help.');
+            return;
+        }
+
+        $this->tutorAnswer = $answer;
+    }
+
+    public function renderLesson(?string $content): string
+    {
+        $headings = ['OBJECTIVE', 'WHY THIS MATTERS', 'LEARN', 'WORKED EXAMPLE', 'STEP BY STEP', 'EXERCISE', 'PROJECT CHECKPOINT', 'COMMON MISTAKES', 'RESOURCES', 'DELIVERABLE', 'CHECK YOURSELF'];
+        $html = '';
+        $code = [];
+
+        $flushCode = function () use (&$html, &$code) {
+            if ($code !== []) {
+                $html .= '<pre class="mt-3 overflow-x-auto rounded-2xl bg-zinc-950 p-4 text-xs leading-6 text-emerald-100">'.e(implode("\n", $code)).'</pre>';
+                $code = [];
+            }
+        };
+
+        foreach (preg_split('/\R/', (string) $content) as $line) {
+            if (preg_match('/^\[diagram:(\/images\/lessons\/[a-z0-9-]+\.svg)\|([^\]]+)\]$/', trim($line), $m)) {
+                $flushCode();
+                $html .= '<figure class="mt-4"><img src="'.e($m[1]).'" alt="'.e($m[2]).'" loading="lazy" class="w-full rounded-3xl border border-zinc-200 dark:border-zinc-800"><figcaption class="mt-2 text-xs text-zinc-500">'.e($m[2]).'</figcaption></figure>';
+                continue;
+            }
+            if (in_array(trim($line), $headings, true)) {
+                $flushCode();
+                $html .= '<h3 class="mt-6 text-sm font-extrabold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">'.e(trim($line)).'</h3>';
+                continue;
+            }
+            if (preg_match('/^( {4}|\t)/', $line)) {
+                $code[] = preg_replace('/^( {4}|\t)/', '', $line);
+                continue;
+            }
+            $flushCode();
+            if (trim($line) !== '') {
+                $html .= '<p class="mt-3">'.e($line).'</p>';
+            }
+        }
+        $flushCode();
+
+        return $html;
+    }
+
     public function render()
     {
         $user = auth()->user();
@@ -67,6 +157,7 @@ new class extends Component
             'quiz' => $quiz,
             'quizUnlocked' => $quizUnlocked,
             'certificate' => $enrollment?->certificate(),
+            'renderLesson' => fn (?string $content) => $this->renderLesson($content),
             'related' => Course::query()->published()->whereKeyNot($this->course->id)
                 ->when($this->course->category_id, fn ($q) => $q->where('category_id', $this->course->category_id))
                 ->withCount(['modules as module_count' => fn ($q) => $q->where('is_published', true)])
@@ -138,8 +229,36 @@ new class extends Component
                             </summary>
                             <div class="lp-acc-body px-5 pb-5 pl-[4.25rem]">
                                 @if ($module->content)
-                                    <div class="lp-lesson-body max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-400">{{ $module->content }}</div>
+                                    <div class="lp-lesson-body max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-400">{!! $renderLesson($module->content) !!}</div>
                                 @endif
+
+                                <div class="mt-6 max-w-2xl rounded-3xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900 dark:bg-emerald-950/30">
+                                    <p class="font-extrabold">{{ __('AI tutor help') }}</p>
+                                    <p class="mt-1 text-xs leading-5 text-zinc-500">{{ __('Ask about this lesson, an example, a bug, or your project. Answers are grounded in this lesson.') }}</p>
+                                    @auth
+                                        <div class="mt-3 flex flex-wrap gap-2">
+                                            <select wire:model="tutorMode" class="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" aria-label="{{ __('Help type') }}">
+                                                <option value="explain">{{ __('Explain') }}</option>
+                                                <option value="example">{{ __('Give an example') }}</option>
+                                                <option value="debug">{{ __('Debug my problem') }}</option>
+                                                <option value="project">{{ __('Project solution help') }}</option>
+                                            </select>
+                                        </div>
+                                        <textarea wire:model="tutorQuestion" rows="3" maxlength="1000" class="mt-2 w-full rounded-2xl border border-zinc-300 bg-white p-3 text-sm dark:border-zinc-700 dark:bg-zinc-900" placeholder="{{ __('What are you stuck on in this lesson?') }}"></textarea>
+                                        @error('tutorQuestion') <p class="mt-1 text-xs font-bold text-red-600">{{ $message }}</p> @enderror
+                                        <div class="mt-2">
+                                            <flux:button wire:click="askTutor({{ $module->id }})" size="sm" variant="primary">{{ __('Ask AI tutor') }}</flux:button>
+                                        </div>
+                                        @if ($tutorModuleId === $module->id && $tutorAnswer)
+                                            <div class="mt-4 whitespace-pre-line rounded-2xl bg-white p-4 text-sm leading-7 dark:bg-zinc-900">{{ $tutorAnswer }}</div>
+                                        @endif
+                                        @if ($tutorModuleId === $module->id && $tutorError)
+                                            <p class="mt-3 text-sm font-bold text-amber-700 dark:text-amber-300">{{ $tutorError }}</p>
+                                        @endif
+                                    @else
+                                        <p class="mt-2 text-sm"><a class="font-bold text-emerald-700 underline" href="{{ route('login') }}">{{ __('Sign in') }}</a> {{ __('to ask the AI tutor.') }}</p>
+                                    @endauth
+                                </div>
                                 <div class="mt-4">
                                     @if ($done)
                                         <flux:badge variant="success" inset="top bottom">{{ __('Completed') }}</flux:badge>
