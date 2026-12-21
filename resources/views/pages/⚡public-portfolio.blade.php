@@ -20,6 +20,7 @@ new class extends Component
 
         return $this->view([
             'profile' => $profile,
+            'stories' => $profile->show_experience ? $profile->experiences()->published()->latest('published_at')->get() : collect(),
             'projects' => $profile->projects()
                 ->where('visibility', Visibility::PublicPortfolio->value)
                 ->orderByDesc('updated_at')
@@ -48,6 +49,7 @@ new class extends Component
                     <span>{{ $profile->location }}</span>
                 @endif
             </div>
+            @if($profile->hire_available)<p class="mt-5 rounded-full bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-300">Available for hire{{ $profile->hire_headline ? ' · '.$profile->hire_headline : '' }}</p>@endif
             @if ($profile->show_bio && $profile->bio)
                 <p class="mt-6 max-w-2xl leading-7 text-zinc-300">{{ $profile->bio }}</p>
             @endif
@@ -104,6 +106,7 @@ new class extends Component
             </section>
         @endif
 
+        @if($stories->isNotEmpty())<section class="mt-14"><flux:heading size="xl">Student experience</flux:heading><div class="mt-6 grid gap-5 md:grid-cols-2">@foreach($stories as $story)<article class="premium-card overflow-hidden">@if($story->embedUrl())<iframe src="{{ $story->embedUrl() }}" class="aspect-video w-full" loading="lazy" allowfullscreen></iframe>@elseif($story->isDirectVideo())<video controls preload="none" class="aspect-video w-full object-cover"><source src="{{ $story->video_url }}"></video>@endif<div class="p-6"><h3 class="font-semibold">{{ $story->title }}</h3><p class="mt-2 text-sm">{{ $story->summary }}</p></div></article>@endforeach</div></section>@endif
         @if ($profile->show_academic && ($profile->institution || $profile->programme))
             <section class="mt-14">
                 <flux:heading size="xl">{{ __('Education') }}</flux:heading>
