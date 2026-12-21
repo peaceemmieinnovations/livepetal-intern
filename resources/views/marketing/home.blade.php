@@ -60,7 +60,7 @@
                         </figure>
                         <div data-float-card data-depth="18" class="glass-panel border border-amber-200/25 p-5 sm:p-6">
                             <p class="text-sm font-semibold text-white">{{ __('Founding cohort') }}</p>
-                            <p class="mt-2 text-sm leading-6 text-zinc-200">Abel · Timmy · Marvelous · Goodnews · Kenny · Peace</p>
+                            <p class="mt-2 text-sm leading-6 text-zinc-200">Abel · Timmy · Marvellous · Goodnews · Kenny · Heskay · Messianic Pen · Peace</p>
                         </div>
                     </div>
                 </div>
