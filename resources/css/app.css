@@ -242,3 +242,30 @@ select:focus[data-flux-control] {
     @media (max-width:767px){ .lp-hero-title-v3{font-size:clamp(3rem,15vw,4.6rem)} .lp-arch{border-radius:7rem 7rem 1.5rem 1.5rem} }
     @media (prefers-reduced-motion:reduce){ .lp-spin-badge,.lp-eyebrow-v3::before,.lp-scroll-cue::after{animation:none!important} }
 }
+
+/* LivePetal courses platform UX */
+@layer utilities{
+ .lp-course-hero{position:relative;overflow:hidden;border-radius:2rem;background:radial-gradient(50rem 26rem at 0% 0%,rgb(163 230 53/.25),transparent 60%),radial-gradient(42rem 24rem at 100% 0%,rgb(251 113 133/.2),transparent 58%),linear-gradient(150deg,#07271b,#04120d 60%,#0a1f16);color:#fffbeb}
+ .lp-course-cover{position:relative;overflow:hidden;min-height:9rem;background:linear-gradient(135deg,#064e3b,#059669 45%,#a3e635 130%)}
+ .lp-course-cover::before{content:"";position:absolute;inset:0;background:radial-gradient(18rem 10rem at 85% 0%,rgb(251 191 36/.55),transparent 60%),radial-gradient(16rem 10rem at 0% 110%,rgb(251 113 133/.45),transparent 60%)}
+ .lp-course-cover::after{content:attr(data-initial);position:absolute;right:.8rem;bottom:-1.6rem;font-size:6.5rem;font-weight:900;line-height:1;color:rgb(255 251 235/.22)}
+ .lp-filter-chip{border:1px solid rgb(6 78 59/.18);border-radius:999px;padding:.5rem 1rem;font-size:.85rem;font-weight:700;transition:.25s}
+ .lp-filter-chip:hover{transform:translateY(-1px);border-color:#10b981}
+ .lp-filter-chip.is-active{background:#064e3b;color:#ecfccb;border-color:#064e3b;box-shadow:0 12px 30px -14px rgb(6 78 59/.7)}
+ .lp-sticky-card{position:sticky;top:6rem}
+ .lp-accordion details{border-bottom:1px solid rgb(6 78 59/.12)}
+ .lp-accordion summary{cursor:pointer;list-style:none}
+ .lp-accordion summary::-webkit-details-marker{display:none}
+ .lp-accordion summary .lp-chev{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+ .lp-accordion details[open] summary .lp-chev{transform:rotate(180deg)}
+ .lp-accordion details[open] .lp-acc-body{animation:lp-acc-in .45s cubic-bezier(.22,1,.36,1) both}
+ @keyframes lp-acc-in{from{opacity:0;transform:translateY(-6px)}}
+ .lp-step-dot{width:2rem;height:2rem;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+ .lp-step-dot.is-done{background:#059669;color:#fff;border-color:#059669}
+ .lp-quiz-option:has(input:checked){border-color:#059669;background:#ecfdf5;box-shadow:0 14px 34px -22px rgb(5 150 105/.8)}
+ .dark .lp-quiz-option:has(input:checked){background:rgb(6 78 59/.35)}
+ .lp-ring{--p:0;width:5.5rem;height:5.5rem;border-radius:999px;display:grid;place-items:center;background:conic-gradient(#a3e635 calc(var(--p)*1%),rgb(255 251 235/.18) 0)}
+ .lp-ring>span{width:4.3rem;height:4.3rem;border-radius:999px;display:grid;place-items:center;background:#07271b;font-weight:900}
+ @media(max-width:1023px){.lp-sticky-card{position:static}}
+ @media(prefers-reduced-motion:reduce){.lp-accordion details[open] .lp-acc-body{animation:none}.lp-filter-chip:hover{transform:none}}
+}
