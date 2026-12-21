@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers;
+
 use App\Models\EmailPreference;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Http\RedirectResponse;
@@ -15,27 +17,45 @@ class NewsletterController extends Controller
             'name' => ['nullable', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:255'],
         ]);
+
         $email = Str::lower(trim($validated['email']));
-        NewsletterSubscriber::query()->updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => $validated['name'] ?? $request->user()?->name,
-                'user_id' => $request->user()?->id,
-                'status' => NewsletterSubscriber::STATUS_SUBSCRIBED,
-                'source' => 'website-footer',
-                'subscribed_at' => now(),
-                'unsubscribed_at' => null,
-            ],
-        );
-        if ($request->user()) {
+
+        // The footer form is public, so anyone can type anyone's address.
+        // It must therefore never overwrite an existing subscriber's name
+        // or account link, and must only link the signed-in account when
+        // the address being subscribed is that account's own address.
+        $isOwnAddress = $request->user() !== null
+            && Str::lower($request->user()->email) === $email;
+
+        $subscriber = NewsletterSubscriber::query()->firstOrNew(['email' => $email]);
+
+        if (! $subscriber->exists) {
+            $subscriber->name = $validated['name'] ?? ($isOwnAddress ? $request->user()->name : null);
+            $subscriber->source = 'website-footer';
+        } elseif (blank($subscriber->name) && filled($validated['name'] ?? null)) {
+            $subscriber->name = $validated['name'];
+        }
+
+        if ($isOwnAddress) {
+            $subscriber->user_id = $request->user()->id;
+        }
+
+        $subscriber->status = NewsletterSubscriber::STATUS_SUBSCRIBED;
+        $subscriber->subscribed_at = now();
+        $subscriber->unsubscribed_at = null;
+        $subscriber->save();
+
+        if ($isOwnAddress) {
             EmailPreference::forUser($request->user())->update(['newsletter' => true]);
         }
+
         return back()->with('newsletter-status', 'You are subscribed. Welcome to LivePetal Intern updates.');
     }
 
     public function unsubscribe(string $token): View
     {
         $subscriber = NewsletterSubscriber::query()->where('token', $token)->firstOrFail();
+
         return view('newsletter.unsubscribe', compact('subscriber'));
     }
 
@@ -43,9 +63,11 @@ class NewsletterController extends Controller
     {
         $subscriber = NewsletterSubscriber::query()->where('token', $token)->firstOrFail();
         $subscriber->unsubscribe();
+
         if ($subscriber->user) {
             EmailPreference::forUser($subscriber->user)->update(['newsletter' => false]);
         }
+
         return redirect()->route('home')->with('newsletter-status', 'You have been unsubscribed.');
     }
 
@@ -55,10 +77,12 @@ class NewsletterController extends Controller
             'course_updates' => ['boolean'], 'quiz_results' => ['boolean'],
             'certificates' => ['boolean'], 'weekly_digest' => ['boolean'], 'newsletter' => ['boolean'],
         ]);
+
         EmailPreference::forUser($request->user())->update(array_merge([
             'course_updates' => false, 'quiz_results' => false, 'certificates' => false,
             'weekly_digest' => false, 'newsletter' => false,
         ], $validated));
+
         return back()->with('status', 'email-preferences-updated');
     }
 }

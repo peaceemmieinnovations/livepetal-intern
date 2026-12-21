@@ -17,11 +17,12 @@ class CoursePolicy
     }
 
     /**
-     * Any signed-up member may start any free course.
+     * Any signed-up, active member may start any free course.
+     * Suspended accounts cannot enrol.
      */
     public function enroll(?User $user, Course $course): bool
     {
-        return $user !== null;
+        return $user !== null && $user->isActive();
     }
 
     /**
@@ -29,16 +30,16 @@ class CoursePolicy
      */
     public function create(User $user): bool
     {
-        return $user->isStaff();
+        return $user->isActive() && $user->isStaff();
     }
 
     public function update(User $user, Course $course): bool
     {
-        return $user->isStaff();
+        return $user->isActive() && $user->isStaff();
     }
 
     public function delete(User $user, Course $course): bool
     {
-        return $user->isStaff();
+        return $user->isActive() && $user->isStaff();
     }
 }
