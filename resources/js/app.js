@@ -258,3 +258,17 @@ document.addEventListener('change', (e) => {
   if (bar && total) bar.style.width = Math.round(answered / total * 100) + '%';
   if (label) label.textContent = answered + ' of ' + total + ' answered';
 });
+
+// Beginner task checklists: ticks survive refresh on this device.
+function initTaskChecks() {
+    document.querySelectorAll('[data-task-check]:not([data-task-bound])').forEach((box) => {
+        box.dataset.taskBound = '1';
+        try { box.checked = localStorage.getItem(box.dataset.taskCheck) === '1'; } catch (e) {}
+        box.addEventListener('change', () => {
+            try { localStorage.setItem(box.dataset.taskCheck, box.checked ? '1' : '0'); } catch (e) {}
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', initTaskChecks);
+document.addEventListener('livewire:navigated', initTaskChecks);
+new MutationObserver(initTaskChecks).observe(document.documentElement, { childList: true, subtree: true });
