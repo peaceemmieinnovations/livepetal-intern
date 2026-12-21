@@ -28,7 +28,9 @@
             'items' => [
                 ['label' => __('Courses'), 'icon' => 'academic-cap', 'route' => 'courses.index'],
                 ['label' => __('Community'), 'icon' => 'chat-bubble-left-right', 'route' => 'community.index'],
-                ['label' => __('Insights'), 'icon' => 'newspaper', 'route' => 'blog.index'],
+                ['label' => __('Stories'), 'icon' => 'video-camera', 'route' => 'stories.index'],
+                ['label' => __('Opportunities'), 'icon' => 'briefcase', 'route' => 'opportunities.index'],
+                ['label' => __('Insights'), 'icon' => 'newspaper', 'route' => 'insights.index'],
                 ['label' => __('Activity log'), 'icon' => 'clipboard-document-list', 'route' => 'student.activities.index', 'roles' => ['student']],
                 ['label' => __('Projects'), 'icon' => 'code-bracket', 'route' => 'student.projects.index', 'roles' => ['student']],
                 ['label' => __('Skills'), 'icon' => 'sparkles', 'route' => 'student.skills', 'roles' => ['student']],
@@ -37,7 +39,8 @@
                 ['label' => __('Weekly summaries'), 'icon' => 'calendar-days', 'route' => 'student.weekly', 'roles' => ['student']],
                 ['label' => __('My supervisees'), 'icon' => 'users', 'route' => 'supervisor.students.index', 'roles' => ['supervisor']],
                 ['label' => __('Approvals'), 'icon' => 'clipboard-document-check', 'route' => 'admin.approvals', 'roles' => ['admin', 'super_admin']],
-                ['label' => __('Content'), 'icon' => 'newspaper', 'route' => 'admin.content.index', 'roles' => ['admin', 'super_admin']],
+                ['label' => __('Manage platform'), 'icon' => 'cog-6-tooth', 'route' => 'admin.manage', 'roles' => ['admin', 'super_admin']],
+                ['label' => __('Newsletter'), 'icon' => 'envelope', 'route' => 'admin.newsletter', 'roles' => ['admin', 'super_admin']],
             ],
         ],
     ];
