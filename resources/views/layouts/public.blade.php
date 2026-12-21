@@ -55,10 +55,10 @@
                     </div>
                 </div>
 
-                <nav class="flex items-center gap-5 overflow-x-auto border-t border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 lg:hidden">
+                <nav aria-label="Primary" class="flex snap-x items-center gap-1 overflow-x-auto overscroll-x-contain border-t border-white/10 px-3 py-1.5 text-sm font-medium text-zinc-200 [mask-image:linear-gradient(to_right,black_92%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
                     @foreach (collect($publicNav)->filter(fn (array $item): bool => Route::has($item['route'])) as $item)
                         <a href="{{ route($item['route']) }}" wire:navigate
-                           class="whitespace-nowrap pb-0.5 {{ request()->routeIs($item['route']) ? 'border-b border-brand-400 text-brand-400' : 'hover:text-white' }}">
+                           class="shrink-0 snap-start whitespace-nowrap rounded-full px-2.5 py-1.5 transition {{ request()->routeIs($item['route']) ? 'bg-brand-600/20 text-brand-300' : 'hover:bg-white/10 hover:text-white' }}">
                             {{ $item['label'] }}
                         </a>
                     @endforeach
