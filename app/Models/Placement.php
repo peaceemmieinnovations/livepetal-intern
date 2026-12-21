@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,12 +26,13 @@ use Illuminate\Support\Carbon;
  * @property-read User|null $supervisor
  * @property-read Cohort $cohort
  */
-#[Fillable([
-    'student_id', 'cohort_id', 'supervisor_id',
-    'training_area', 'unit', 'starts_on', 'ends_on', 'status', 'notes', 'approved_at',
-])]
 class Placement extends Model
 {
+    protected $fillable = [
+        'student_id', 'cohort_id', 'supervisor_id',
+        'training_area', 'unit', 'starts_on', 'ends_on', 'status', 'notes', 'approved_at',
+    ];
+
     /** @use HasFactory<PlacementFactory> */
     use HasFactory;
 

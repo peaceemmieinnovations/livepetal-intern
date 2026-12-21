@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,9 +13,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $decision
  * @property string|null $comments
  */
-#[Fillable(['report_version_id', 'reviewer_id', 'decision', 'comments'])]
 class ReportReview extends Model
 {
+    protected $fillable = ['report_version_id', 'reviewer_id', 'decision', 'comments'];
+
     /** @use HasFactory<ReportReviewFactory> */
     use HasFactory;
 

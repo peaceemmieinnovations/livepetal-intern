@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,12 +19,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $target_id
  * @property array<string, mixed>|null $metadata
  */
-#[Fillable([
-    'actor_id', 'action', 'description', 'target_type', 'target_id',
-    'metadata', 'ip_address', 'user_agent',
-])]
 class AuditLog extends Model
 {
+    protected $fillable = [
+        'actor_id', 'action', 'description', 'target_type', 'target_id',
+        'metadata', 'ip_address', 'user_agent',
+    ];
+
     /** @use HasFactory<AuditLogFactory> */
     use HasFactory;
 

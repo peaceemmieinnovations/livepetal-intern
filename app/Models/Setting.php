@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -17,9 +16,10 @@ use Illuminate\Support\Facades\Cache;
  * @property string $group
  * @property string $type
  */
-#[Fillable(['key', 'value', 'group', 'type'])]
 class Setting extends Model
 {
+    protected $fillable = ['key', 'value', 'group', 'type'];
+
     /** @use HasFactory<SettingFactory> */
     use HasFactory;
 

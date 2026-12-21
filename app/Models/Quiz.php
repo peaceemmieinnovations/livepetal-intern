@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['course_id', 'course_module_id', 'title', 'description', 'pass_percentage', 'is_published'])]
 class Quiz extends Model
 {
+    protected $fillable = ['course_id', 'course_module_id', 'title', 'description', 'pass_percentage', 'is_published'];
+
     protected function casts(): array
     {
         return ['is_published' => 'boolean', 'pass_percentage' => 'integer'];

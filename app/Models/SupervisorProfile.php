@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,12 +21,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable([
-    'user_id', 'job_title', 'team', 'phone', 'office_location',
-    'bio', 'specialisms', 'accepting_reviews',
-])]
 class SupervisorProfile extends Model
 {
+    protected $fillable = [
+        'user_id', 'job_title', 'team', 'phone', 'office_location',
+        'bio', 'specialisms', 'accepting_reviews',
+    ];
+
     /** @use HasFactory<SupervisorProfileFactory> */
     use HasFactory;
 

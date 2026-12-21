@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\CommentStatus;
 use App\Enums\CommunityPostType;
 use App\Enums\Visibility;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,12 +28,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CommunityPostType $post_type
  * @property bool $is_solved
  */
-#[Fillable([
-    'user_id', 'project_id', 'post_type', 'body', 'tags', 'visibility', 'status',
-    'is_pinned', 'pinned_by', 'pinned_at', 'is_solved', 'solved_by', 'solved_at',
-])]
 class CommunityPost extends Model
 {
+    protected $fillable = [
+        'user_id', 'project_id', 'post_type', 'body', 'tags', 'visibility', 'status',
+        'is_pinned', 'pinned_by', 'pinned_at', 'is_solved', 'solved_by', 'solved_at',
+    ];
+
     /** @use HasFactory<CommunityPostFactory> */
     use HasFactory, SoftDeletes;
 

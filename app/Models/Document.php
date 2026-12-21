@@ -6,7 +6,6 @@ use App\Enums\DocumentType;
 use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
 use App\Models\Concerns\ResetsVerificationOnEdit;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,12 +13,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable([
-    'user_id', 'type', 'title', 'description', 'disk', 'path', 'original_name',
-    'mime_type', 'size', 'visibility', 'review_status', 'verified_by', 'verified_at',
-])]
 class Document extends Model
 {
+    protected $fillable = [
+        'user_id', 'type', 'title', 'description', 'disk', 'path', 'original_name',
+        'mime_type', 'size', 'visibility', 'review_status', 'verified_by', 'verified_at',
+    ];
+
     use HasFactory, ResetsVerificationOnEdit, SoftDeletes;
 
     protected function casts(): array

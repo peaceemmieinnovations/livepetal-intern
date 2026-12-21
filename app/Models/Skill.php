@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,9 +16,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $description
  * @property bool $is_active
  */
-#[Fillable(['name', 'slug', 'category', 'description', 'is_active'])]
 class Skill extends Model
 {
+    protected $fillable = ['name', 'slug', 'category', 'description', 'is_active'];
+
     /** @use HasFactory<SkillFactory> */
     use HasFactory;
 

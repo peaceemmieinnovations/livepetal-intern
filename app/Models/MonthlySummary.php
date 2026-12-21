@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ActivityStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,13 +18,14 @@ use Illuminate\Support\Carbon;
  * @property string|null $supervisor_feedback
  * @property ActivityStatus $status
  */
-#[Fillable([
-    'student_profile_id', 'month_starts_on', 'month_ends_on', 'summary', 'major_learning',
-    'challenges', 'achievements', 'student_reflection', 'supervisor_feedback',
-    'activity_ids', 'skill_ids', 'project_ids', 'status', 'submitted_at',
-])]
 class MonthlySummary extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'month_starts_on', 'month_ends_on', 'summary', 'major_learning',
+        'challenges', 'achievements', 'student_reflection', 'supervisor_feedback',
+        'activity_ids', 'skill_ids', 'project_ids', 'status', 'submitted_at',
+    ];
+
     /** @use HasFactory<MonthlySummaryFactory> */
     use HasFactory, SoftDeletes;
 

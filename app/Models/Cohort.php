@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -23,9 +22,10 @@ use Illuminate\Support\Carbon;
  * @property string $status
  * @property string|null $notes
  */
-#[Fillable(['name', 'slug', 'academic_year', 'starts_on', 'ends_on', 'status', 'notes', 'created_by'])]
 class Cohort extends Model
 {
+    protected $fillable = ['name', 'slug', 'academic_year', 'starts_on', 'ends_on', 'status', 'notes', 'created_by'];
+
     /** @use HasFactory<CohortFactory> */
     use HasFactory, SoftDeletes;
 

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\FeedbackCategory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,12 +22,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|null $subject_id
  * @property bool $is_shared_with_student
  */
-#[Fillable([
-    'student_profile_id', 'supervisor_id', 'category', 'comments', 'rating',
-    'subject_type', 'subject_id', 'recommendations', 'is_shared_with_student',
-])]
 class SupervisorFeedback extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'supervisor_id', 'category', 'comments', 'rating',
+        'subject_type', 'subject_id', 'recommendations', 'is_shared_with_student',
+    ];
+
     /** @use HasFactory<SupervisorFeedbackFactory> */
     use HasFactory, SoftDeletes;
 

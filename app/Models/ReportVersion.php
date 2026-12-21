@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ReportStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,12 +18,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property ReportStatus $status
  * @property array<string, mixed>|null $source_snapshot
  */
-#[Fillable([
-    'report_id', 'version_number', 'status', 'generated_by', 'generated_at',
-    'edited_by', 'edited_at', 'source_snapshot', 'generation_notes',
-])]
 class ReportVersion extends Model
 {
+    protected $fillable = [
+        'report_id', 'version_number', 'status', 'generated_by', 'generated_at',
+        'edited_by', 'edited_at', 'source_snapshot', 'generation_notes',
+    ];
+
     /** @use HasFactory<ReportVersionFactory> */
     use HasFactory;
 

@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
-#[Fillable([
-    'uuid', 'course_id', 'user_id', 'recipient_name', 'serial_number',
-    'issued_at', 'document_id',
-])]
 class CourseCertificate extends Model
 {
+    protected $fillable = [
+        'uuid', 'course_id', 'user_id', 'recipient_name', 'serial_number',
+        'issued_at', 'document_id',
+    ];
+
     use HasFactory;
 
     protected function casts(): array

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ContentStatus;
 use App\Enums\CourseLevel;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,12 +11,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
-#[Fillable([
-    'title', 'slug', 'summary', 'description', 'level', 'category_id',
-    'estimated_minutes', 'status', 'created_by', 'published_at',
-])]
 class Course extends Model
 {
+    protected $fillable = [
+        'title', 'slug', 'summary', 'description', 'level', 'category_id',
+        'estimated_minutes', 'status', 'created_by', 'published_at',
+    ];
+
     use HasFactory;
 
     protected function casts(): array

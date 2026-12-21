@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ContentStatus;
 use App\Enums\Visibility;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -25,13 +24,14 @@ use Illuminate\Support\Str;
  * @property bool $contains_company_confidential
  * @property Visibility $visibility
  */
-#[Fillable([
-    'student_profile_id', 'skill_id', 'reviewed_by', 'title', 'slug', 'summary', 'body',
-    'type', 'tags', 'status', 'visibility', 'contains_company_confidential',
-    'reviewer_note', 'published_at',
-])]
 class KnowledgeResource extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'skill_id', 'reviewed_by', 'title', 'slug', 'summary', 'body',
+        'type', 'tags', 'status', 'visibility', 'contains_company_confidential',
+        'reviewer_note', 'published_at',
+    ];
+
     /** @use HasFactory<KnowledgeResourceFactory> */
     use HasFactory, SoftDeletes;
 

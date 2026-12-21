@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ContentStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,14 +23,15 @@ use Illuminate\Support\Str;
  * @property Carbon|null $deadline
  * @property Carbon|null $published_at
  */
-#[Fillable([
-    'created_by', 'title', 'slug', 'team', 'employment_type', 'location', 'is_remote',
-    'summary', 'description', 'responsibilities', 'requirements', 'benefits',
-    'skill_ids', 'deadline', 'is_accepting_applications', 'applications_open_at',
-    'applications_close_at', 'status', 'is_featured', 'published_at',
-])]
 class JobPosting extends Model
 {
+    protected $fillable = [
+        'created_by', 'title', 'slug', 'team', 'employment_type', 'location', 'is_remote',
+        'summary', 'description', 'responsibilities', 'requirements', 'benefits',
+        'skill_ids', 'deadline', 'is_accepting_applications', 'applications_open_at',
+        'applications_close_at', 'status', 'is_featured', 'published_at',
+    ];
+
     /** @use HasFactory<JobPostingFactory> */
     use HasFactory, SoftDeletes;
 

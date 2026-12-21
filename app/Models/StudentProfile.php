@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,19 +10,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable([
-    'user_id', 'institution_id', 'department_id', 'programme_id', 'cohort_id',
-    'student_id_number', 'level', 'graduation_year', 'phone', 'location',
-    'bio', 'learning_goals', 'professional_interests', 'portfolio_links',
-    'github_url', 'linkedin_url', 'website_url',
-    'emergency_contact_name', 'emergency_contact_phone',
-    'is_public', 'show_bio', 'show_academic', 'show_skills', 'show_projects',
-    'show_certificates', 'show_links', 'show_email', 'show_location',
-    'hire_available', 'hire_headline', 'hire_preference', 'show_experience',
-    'approved_at', 'approved_by',
-])]
 class StudentProfile extends Model
 {
+    protected $fillable = [
+        'user_id', 'institution_id', 'department_id', 'programme_id', 'cohort_id',
+        'student_id_number', 'level', 'graduation_year', 'phone', 'location',
+        'bio', 'learning_goals', 'professional_interests', 'portfolio_links',
+        'github_url', 'linkedin_url', 'website_url',
+        'emergency_contact_name', 'emergency_contact_phone',
+        'is_public', 'show_bio', 'show_academic', 'show_skills', 'show_projects',
+        'show_certificates', 'show_links', 'show_email', 'show_location',
+        'hire_available', 'hire_headline', 'hire_preference', 'show_experience',
+        'approved_at', 'approved_by',
+    ];
+
     use HasFactory;
 
     protected function casts(): array

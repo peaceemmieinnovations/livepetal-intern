@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,9 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $opportunity_id
  * @property int $user_id
  */
-#[Fillable(['opportunity_id', 'user_id'])]
 class SavedOpportunity extends Model
 {
+    protected $fillable = ['opportunity_id', 'user_id'];
+
     /** @use HasFactory<SavedOpportunityFactory> */
     use HasFactory;
 

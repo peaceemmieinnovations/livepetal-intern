@@ -6,7 +6,6 @@ use App\Enums\ProjectStatus;
 use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
 use App\Models\Concerns\ResetsVerificationOnEdit;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,13 +15,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable([
-    'student_profile_id', 'name', 'slug', 'description', 'problem', 'solution', 'role',
-    'technologies', 'documentation', 'starts_on', 'ends_on', 'status', 'repository_url',
-    'live_url', 'visibility', 'review_status', 'verified_by', 'verified_at', 'verifier_note',
-])]
 class Project extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'name', 'slug', 'description', 'problem', 'solution', 'role',
+        'technologies', 'documentation', 'starts_on', 'ends_on', 'status', 'repository_url',
+        'live_url', 'visibility', 'review_status', 'verified_by', 'verified_at', 'verifier_note',
+    ];
+
     use HasFactory, ResetsVerificationOnEdit, SoftDeletes;
 
     protected function casts(): array

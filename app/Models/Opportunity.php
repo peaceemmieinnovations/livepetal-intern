@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ContentStatus;
 use App\Enums\OpportunityType;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -28,12 +27,13 @@ use Illuminate\Support\Str;
  * @property ContentStatus $status
  * @property bool $is_remote
  */
-#[Fillable([
-    'created_by', 'title', 'slug', 'organization', 'description', 'type', 'location',
-    'is_remote', 'deadline', 'external_url', 'status', 'published_at',
-])]
 class Opportunity extends Model
 {
+    protected $fillable = [
+        'created_by', 'title', 'slug', 'organization', 'description', 'type', 'location',
+        'is_remote', 'deadline', 'external_url', 'status', 'published_at',
+    ];
+
     /** @use HasFactory<OpportunityFactory> */
     use HasFactory, SoftDeletes;
 

@@ -5,19 +5,19 @@ namespace App\Models;
 use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
 use App\Models\Concerns\ResetsVerificationOnEdit;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable([
-    'student_profile_id', 'title', 'issuer', 'issued_on', 'credential_url',
-    'document_id', 'visibility', 'review_status', 'verified_by', 'verified_at',
-])]
 class Certificate extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'title', 'issuer', 'issued_on', 'credential_url',
+        'document_id', 'visibility', 'review_status', 'verified_by', 'verified_at',
+    ];
+
     use HasFactory, ResetsVerificationOnEdit, SoftDeletes;
 
     protected function casts(): array

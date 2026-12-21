@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\ActivityStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,13 +23,14 @@ use Illuminate\Support\Carbon;
  * @property array<int, int>|null $project_ids
  * @property ActivityStatus $status
  */
-#[Fillable([
-    'student_profile_id', 'week_starts_on', 'week_ends_on', 'summary', 'major_learning',
-    'challenges', 'achievements', 'next_week_goals', 'activity_ids', 'skill_ids',
-    'project_ids', 'status', 'submitted_at', 'reviewed_by', 'reviewed_at', 'reviewer_note',
-])]
 class WeeklySummary extends Model
 {
+    protected $fillable = [
+        'student_profile_id', 'week_starts_on', 'week_ends_on', 'summary', 'major_learning',
+        'challenges', 'achievements', 'next_week_goals', 'activity_ids', 'skill_ids',
+        'project_ids', 'status', 'submitted_at', 'reviewed_by', 'reviewed_at', 'reviewer_note',
+    ];
+
     /** @use HasFactory<WeeklySummaryFactory> */
     use HasFactory, SoftDeletes;
 

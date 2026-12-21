@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\CommentStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -23,12 +22,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $body
  * @property CommentStatus $status
  */
-#[Fillable([
-    'blog_post_id', 'user_id', 'parent_id', 'guest_name', 'guest_email',
-    'body', 'status', 'moderated_by', 'moderated_at',
-])]
 class BlogComment extends Model
 {
+    protected $fillable = [
+        'blog_post_id', 'user_id', 'parent_id', 'guest_name', 'guest_email',
+        'body', 'status', 'moderated_by', 'moderated_at',
+    ];
+
     /** @use HasFactory<BlogCommentFactory> */
     use HasFactory;
 

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,12 +18,13 @@ use Illuminate\Support\Carbon;
  * @property int $progress_percent
  * @property Carbon|null $completed_at
  */
-#[Fillable([
-    'course_id', 'user_id', 'enrolled_at', 'started_at', 'completed_at',
-    'last_accessed_at', 'progress_percent',
-])]
 class CourseEnrollment extends Model
 {
+    protected $fillable = [
+        'course_id', 'user_id', 'enrolled_at', 'started_at', 'completed_at',
+        'last_accessed_at', 'progress_percent',
+    ];
+
     /** @use HasFactory<CourseEnrollmentFactory> */
     use HasFactory;
 
