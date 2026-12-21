@@ -87,6 +87,16 @@ new class extends Component
         </div>
     </header>
 
+    <section data-reveal class="mt-8 rounded-3xl border-2 border-lime-300 bg-lime-50 p-6 dark:border-lime-800 dark:bg-lime-950/30" aria-label="{{ __('New to tech') }}">
+        <p class="eyebrow">{{ __('New to tech?') }}</p>
+        <h2 class="mt-2 text-2xl font-extrabold">{{ __('Start here: tech from zero') }}</h2>
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ __('Never learned tech before? This gentle first course uses plain words, tiny tasks and checklists. Watch, pause, do it, tick it off — no experience needed.') }}</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+            <a href="{{ route('courses.show', 'start-here-tech-from-zero') }}" wire:navigate class="rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-emerald-800">{{ __('Start from zero →') }}</a>
+            <span class="self-center text-sm font-bold text-emerald-800 dark:text-emerald-300">{{ __('8 tiny lessons · free · phone friendly') }}</span>
+        </div>
+    </section>
+
     <section data-reveal class="mt-8" aria-label="{{ __('Beginner to pro learning path') }}">
         <p class="eyebrow">{{ __('Beginner to pro') }}</p>
         <h2 class="mt-2 text-2xl font-extrabold">{{ __('One clear path. Real proof at every step.') }}</h2>

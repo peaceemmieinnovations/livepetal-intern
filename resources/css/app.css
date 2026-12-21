@@ -358,3 +358,19 @@ select:focus[data-flux-control] {
         [data-gallery-card] img, [data-gallery-item] img { max-width: 100%; }
     }
 }
+
+/* Beginner lessons: plain headings, storyboard scenes, tick-off tasks */
+@layer utilities{
+ .lp-lesson-heading{margin-top:1.6rem;font-size:1.05rem;font-weight:900;color:#065f46}
+ .dark .lp-lesson-heading{color:#6ee7b7}
+ .lp-task{display:flex;gap:.7rem;align-items:flex-start;margin-top:.55rem;padding:.8rem .9rem;border:1px solid rgb(6 95 70/.18);border-radius:1rem;background:rgb(236 253 245/.7);cursor:pointer;line-height:1.55}
+ .dark .lp-task{background:rgb(6 78 59/.25)}
+ .lp-task input{width:1.35rem;height:1.35rem;margin-top:.15rem;accent-color:#059669;flex-shrink:0}
+ .lp-task:has(input:checked) span{text-decoration:line-through;opacity:.65}
+ .lp-scene{margin-top:.7rem;padding:.9rem 1rem;border-left:4px solid #a3e635;border-radius:0 1rem 1rem 0;background:rgb(247 254 231/.8)}
+ .dark .lp-scene{background:rgb(54 83 20/.3)}
+ .lp-scene-time{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#3f6212}
+ .dark .lp-scene-time{color:#bef264}
+ .lp-scene p{margin-top:.3rem}
+ .lp-glossary{margin-top:.35rem;padding-left:.4rem}
+}

@@ -101,7 +101,29 @@ new class extends Component
 
     public function renderLesson(?string $content): string
     {
-        $headings = ['OBJECTIVE', 'WHY THIS MATTERS', 'LEARN', 'WORKED EXAMPLE', 'STEP BY STEP', 'EXERCISE', 'PROJECT CHECKPOINT', 'COMMON MISTAKES', 'RESOURCES', 'DELIVERABLE', 'CHECK YOURSELF'];
+        // Plain-language labels: beginners should never need a dictionary
+        // to understand the lesson structure itself.
+        $headings = [
+            'START HERE' => 'Start here — read this first',
+            'IN SIMPLE WORDS' => 'In simple words',
+            'WORDS TO KNOW' => 'Words to know',
+            'BEFORE YOU START' => 'Before you start — tick each one',
+            'WATCH FIRST — VIDEO SCRIPT AND STORYBOARD' => 'Watch first — video storyboard',
+            'OBJECTIVE' => 'By the end, you can…',
+            'WHY THIS MATTERS' => 'Why this helps you',
+            'LEARN' => 'Learn it slowly',
+            'WORKED EXAMPLE' => 'See one done for you',
+            'STEP BY STEP' => 'Do it step by step',
+            'EXERCISE' => 'Your turn — practise',
+            'PROJECT CHECKPOINT' => 'Add this to your project',
+            'COMMON MISTAKES' => 'Mistakes everyone makes',
+            'RESOURCES' => 'Helpful links',
+            'DELIVERABLE' => 'What to show as proof',
+            'DO IT NOW — YOUR TASK CHECKLIST' => 'Do it now — tick each task',
+            'IF YOU GET STUCK' => 'If you get stuck',
+            'YOU DID IT' => 'You did it 🎉',
+            'CHECK YOURSELF' => 'Check yourself',
+        ];
         $html = '';
         $code = [];
 
@@ -118,9 +140,25 @@ new class extends Component
                 $html .= '<figure class="mt-4"><img src="'.e($m[1]).'" alt="'.e($m[2]).'" loading="lazy" class="w-full rounded-3xl border border-zinc-200 dark:border-zinc-800"><figcaption class="mt-2 text-xs text-zinc-500">'.e($m[2]).'</figcaption></figure>';
                 continue;
             }
-            if (in_array(trim($line), $headings, true)) {
+            if (isset($headings[trim($line)])) {
                 $flushCode();
-                $html .= '<h3 class="mt-6 text-sm font-extrabold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">'.e(trim($line)).'</h3>';
+                $html .= '<h3 class="lp-lesson-heading">'.e($headings[trim($line)]).'</h3>';
+                continue;
+            }
+            if (preg_match('/^\[ \]\s+(.+)$/', trim($line), $m)) {
+                $flushCode();
+                $key = 'lp-task-'.md5($m[1]);
+                $html .= '<label class="lp-task"><input type="checkbox" data-task-check="'.e($key).'"> <span>'.e($m[1]).'</span></label>';
+                continue;
+            }
+            if (preg_match('/^Scene (\d+) \(([^)]+)\) — Visual: (.+?)\. Say: (.+)$/', trim($line), $m)) {
+                $flushCode();
+                $html .= '<div class="lp-scene"><span class="lp-scene-time">Scene '.e($m[1]).' · '.e($m[2]).'</span><p><strong>See:</strong> '.e($m[3]).'.</p><p><strong>Hear:</strong> “'.e($m[4]).'”</p></div>';
+                continue;
+            }
+            if (preg_match('/^-\s+(.+)$/', trim($line), $m)) {
+                $flushCode();
+                $html .= '<p class="lp-glossary">• '.e($m[1]).'</p>';
                 continue;
             }
             if (preg_match('/^( {4}|\t)/', $line)) {
@@ -183,6 +221,11 @@ new class extends Component
                 </div>
                 <h1 data-hero-title class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ $course->title }}</h1>
                 <p class="mt-4 max-w-2xl leading-7 text-emerald-50/85">{{ $course->summary }}</p>
+                <div class="mt-6 flex flex-wrap gap-2" aria-label="{{ __('How every lesson works') }}">
+                    @foreach ([__('1 · Watch first'), __('2 · Pause'), __('3 · Do the task'), __('4 · Tick it off')] as $howStep)
+                        <span class="lp-chip">{{ $howStep }}</span>
+                    @endforeach
+                </div>
                 <p class="mt-5 text-sm text-emerald-100/80">{{ __('Instructor') }}: <strong class="text-white">{{ $course->author?->name ?? __('LivePetal Intern team') }}</strong></p>
             </header>
 
@@ -223,7 +266,7 @@ new class extends Component
                                 <span class="lp-step-dot shrink-0 {{ $done ? 'is-done' : '' }}">{{ $done ? '✓' : $index + 1 }}</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate font-bold">{{ $module->title }}</span>
-                                    <span class="text-xs text-zinc-500">{{ $module->content_type->label() }} · {{ $module->duration_minutes }}m @if ($nextModule?->id === $module->id && $enrollment) · <strong class="text-emerald-700 dark:text-emerald-300">{{ __('Up next') }}</strong> @endif</span>
+                                    <span class="text-xs text-zinc-500">{{ __('Lesson :n of :total', ['n' => $index + 1, 'total' => $modules->count()]) }} · {{ $module->duration_minutes }} {{ __('minutes') }} @if ($nextModule?->id === $module->id && $enrollment) · <strong class="text-emerald-700 dark:text-emerald-300">{{ __('Up next') }}</strong> @endif</span>
                                 </span>
                                 <span class="lp-chev" aria-hidden="true">⌄</span>
                             </summary>
