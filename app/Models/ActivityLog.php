@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\ActivityStatus;
 use App\Enums\Visibility;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -84,8 +83,7 @@ class ActivityLog extends Model
      * @param  Builder<ActivityLog>  $query
      * @return Builder<ActivityLog>
      */
-    #[Scope]
-    public function reviewed(Builder $query): Builder
+    public function scopeReviewed(Builder $query): Builder
     {
         return $query->where('status', ActivityStatus::Published->value);
     }
@@ -94,8 +92,7 @@ class ActivityLog extends Model
      * @param  Builder<ActivityLog>  $query
      * @return Builder<ActivityLog>
      */
-    #[Scope]
-    public function awaitingReview(Builder $query): Builder
+    public function scopeAwaitingReview(Builder $query): Builder
     {
         return $query->where('status', ActivityStatus::Submitted->value);
     }
@@ -104,8 +101,7 @@ class ActivityLog extends Model
      * @param  Builder<ActivityLog>  $query
      * @return Builder<ActivityLog>
      */
-    #[Scope]
-    public function publicFacing(Builder $query): Builder
+    public function scopePublicFacing(Builder $query): Builder
     {
         return $query->whereIn('visibility', Visibility::publicLevels());
     }
@@ -114,8 +110,7 @@ class ActivityLog extends Model
      * @param  Builder<ActivityLog>  $query
      * @return Builder<ActivityLog>
      */
-    #[Scope]
-    public function betweenDates(Builder $query, Carbon $start, Carbon $end): Builder
+    public function scopeBetweenDates(Builder $query, Carbon $start, Carbon $end): Builder
     {
         return $query->whereBetween('activity_date', [$start, $end]);
     }

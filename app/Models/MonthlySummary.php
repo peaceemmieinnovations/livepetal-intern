@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ActivityStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -52,8 +51,7 @@ class MonthlySummary extends Model
      * @param  Builder<MonthlySummary>  $query
      * @return Builder<MonthlySummary>
      */
-    #[Scope]
-    public function reviewed(Builder $query): Builder
+    public function scopeReviewed(Builder $query): Builder
     {
         return $query->where('status', ActivityStatus::Published->value);
     }

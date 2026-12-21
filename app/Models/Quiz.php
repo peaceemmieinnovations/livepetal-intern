@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,8 +31,7 @@ class Quiz extends Model
         return $this->hasMany(QuizAttempt::class);
     }
 
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
     }

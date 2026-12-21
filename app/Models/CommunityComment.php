@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\CommentStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -69,8 +68,7 @@ class CommunityComment extends Model
      * @param  Builder<CommunityComment>  $query
      * @return Builder<CommunityComment>
      */
-    #[Scope]
-    public function visible(Builder $query): Builder
+    public function scopeVisible(Builder $query): Builder
     {
         return $query->where('status', CommentStatus::Published->value);
     }

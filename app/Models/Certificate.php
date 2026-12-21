@@ -6,7 +6,6 @@ use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
 use App\Models\Concerns\ResetsVerificationOnEdit;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -51,14 +50,12 @@ class Certificate extends Model
         return $this->belongsTo(User::class, 'verified_by');
     }
 
-    #[Scope]
-    public function verified(Builder $query): Builder
+    public function scopeVerified(Builder $query): Builder
     {
         return $query->where('review_status', ReviewStatus::Verified->value);
     }
 
-    #[Scope]
-    public function publicFacing(Builder $query): Builder
+    public function scopePublicFacing(Builder $query): Builder
     {
         return $query
             ->whereIn('visibility', Visibility::publicLevels())

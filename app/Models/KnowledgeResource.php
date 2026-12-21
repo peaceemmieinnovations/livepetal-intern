@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\ContentStatus;
 use App\Enums\Visibility;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -104,8 +103,7 @@ class KnowledgeResource extends Model
      * @param  Builder<KnowledgeResource>  $query
      * @return Builder<KnowledgeResource>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', ContentStatus::Published->value)
             ->where('contains_company_confidential', false)
@@ -116,8 +114,7 @@ class KnowledgeResource extends Model
      * @param  Builder<KnowledgeResource>  $query
      * @return Builder<KnowledgeResource>
      */
-    #[Scope]
-    public function awaitingReview(Builder $query): Builder
+    public function scopeAwaitingReview(Builder $query): Builder
     {
         return $query->where('status', ContentStatus::Draft->value);
     }

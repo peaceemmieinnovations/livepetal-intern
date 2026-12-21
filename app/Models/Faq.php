@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,8 +33,7 @@ class Faq extends Model
      * @param  Builder<Faq>  $query
      * @return Builder<Faq>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true)->orderBy('sort_order')->orderBy('id');
     }

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -54,8 +53,7 @@ class Announcement extends Model
      * @param  Builder<Announcement>  $query
      * @return Builder<Announcement>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published')->whereNotNull('published_at');
     }
@@ -66,8 +64,7 @@ class Announcement extends Model
      * @param  Builder<Announcement>  $query
      * @return Builder<Announcement>
      */
-    #[Scope]
-    public function forUser(Builder $query, User $user): Builder
+    public function scopeForUser(Builder $query, User $user): Builder
     {
         return $query->published()->where(function (Builder $q) use ($user): void {
             $q->where('audience', self::AUDIENCE_ALL);

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ContentStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -102,8 +101,7 @@ class JobPosting extends Model
      * @param  Builder<JobPosting>  $query
      * @return Builder<JobPosting>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', ContentStatus::Published->value)
             ->whereNotNull('published_at');
@@ -113,8 +111,7 @@ class JobPosting extends Model
      * @param  Builder<JobPosting>  $query
      * @return Builder<JobPosting>
      */
-    #[Scope]
-    public function open(Builder $query): Builder
+    public function scopeOpen(Builder $query): Builder
     {
         return $query->published()
             ->where(fn (Builder $q): Builder => $q->whereNull('deadline')->orWhere('deadline', '>=', today()));
@@ -126,8 +123,7 @@ class JobPosting extends Model
      * @param  Builder<JobPosting>  $query
      * @return Builder<JobPosting>
      */
-    #[Scope]
-    public function acceptingApplications(Builder $query): Builder
+    public function scopeAcceptingApplications(Builder $query): Builder
     {
         return $query->open()->where('is_accepting_applications', true);
     }

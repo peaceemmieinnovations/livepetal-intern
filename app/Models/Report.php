@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\ReportStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -89,8 +88,7 @@ class Report extends Model
      * @param  Builder<Report>  $query
      * @return Builder<Report>
      */
-    #[Scope]
-    public function needingAction(Builder $query): Builder
+    public function scopeNeedingAction(Builder $query): Builder
     {
         return $query->whereIn('status', [
             ReportStatus::Submitted->value,

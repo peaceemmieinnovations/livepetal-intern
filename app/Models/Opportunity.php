@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\ContentStatus;
 use App\Enums\OpportunityType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -100,8 +99,7 @@ class Opportunity extends Model
      * @param  Builder<Opportunity>  $query
      * @return Builder<Opportunity>
      */
-    #[Scope]
-    public function published(Builder $query): Builder
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', ContentStatus::Published->value);
     }
@@ -110,8 +108,7 @@ class Opportunity extends Model
      * @param  Builder<Opportunity>  $query
      * @return Builder<Opportunity>
      */
-    #[Scope]
-    public function open(Builder $query): Builder
+    public function scopeOpen(Builder $query): Builder
     {
         return $query->published()
             ->where(fn (Builder $q): Builder => $q->whereNull('deadline')->orWhere('deadline', '>=', today()));
@@ -121,8 +118,7 @@ class Opportunity extends Model
      * @param  Builder<Opportunity>  $query
      * @return Builder<Opportunity>
      */
-    #[Scope]
-    public function closingSoon(Builder $query, int $days = 14): Builder
+    public function scopeClosingSoon(Builder $query, int $days = 14): Builder
     {
         return $query->open()->whereNotNull('deadline')
             ->whereBetween('deadline', [today(), today()->addDays($days)]);
