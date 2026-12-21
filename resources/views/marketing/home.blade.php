@@ -11,7 +11,7 @@
                     {{ __('For LivePetal IT students') }}
                 </flux:badge>
                 <p><span class="lp-eyebrow-v3">{{ __('A better way to do SIWES') }}</span></p>
-                <h1 data-hero-title class="lp-hero-title-v3 mt-6"><span class="lp-line">{{ __('Learn it.') }}</span><span class="lp-line lp-grad-lime">{{ __('Build it.') }}</span><span class="lp-line lp-grad-petal">{{ __('Prove it.') }}</span></h1>
+                <h1 data-hero-title class="lp-hero-title-v3 mt-6"><span class="lp-line block whitespace-nowrap">{{ __('Learn it.') }}</span><span class="lp-line lp-grad-lime block whitespace-nowrap">{{ __('Build it.') }}</span><span class="lp-line lp-grad-petal block whitespace-nowrap">{{ __('Prove it.') }}</span></h1>
                 <flux:text data-hero-copy size="xl" class="mt-6 block max-w-xl text-emerald-50/85">
                     {{ __('Courses and quizzes, a six-month skill plan, daily records that compile into your IT report and slides, and a public portfolio of real work.') }}
                 </flux:text>
