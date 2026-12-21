@@ -35,11 +35,16 @@ enum Visibility: string
     /**
      * Visibility levels a record must reach before it may appear publicly.
      *
+     * Community is deliberately NOT public: a trainee who shares work with
+     * signed-in trainees and staff has not agreed to guest-facing pages
+     * such as /products. Only an explicit public-portfolio choice may be
+     * shown to anyone.
+     *
      * @return array<int, string>
      */
     public static function publicLevels(): array
     {
-        return [self::Community->value, self::PublicPortfolio->value];
+        return [self::PublicPortfolio->value];
     }
 
     /**
