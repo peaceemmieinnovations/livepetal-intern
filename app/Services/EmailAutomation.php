@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Services;
+
 use App\Mail\BrandedTemplateMail;
 use App\Models\CourseCertificate;
 use App\Models\CourseEnrollment;
@@ -8,7 +10,18 @@ use App\Models\EmailPreference;
 use App\Models\QuizAttempt;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
+/**
+ * Transactional email for learning events.
+ *
+ * Email must never break the action that triggered it: with the sync
+ * queue on the shared host, an SMTP failure would otherwise fail
+ * enrolment, lesson completion, quiz submission or certificate issue,
+ * and the dedupe log written before sending would block every retry.
+ * Failures are reported, the dedupe log is removed so a later trigger
+ * can retry, and the caller always continues.
+ */
 class EmailAutomation
 {
     public function welcome(User $user): bool
@@ -23,6 +36,7 @@ class EmailAutomation
     public function courseEnrolled(CourseEnrollment $enrollment): bool
     {
         $enrollment->loadMissing(['user', 'course']);
+
         return $this->send($enrollment->user, 'course_enrolled', "enrolled:{$enrollment->id}", 'course-enrolled',
             'You are enrolled: '.$enrollment->course->title, [
                 'name' => $enrollment->user->name, 'courseTitle' => $enrollment->course->title,
@@ -35,8 +49,11 @@ class EmailAutomation
     public function courseProgress(CourseEnrollment $enrollment): bool
     {
         $milestone = collect([100, 75, 50, 25])->first(fn (int $m): bool => $enrollment->progress_percent >= $m);
-        if ($milestone === null) return false;
+        if ($milestone === null) {
+            return false;
+        }
         $enrollment->loadMissing(['user', 'course']);
+
         return $this->send($enrollment->user, 'course_progress', "progress:{$enrollment->id}:{$milestone}", 'course-progress',
             "{$milestone}% complete: {$enrollment->course->title}", [
                 'name' => $enrollment->user->name, 'courseTitle' => $enrollment->course->title,
@@ -50,6 +67,7 @@ class EmailAutomation
     public function quizResult(QuizAttempt $attempt): bool
     {
         $attempt->loadMissing(['user', 'quiz.course']);
+
         return $this->send($attempt->user, 'quiz_result', "quiz:{$attempt->id}", 'quiz-result',
             ($attempt->passed ? 'You passed: ' : 'Quiz result: ').$attempt->quiz->title, [
                 'name' => $attempt->user->name, 'quizTitle' => $attempt->quiz->title,
@@ -63,6 +81,7 @@ class EmailAutomation
     public function certificate(CourseCertificate $certificate): bool
     {
         $certificate->loadMissing(['user', 'course']);
+
         return $this->send($certificate->user, 'certificate', "certificate:{$certificate->id}", 'certificate',
             'Certificate earned: '.$certificate->course->title, [
                 'name' => $certificate->recipient_name, 'courseTitle' => $certificate->course->title,
@@ -86,6 +105,7 @@ class EmailAutomation
     public function weeklyDigest(User $user, array $stats): bool
     {
         $week = now()->format('o-\WW');
+
         return $this->send($user, 'weekly_digest', "digest:{$user->id}:{$week}", 'weekly-digest',
             'Your LivePetal week in proof', [
                 'name' => $user->name, 'stats' => $stats,
@@ -97,14 +117,34 @@ class EmailAutomation
     /** @param array<string, mixed> $data */
     private function send(?User $user, string $event, string $dedupeKey, string $template, string $subject, array $data, ?string $preference = null): bool
     {
-        if ($user === null || blank($user->email)) return false;
-        if ($preference !== null && ! EmailPreference::forUser($user)->{$preference}) return false;
+        if ($user === null || blank($user->email)) {
+            return false;
+        }
+
+        if ($preference !== null && ! EmailPreference::forUser($user)->{$preference}) {
+            return false;
+        }
+
         $log = EmailAutomationLog::query()->firstOrCreate(
             ['dedupe_key' => $dedupeKey],
             ['user_id' => $user->id, 'email' => $user->email, 'event' => $event, 'metadata' => ['template' => $template], 'queued_at' => now()],
         );
-        if (! $log->wasRecentlyCreated) return false;
-        Mail::to($user->email)->queue(new BrandedTemplateMail($template, $subject, $data));
+
+        if (! $log->wasRecentlyCreated) {
+            return false;
+        }
+
+        try {
+            Mail::to($user->email)->queue(new BrandedTemplateMail($template, $subject, $data));
+        } catch (Throwable $exception) {
+            // Never let mail break learning. Drop the dedupe log so the
+            // next trigger retries instead of being blocked forever.
+            $log->delete();
+            report($exception);
+
+            return false;
+        }
+
         return true;
     }
 }
