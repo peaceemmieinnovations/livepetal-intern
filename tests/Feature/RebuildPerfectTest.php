@@ -96,6 +96,15 @@ test('founding cohort page renders people and products', function () {
     $this->get(route('founding.index'))
         ->assertOk()
         ->assertSee('Peace Olamiposi Folorunso')
+        ->assertSee('Heskay')
+        ->assertSee('Frontend Developer · Founding intern')
+        ->assertSee('/images/founding/heskay.svg')
+        ->assertSee('/images/founding/kenny.svg')
+        ->assertSee('Marvellous')
+        ->assertSee('/images/founding/marvellous.svg')
+        ->assertSee('Messianic Pen')
+        ->assertSee('/images/founding/messianic-pen.svg')
+        ->assertSee('/images/founding/goodnews.svg')
         ->assertSee('Salem.Edu');
 });
 
