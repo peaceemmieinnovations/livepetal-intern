@@ -106,7 +106,7 @@ new class extends Component
             </section>
         @endif
 
-        @if($stories->isNotEmpty())<section class="mt-14"><flux:heading size="xl">Student experience</flux:heading><div class="mt-6 grid gap-5 md:grid-cols-2">@foreach($stories as $story)<article class="premium-card overflow-hidden">@if($story->embedUrl())<iframe src="{{ $story->embedUrl() }}" class="aspect-video w-full" loading="lazy" allowfullscreen></iframe>@elseif($story->isDirectVideo())<video controls preload="none" class="aspect-video w-full object-cover"><source src="{{ $story->video_url }}"></video>@endif<div class="p-6"><h3 class="font-semibold">{{ $story->title }}</h3><p class="mt-2 text-sm">{{ $story->summary }}</p></div></article>@endforeach</div></section>@endif
+        @if($stories->isNotEmpty())<section class="mt-14"><flux:heading size="xl">Student experience</flux:heading><div class="mt-6 grid gap-5 md:grid-cols-2">@foreach($stories as $story)<article class="premium-card overflow-hidden">@if($story->embedUrl())<iframe src="{{ $story->embedUrl() }}" class="aspect-video w-full" loading="lazy" allowfullscreen></iframe>@elseif($story->isDirectVideo())<video controls preload="metadata" playsinline class="aspect-video w-full object-cover"><source src="{{ $story->video_url }}"></video>@endif<div class="p-6"><h3 class="font-semibold">{{ $story->title }}</h3><p class="mt-2 text-sm">{{ $story->summary }}</p></div></article>@endforeach</div></section>@endif
         @if ($profile->show_academic && ($profile->institution || $profile->programme))
             <section class="mt-14">
                 <flux:heading size="xl">{{ __('Education') }}</flux:heading>

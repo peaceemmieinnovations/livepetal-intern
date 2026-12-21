@@ -82,7 +82,7 @@
             <div class="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
                 @foreach ($stats as $stat)
                     <div class="text-center">
-                        <p data-counter="{{ $stat['value'] }}" class="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $stat['value'] }}</p>
+                        <p data-counter="{{ $stat['value'] }}" aria-label="{{ $stat['value'] }} {{ $stat['label'] }}" class="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $stat['value'] }}</p>
                         <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ $stat['label'] }}</p>
                     </div>
                 @endforeach
@@ -162,7 +162,7 @@
                 @foreach ($featuredCourses as $course)
                     <article data-course-card data-tilt class="premium-card relative flex flex-col overflow-hidden p-6">
                         <div class="flex items-center justify-between gap-3">
-                            <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom">{{ $course->level->label() }}</flux:badge>
+                            <flux:badge :color="$course->level->badgeVariant()" size="sm" inset="top bottom" class="lp-badge-contrast">{{ $course->level->label() }}</flux:badge>
                             <span class="text-xs text-zinc-500 dark:text-zinc-400">{{ __(':minutes min', ['minutes' => $course->estimated_minutes]) }}</span>
                         </div>
                         <h3 class="mt-6 text-lg font-semibold">
@@ -226,7 +226,7 @@
 
             @if (! empty($founding['video']))
                 <figure class="mx-auto mt-10 max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
-                    <video controls preload="none" poster="{{ $founding['video']['poster'] }}" class="aspect-[9/16] w-full object-cover">
+                    <video controls preload="metadata" playsinline poster="{{ $founding['video']['poster'] }}" class="aspect-[9/16] w-full object-cover">
                         <source src="{{ $founding['video']['src'] }}" type="video/mp4">
                     </video>
                     <figcaption class="px-4 py-3 text-sm text-zinc-300">{{ $founding['video']['caption'] }}</figcaption>
