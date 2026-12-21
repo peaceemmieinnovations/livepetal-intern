@@ -187,7 +187,7 @@
             <h2 data-split class="mt-4 text-3xl font-semibold tracking-tight text-white">{{ __('The students who brought this initiative') }}</h2>
             <p class="mt-3 max-w-2xl text-zinc-300">{{ $founding['credit'] ?? '' }}</p>
 
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($founding['people'] ?? [] as $person)
                     <article data-gallery-card data-tilt class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
                         @if (! empty($person['photo']))<img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" class="aspect-[4/5] w-full object-cover" loading="lazy" />@else<div class="grid aspect-[4/5] w-full place-items-center bg-gradient-to-br from-emerald-900 to-zinc-900 text-6xl font-black text-lime-300" aria-hidden="true">{{ Str::substr($person['name'], 0, 1) }}</div>@endif
@@ -215,7 +215,7 @@
                 @endforeach
             </div>
 
-            <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div class="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach (array_slice($founding['gallery'] ?? [], 0, 10) as $photo)
                     <figure data-gallery-item class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
                         <img src="{{ $photo['image'] }}" alt="{{ $photo['caption'] }}" class="aspect-[3/4] w-full object-cover transition duration-500 hover:scale-105" loading="lazy" />

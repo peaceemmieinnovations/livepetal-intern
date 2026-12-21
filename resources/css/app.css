@@ -346,3 +346,13 @@ select:focus[data-flux-control] {
     [data-hero-badge] { background: rgb(4 47 36 / .92) !important; color: #ecfccb !important; border-color: rgb(163 230 53 / .55) !important; font-weight: 700; }
     .lp-badge-contrast { font-weight: 800 !important; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
 }
+
+/* QA: founding mobile pills/cards never cut off */
+@layer utilities {
+    .lp-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+    @media (max-width: 767px) {
+        .lp-chip { flex: 1 1 calc(50% - .625rem); justify-content: center; text-align: center; padding: .55rem .7rem; }
+        [data-gallery-card], [data-gallery-item] { min-width: 0; }
+        [data-gallery-card] img, [data-gallery-item] img { max-width: 100%; }
+    }
+}
