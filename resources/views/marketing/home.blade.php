@@ -1,18 +1,18 @@
 <x-layouts::public :title="__('SIWES training, honestly documented')">
     {{-- Hero --}}
-    <section data-motion-hero data-cinematic class="relative isolate overflow-hidden bg-zinc-950">
+    <section data-motion-hero data-cinematic data-hero-v3 class="lp-hero-v3 relative isolate overflow-hidden">
         <div class="hero-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
-        <div class="hero-orb absolute -left-24 top-8 size-72 rounded-full bg-brand-500/30 blur-3xl" aria-hidden="true"></div>
-        <div class="hero-orb-delay absolute -right-20 bottom-0 size-80 rounded-full bg-cyan-400/20 blur-3xl" aria-hidden="true"></div>
+        <div data-depth="-26" class="hero-orb absolute -left-24 top-8 size-72 rounded-full bg-lime-400/25 blur-3xl" aria-hidden="true"></div>
+        <div data-depth="22" class="hero-orb-delay absolute -right-20 bottom-0 size-80 rounded-full bg-rose-400/20 blur-3xl" aria-hidden="true"></div>
         <div class="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-8 lg:py-24">
             <div class="max-w-2xl">
                 <flux:badge data-hero-badge size="sm" pill class="mb-6 border border-white/15 bg-white/10 text-zinc-100">
                     <flux:icon name="sparkles" variant="micro" class="me-1 text-brand-400" />
                     {{ __('For LivePetal IT students') }}
                 </flux:badge>
-                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">{{ __('A better way to do SIWES') }}</p>
-                <h1 data-hero-title class="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">{{ __('Learn it. Build it. Prove it.') }}</h1>
-                <flux:text data-hero-copy size="xl" class="mt-6 block max-w-xl text-zinc-300">
+                <p><span class="lp-eyebrow-v3">{{ __('A better way to do SIWES') }}</span></p>
+                <h1 data-hero-title class="lp-hero-title-v3 mt-6"><span class="lp-line">{{ __('Learn it.') }}</span><span class="lp-line lp-grad-lime">{{ __('Build it.') }}</span><span class="lp-line lp-grad-petal">{{ __('Prove it.') }}</span></h1>
+                <flux:text data-hero-copy size="xl" class="mt-6 block max-w-xl text-emerald-50/85">
                     {{ __('Courses and quizzes, a six-month skill plan, daily records that compile into your IT report and slides, and a public portfolio of real work.') }}
                 </flux:text>
 
@@ -37,22 +37,28 @@
                 </div>
                 <div class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-zinc-300">
                     <span class="inline-flex items-center gap-2"><span class="size-2 rounded-full bg-brand-400"></span>{{ __('Full access for approved LivePetal students') }}</span>
-                    <span class="inline-flex items-center gap-2"><span class="size-2 rounded-full bg-brand-400"></span>{{ __('Initiated by the founding cohort, built with PEl') }}</span>
+                    <span class="inline-flex items-center gap-2"><span class="size-2 rounded-full bg-amber-400"></span>{{ __('Initiated by the founding cohort, built with PEl') }}</span>
                 </div>
+                <div class="mt-8 flex flex-wrap gap-2.5">
+                    <span class="lp-chip"><b>6</b> {{ __('months, planned') }}</span>
+                    <span class="lp-chip"><b>Daily</b> {{ __('records → report') }}</span>
+                    <span class="lp-chip"><b>Real</b> {{ __('projects, verified') }}</span>
+                </div>
+                <p class="mt-10 hidden lg:block"><span class="lp-scroll-cue">{{ __('Scroll the journey') }}</span></p>
             </div>
 
             <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
                 <div class="absolute -inset-4 rounded-[2rem] bg-brand-500/20 blur-2xl" aria-hidden="true"></div>
                 <div class="relative grid grid-cols-12 gap-3 sm:gap-4">
-                    <figure data-hero-figure data-parallax="0.05" class="col-span-7 overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-2xl shadow-black/40">
+                    <figure data-hero-figure data-depth="12" data-parallax="0.05" class="lp-arch lp-photo-ring col-span-7 overflow-hidden border border-amber-100/25 bg-emerald-950">
                         <img src="/images/founding/group-7.svg" alt="{{ __('The founding LivePetal IT cohort') }}" class="h-72 w-full object-cover sm:h-96" />
                         <figcaption class="px-4 py-3 text-xs text-zinc-300">{{ __('The founding cohort') }}</figcaption>
                     </figure>
                     <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
-                        <figure data-hero-figure data-parallax="0.11" class="overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-xl shadow-black/30">
+                        <figure data-hero-figure data-depth="-16" data-parallax="0.11" class="lp-photo-ring overflow-hidden rounded-[2rem] border border-lime-200/25 bg-emerald-950">
                             <img src="/images/founding/goodnews-teaching.svg" alt="{{ __('Goodnews teaching students') }}" class="h-36 w-full object-cover sm:h-48" />
                         </figure>
-                        <div data-float-card class="glass-panel p-5 sm:p-6">
+                        <div data-float-card data-depth="18" class="glass-panel border border-amber-200/25 p-5 sm:p-6">
                             <p class="text-sm font-semibold text-white">{{ __('Peace Olamiposi Folorunso') }}</p>
                             <p class="mt-1 text-sm leading-5 text-zinc-300">{{ __('CEO, Peace Emmie Innovations (PEI) · Founding intern') }}</p>
                         </div>

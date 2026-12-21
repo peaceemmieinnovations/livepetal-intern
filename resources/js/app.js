@@ -224,3 +224,17 @@ function cursorGlowAndVeil() {
         });
     });
 }
+
+// Design v3: hero depth layers follow pointer (desktop, motion-safe)
+if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('[data-hero-v3]').forEach((hero) => {
+        hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+            hero.querySelectorAll('[data-depth]').forEach((el) => {
+                const d = parseFloat(el.dataset.depth || '10');
+                gsap.to(el, { x: x * d, y: y * d, duration: .8, ease: 'power2.out', overwrite: 'auto' });
+            });
+        });
+    });
+}
