@@ -167,7 +167,7 @@ new class extends Component
 };
 ?>
 
-<div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<div class="lp-academy lp-lesson-focus mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <flux:breadcrumbs class="mb-6">
         <flux:breadcrumbs.item :href="route('courses.index')" wire:navigate>{{ __('Courses') }}</flux:breadcrumbs.item>
         <flux:breadcrumbs.item :href="route('courses.show', $course)" wire:navigate>{{ $course->title }}</flux:breadcrumbs.item>
@@ -204,7 +204,7 @@ new class extends Component
                 </ul>
             </section>
 
-            <section class="mt-10" aria-label="{{ __('Curriculum') }}">
+            <section id="curriculum" class="mt-10 scroll-mt-28" aria-label="{{ __('Curriculum') }}">
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <p class="eyebrow">{{ __('Curriculum') }}</p>
@@ -306,7 +306,7 @@ new class extends Component
         </div>
 
         <aside class="lg:pt-0">
-            <div class="lp-sticky-card overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl shadow-emerald-950/5 dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="lp-sticky-card lp-cert-shine overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl shadow-emerald-950/5 dark:border-zinc-800 dark:bg-zinc-900">
                 <div class="lp-course-cover p-6" data-initial="{{ strtoupper(substr($course->title, 0, 1)) }}">
                     <div class="relative z-10 flex items-center gap-4">
                         @if ($enrollment)
@@ -355,4 +355,6 @@ new class extends Component
             </div>
         </aside>
     </div>
+
+    <div class="lp-mobile-course-cta"><a href="#curriculum">{{ $enrollment ? __('Continue lessons') : __('View curriculum') }}</a></div>
 </div>
