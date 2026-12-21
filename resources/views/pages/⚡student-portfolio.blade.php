@@ -20,6 +20,10 @@ new class extends Component
 
     public bool $show_links;
 
+    public bool $show_email;
+
+    public bool $show_location;
+
     public function mount(): void
     {
         $profile = $this->profile();
@@ -31,6 +35,8 @@ new class extends Component
         $this->show_projects = (bool) $profile->show_projects;
         $this->show_certificates = (bool) $profile->show_certificates;
         $this->show_links = (bool) $profile->show_links;
+        $this->show_email = (bool) $profile->show_email;
+        $this->show_location = (bool) $profile->show_location;
     }
 
     public function save(): void
@@ -43,6 +49,8 @@ new class extends Component
             'show_projects' => $this->show_projects,
             'show_certificates' => $this->show_certificates,
             'show_links' => $this->show_links,
+            'show_email' => $this->show_email,
+            'show_location' => $this->show_location,
         ]);
 
         $this->dispatch('toast-show', heading: __('Portfolio settings saved'), text: $this->is_public ? __('Your profile is now public at the link below.') : __('Your profile is hidden.'), variant: 'success');
@@ -51,7 +59,6 @@ new class extends Component
     private function profile(): StudentProfile
     {
         $profile = auth()->user()?->studentProfile;
-
         abort_unless($profile, 404);
 
         return $profile;
@@ -64,9 +71,7 @@ new class extends Component
         return $this->view([
             'profile' => $profile,
             'publicUrl' => $profile->user?->username ? route('students.show', $profile->user->username) : null,
-            'portfolioProjectCount' => $profile->projects()
-                ->where('visibility', Visibility::PublicPortfolio->value)
-                ->count(),
+            'portfolioProjectCount' => $profile->projects()->where('visibility', Visibility::PublicPortfolio->value)->count(),
             'skillsCount' => $profile->skills()->count(),
             'certificateCount' => $profile->certificates()->count(),
             'hasLink' => filled($profile->github_url) || filled($profile->linkedin_url) || filled($profile->website_url),
@@ -76,76 +81,43 @@ new class extends Component
 ?>
 
 <div class="flex w-full flex-1 flex-col gap-6">
-    <header class="flex flex-col gap-1">
+    <header>
         <flux:heading size="2xl">{{ __('Public portfolio') }}</flux:heading>
-        <flux:text class="mt-1 block">{{ __('Control exactly what people who are not signed in can see about you.') }}</flux:text>
+        <flux:text class="mt-1 block">{{ __('Control exactly what people who are not signed in can see. Email and location stay hidden unless you switch them on.') }}</flux:text>
     </header>
 
-    <section class="rounded-xl border border-zinc-900/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-zinc-900">
+    <section class="premium-card p-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <p class="text-sm font-semibold text-zinc-900 dark:text-white">
-                    {{ $is_public ? __('Portfolio is live') : __('Portfolio is private') }}
-                </p>
+                <p class="text-sm font-semibold">{{ $is_public ? __('Portfolio is live') : __('Portfolio is private') }}</p>
                 @if ($publicUrl)
-                    <a href="{{ $publicUrl }}" target="_blank" rel="noopener" class="mt-1 block text-xs text-sky-600 hover:underline dark:text-sky-400">
-                        {{ $publicUrl }}
-                    </a>
+                    <a href="{{ $publicUrl }}" target="_blank" rel="noopener" class="mt-1 block text-xs text-brand-600 hover:underline dark:text-brand-400">{{ $publicUrl }}</a>
                 @else
-                    <p class="mt-1 text-xs text-zinc-400 dark:text-zinc-500">{{ __('A public link appears once you have a username.') }}</p>
+                    <p class="mt-1 text-xs text-zinc-400">{{ __('A public link appears once you have a username.') }}</p>
                 @endif
             </div>
             <flux:switch wire:model="is_public" />
         </div>
 
         <div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div class="flex items-center justify-between rounded-lg border border-zinc-900/10 px-4 py-3 dark:border-white/10">
-                <div>
-                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ __('Bio') }}</p>
-                    <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ $profile->bio ? __('Your short introduction') : __('Add a bio to enable this section') }}</p>
+            @foreach ([
+                ['show_bio', __('Bio'), $profile->bio ? __('Your short introduction') : __('Add a bio to enable this section')],
+                ['show_skills', __('Skills'), $skillsCount.' '.__('recorded')],
+                ['show_projects', __('Projects'), $portfolioProjectCount.' '.__('marked public')],
+                ['show_certificates', __('Certificates'), $certificateCount.' '.__('earned')],
+                ['show_academic', __('Academic details'), __('Institution, programme and level')],
+                ['show_links', __('Links'), $hasLink ? __('GitHub, LinkedIn, website') : __('Add links to enable this section')],
+                ['show_email', __('Email address'), __('Off by default — only show it if you want contact by email')],
+                ['show_location', __('Location'), __('Off by default')],
+            ] as [$field, $label, $hint])
+                <div class="flex items-center justify-between rounded-2xl border border-zinc-900/10 px-4 py-3 dark:border-white/10">
+                    <div>
+                        <p class="text-sm font-medium">{{ $label }}</p>
+                        <p class="text-xs text-zinc-400">{{ $hint }}</p>
+                    </div>
+                    <flux:switch wire:model="{{ $field }}" />
                 </div>
-                <flux:switch wire:model="show_bio" :disabled="! filled($profile->bio)" />
-            </div>
-
-            <div class="flex items-center justify-between rounded-lg border border-zinc-900/10 px-4 py-3 dark:border-white/10">
-                <div>
-                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ __('Skills') }}</p>
-                    <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ $skillsCount }} {{ __('recorded') }}</p>
-                </div>
-                <flux:switch wire:model="show_skills" />
-            </div>
-
-            <div class="flex items-center justify-between rounded-lg border border-zinc-900/10 px-4 py-3 dark:border-white/10">
-                <div>
-                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ __('Projects') }}</p>
-                    <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ $portfolioProjectCount }} {{ __('marked public') }}</p>
-                </div>
-                <flux:switch wire:model="show_projects" />
-            </div>
-
-            <div class="flex items-center justify-between rounded-lg border border-zinc-900/10 px-4 py-3 dark:border-white/10">
-                <div>
-                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ __('Certificates') }}</p>
-                    <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ $certificateCount }} {{ __('earned') }}</p>
-                </div>
-                <flux:switch wire:model="show_certificates" />
-            </div>
-
-            <div class="flex items-center justify-between rounded-lg border border-zinc-900/10 px-4 py-3 dark:border-white/10">
-                <div>
-                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ __('Academic details') }}</p>
-                    <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ __('Institution, programme and level') }}</p>
-                </div>
-                <flux:switch wire:model="show_academic" />
-            </div>
-
-            <div class="flex items-center justify-between rounded-lg border border-zinc-900/10 px-4 py-3 dark:border-white/10">
-                <div>
-                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-100">{{ __('Links') }}</p>
-                    <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ $hasLink ? __('GitHub, LinkedIn, website') : __('Add links to enable this section') }}</p>
-                </div>
-                <flux:switch wire:model="show_links" :disabled="! $hasLink" />
-            </div>
+            @endforeach
         </div>
 
         <flux:button wire:click="save" wire:loading.attr="disabled" variant="primary" class="mt-5">

@@ -13,23 +13,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
-/**
- * A free course. Public: anyone who has registered can start one, and completing
- * it issues a certificate. Enrolment is deliberately open rather than invite-only.
- *
- * @property int $id
- * @property string $title
- * @property string $slug
- * @property ContentStatus $status
- * @property CourseLevel $level
- */
 #[Fillable([
     'title', 'slug', 'summary', 'description', 'level', 'category_id',
     'estimated_minutes', 'status', 'created_by', 'published_at',
 ])]
 class Course extends Model
 {
-    /** @use HasFactory<CourseFactory> */
     use HasFactory;
 
     protected function casts(): array
@@ -103,6 +92,11 @@ class Course extends Model
         return $this->hasMany(CourseCertificate::class);
     }
 
+    public function quizzes(): HasMany
+    {
+        return $this->hasMany(Quiz::class);
+    }
+
     public function enrollmentFor(?User $user): ?CourseEnrollment
     {
         if ($user === null) {
@@ -121,10 +115,6 @@ class Course extends Model
         return $this->certificates()->where('user_id', $user->id)->first();
     }
 
-    /**
-     * @param  Builder<Course>  $query
-     * @return Builder<Course>
-     */
     #[Scope]
     public function published(Builder $query): Builder
     {

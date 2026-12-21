@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
+use App\Models\Concerns\ResetsVerificationOnEdit;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,24 +13,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-/**
- * A certificate a trainee has earned. The scan itself is a Document; this row
- * holds the descriptive metadata and verification state.
- *
- * @property int $id
- * @property int $student_profile_id
- * @property int|null $document_id
- * @property Visibility $visibility
- * @property ReviewStatus $review_status
- */
 #[Fillable([
     'student_profile_id', 'title', 'issuer', 'issued_on', 'credential_url',
     'document_id', 'visibility', 'review_status', 'verified_by', 'verified_at',
 ])]
 class Certificate extends Model
 {
-    /** @use HasFactory<CertificateFactory> */
-    use HasFactory, SoftDeletes;
+    use HasFactory, ResetsVerificationOnEdit, SoftDeletes;
 
     protected function casts(): array
     {
@@ -39,6 +29,11 @@ class Certificate extends Model
             'review_status' => ReviewStatus::class,
             'verified_at' => 'datetime',
         ];
+    }
+
+    protected function verificationContentFields(): array
+    {
+        return ['title', 'issuer', 'issued_on', 'credential_url', 'document_id'];
     }
 
     public function studentProfile(): BelongsTo
@@ -56,20 +51,12 @@ class Certificate extends Model
         return $this->belongsTo(User::class, 'verified_by');
     }
 
-    /**
-     * @param  Builder<Certificate>  $query
-     * @return Builder<Certificate>
-     */
     #[Scope]
     public function verified(Builder $query): Builder
     {
         return $query->where('review_status', ReviewStatus::Verified->value);
     }
 
-    /**
-     * @param  Builder<Certificate>  $query
-     * @return Builder<Certificate>
-     */
     #[Scope]
     public function publicFacing(Builder $query): Builder
     {

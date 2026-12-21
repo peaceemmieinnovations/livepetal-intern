@@ -6,26 +6,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
-/**
- * Issued when a member completes every module of a course. Kept separate from
- * the `certificates` table because that one belongs to an approved student
- * profile, and members can finish a course before they are approved.
- *
- * @property int $id
- * @property string $uuid
- * @property string $serial_number
- * @property Carbon $issued_at
- */
 #[Fillable([
     'uuid', 'course_id', 'user_id', 'recipient_name', 'serial_number',
     'issued_at', 'document_id',
 ])]
 class CourseCertificate extends Model
 {
-    /** @use HasFactory<CourseCertificateFactory> */
     use HasFactory;
 
     protected function casts(): array
@@ -45,9 +33,6 @@ class CourseCertificate extends Model
         });
     }
 
-    /**
-     * Human-readable, sortable, and unique: LIVEPETAL-COURSE-2026-0001.
-     */
     public static function generateSerialNumber(): string
     {
         do {
@@ -78,6 +63,11 @@ class CourseCertificate extends Model
 
     public function verifyUrl(): string
     {
-        return route('courses.certificates.verify', $this->uuid);
+        return route('certificates.verify', $this->uuid);
+    }
+
+    public function downloadUrl(): string
+    {
+        return route('certificates.download', $this->uuid);
     }
 }

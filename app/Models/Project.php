@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ProjectStatus;
 use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
+use App\Models\Concerns\ResetsVerificationOnEdit;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -15,20 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 
-/**
- * @property int $id
- * @property int $student_profile_id
- * @property string $name
- * @property string $slug
- * @property array<int, string>|null $technologies
- * @property Carbon|null $starts_on
- * @property Carbon|null $ends_on
- * @property ProjectStatus $status
- * @property Visibility $visibility
- * @property ReviewStatus $review_status
- */
 #[Fillable([
     'student_profile_id', 'name', 'slug', 'description', 'problem', 'solution', 'role',
     'technologies', 'documentation', 'starts_on', 'ends_on', 'status', 'repository_url',
@@ -36,8 +24,7 @@ use Illuminate\Support\Carbon;
 ])]
 class Project extends Model
 {
-    /** @use HasFactory<ProjectFactory> */
-    use HasFactory, SoftDeletes;
+    use HasFactory, ResetsVerificationOnEdit, SoftDeletes;
 
     protected function casts(): array
     {
@@ -51,6 +38,11 @@ class Project extends Model
             'review_status' => ReviewStatus::class,
             'verified_at' => 'datetime',
         ];
+    }
+
+    protected function verificationContentFields(): array
+    {
+        return ['name', 'description', 'problem', 'solution', 'role', 'technologies', 'documentation', 'repository_url', 'live_url'];
     }
 
     public function getRouteKeyName(): string
@@ -98,20 +90,12 @@ class Project extends Model
         return $this->belongsTo(User::class, 'verified_by');
     }
 
-    /**
-     * @param  Builder<Project>  $query
-     * @return Builder<Project>
-     */
     #[Scope]
     public function verified(Builder $query): Builder
     {
         return $query->where('review_status', ReviewStatus::Verified->value);
     }
 
-    /**
-     * @param  Builder<Project>  $query
-     * @return Builder<Project>
-     */
     #[Scope]
     public function publicFacing(Builder $query): Builder
     {

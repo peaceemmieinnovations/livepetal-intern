@@ -35,32 +35,20 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
+        // Honest stats only: a zero is never dressed up as proof.
+        $stats = collect([
+            ['label' => 'Free courses', 'value' => Course::query()->published()->count()],
+            ['label' => 'Community posts', 'value' => CommunityPost::query()->published()->count()],
+            ['label' => 'Insights', 'value' => BlogPost::query()->published()->count()],
+            ['label' => 'Interns placed', 'value' => User::query()->where('role', UserRole::Student->value)->count()],
+        ])->filter(fn (array $stat): bool => $stat['value'] > 0)->values()->all();
+
         return view('marketing.home', [
-            'stats' => [
-                [
-                    'label' => 'Free courses',
-                    'value' => Course::query()->published()->count(),
-                    'route' => 'courses.index',
-                ],
-                [
-                    'label' => 'Community posts',
-                    'value' => CommunityPost::query()->published()->count(),
-                    'route' => 'community.index',
-                ],
-                [
-                    'label' => 'Insights',
-                    'value' => BlogPost::query()->published()->count(),
-                    'route' => 'blog.index',
-                ],
-                [
-                    'label' => 'Interns placed',
-                    'value' => User::query()->where('role', UserRole::Student->value)->count(),
-                    'route' => null,
-                ],
-            ],
+            'stats' => $stats,
             'featuredCourses' => $featuredCourses,
             'latestPosts' => $latestPosts,
             'communityPosts' => $communityPosts,
+            'founding' => config('founding'),
         ]);
     }
 }

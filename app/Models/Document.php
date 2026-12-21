@@ -5,37 +5,22 @@ namespace App\Models;
 use App\Enums\DocumentType;
 use App\Enums\ReviewStatus;
 use App\Enums\Visibility;
+use App\Models\Concerns\ResetsVerificationOnEdit;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * A privately stored upload. Files live on a non-public disk and are only ever
- * served through the authorised download route, never by a guessable path.
- *
- * @property int $id
- * @property int $user_id
- * @property DocumentType $type
- * @property string $title
- * @property string $disk
- * @property string $path
- * @property string $original_name
- * @property string $mime_type
- * @property int $size
- * @property Visibility $visibility
- * @property ReviewStatus $review_status
- */
 #[Fillable([
     'user_id', 'type', 'title', 'description', 'disk', 'path', 'original_name',
     'mime_type', 'size', 'visibility', 'review_status', 'verified_by', 'verified_at',
 ])]
 class Document extends Model
 {
-    /** @use HasFactory<DocumentFactory> */
-    use HasFactory, SoftDeletes;
+    use HasFactory, ResetsVerificationOnEdit, SoftDeletes;
 
     protected function casts(): array
     {
@@ -48,6 +33,11 @@ class Document extends Model
         ];
     }
 
+    protected function verificationContentFields(): array
+    {
+        return ['type', 'title', 'description', 'disk', 'path', 'original_name'];
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -58,20 +48,16 @@ class Document extends Model
         return $this->belongsTo(User::class, 'verified_by');
     }
 
-    public function certificate(): BelongsTo
+    public function certificate(): HasOne
     {
         return $this->hasOne(Certificate::class);
     }
 
-    public function jobApplication(): BelongsTo
+    public function jobApplication(): HasOne
     {
         return $this->hasOne(JobApplication::class);
     }
 
-    /**
-     * The stored file contents. Always resolved through the owning document so
-     * the caller has already passed an authorization check.
-     */
     public function contents(): string
     {
         return Storage::disk($this->disk)->get($this->path);
