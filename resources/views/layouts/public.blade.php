@@ -20,12 +20,12 @@
             @endphp
 
             <header data-site-header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl">
-                <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-                    <a href="{{ route('home') }}" wire:navigate class="flex min-w-0 items-center gap-2.5 text-sm font-semibold text-white">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-900/40">
-                            <x-app-logo-icon class="size-6 fill-current" />
+                <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
+                    <a href="{{ route('home') }}" wire:navigate class="flex shrink-0 items-center gap-2 text-[13px] font-bold tracking-tight text-white sm:gap-2.5 sm:text-sm">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-brand-600 text-white shadow-lg shadow-brand-900/40 sm:size-9 sm:rounded-xl">
+                            <x-app-logo-icon class="size-5 fill-current sm:size-6" />
                         </span>
-                        <span class="truncate">LivePetal <span class="text-brand-400">Intern</span></span>
+                        <span class="whitespace-nowrap">LivePetal <span class="text-brand-400">Intern</span></span>
                     </a>
 
                     <nav class="hidden items-center gap-6 text-sm font-medium text-zinc-300 lg:flex">
@@ -43,22 +43,22 @@
                                 {{ __('Dashboard') }}
                             </flux:button>
                         @else
-                            <flux:button :href="route('login')" variant="ghost" size="sm" wire:navigate class="text-white hover:bg-white/10">
+                            <a href="{{ route('login') }}" wire:navigate class="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:px-3 sm:text-sm">
                                 {{ __('Sign in') }}
-                            </flux:button>
+                            </a>
                             @if (Route::has('register'))
-                                <flux:button :href="route('register')" variant="primary" size="sm" wire:navigate>
+                                <a href="{{ route('register') }}" wire:navigate class="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-600 px-2.5 text-[13px] font-semibold text-white shadow-lg shadow-brand-900/40 transition hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:px-3.5 sm:text-sm">
                                     {{ __('Create account') }}
-                                </flux:button>
+                                </a>
                             @endif
                         @endauth
                     </div>
                 </div>
 
-                <nav class="flex items-center gap-5 overflow-x-auto border-t border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 lg:hidden">
+                <nav aria-label="Primary" class="flex snap-x items-center gap-1 overflow-x-auto overscroll-x-contain border-t border-white/10 px-3 py-1.5 text-sm font-medium text-zinc-200 [mask-image:linear-gradient(to_right,black_92%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
                     @foreach (collect($publicNav)->filter(fn (array $item): bool => Route::has($item['route'])) as $item)
                         <a href="{{ route($item['route']) }}" wire:navigate
-                           class="whitespace-nowrap pb-0.5 {{ request()->routeIs($item['route']) ? 'border-b border-brand-400 text-brand-400' : 'hover:text-white' }}">
+                           class="shrink-0 snap-start whitespace-nowrap rounded-full px-2.5 py-1.5 transition {{ request()->routeIs($item['route']) ? 'bg-brand-600/20 text-brand-300' : 'hover:bg-white/10 hover:text-white' }}">
                             {{ $item['label'] }}
                         </a>
                     @endforeach
