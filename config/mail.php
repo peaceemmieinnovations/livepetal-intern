@@ -111,8 +111,20 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+        'address' => env('MAIL_FROM_ADDRESS', 'hello@livepetalintern.com.ng'),
+        'name' => env('MAIL_FROM_NAME', 'LivePetal Intern'),
     ],
 
+    'reply_to' => [
+        'address' => env('MAIL_REPLY_TO_ADDRESS', 'support@livepetalintern.com.ng'),
+        'name' => env('MAIL_REPLY_TO_NAME', 'LivePetal Intern Support'),
+    ],
+
+    'addresses' => [
+        'hello' => env('MAIL_HELLO_ADDRESS', 'hello@livepetalintern.com.ng'),
+        'support' => env('MAIL_SUPPORT_ADDRESS', 'support@livepetalintern.com.ng'),
+        'info' => env('MAIL_INFO_ADDRESS', 'info@livepetalintern.com.ng'),
+        'peace' => env('MAIL_PEACE_ADDRESS', 'peace@livepetalintern.com.ng'),
+        'careers' => env('MAIL_CAREERS_ADDRESS', 'careers@livepetalintern.com.ng'),
+    ],
 ];
