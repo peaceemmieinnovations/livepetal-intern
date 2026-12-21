@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 #[Fillable([
     'community_post_id', 'user_id', 'parent_id', 'body', 'status',
-    'moderated_by', 'moderated_at',
+    'moderated_by', 'moderated_at', 'is_accepted', 'accepted_at',
 ])]
 class CommunityComment extends Model
 {
@@ -35,6 +35,8 @@ class CommunityComment extends Model
         return [
             'status' => CommentStatus::class,
             'moderated_at' => 'datetime',
+            'is_accepted' => 'boolean',
+            'accepted_at' => 'datetime',
         ];
     }
 

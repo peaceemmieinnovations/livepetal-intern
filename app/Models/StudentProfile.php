@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'emergency_contact_name', 'emergency_contact_phone',
     'is_public', 'show_bio', 'show_academic', 'show_skills', 'show_projects',
     'show_certificates', 'show_links', 'show_email', 'show_location',
+    'hire_available', 'hire_headline', 'hire_preference', 'show_experience',
     'approved_at', 'approved_by',
 ])]
 class StudentProfile extends Model
@@ -41,6 +42,8 @@ class StudentProfile extends Model
             'show_links' => 'boolean',
             'show_email' => 'boolean',
             'show_location' => 'boolean',
+            'hire_available' => 'boolean',
+            'show_experience' => 'boolean',
             'approved_at' => 'datetime',
         ];
     }
@@ -128,6 +131,11 @@ class StudentProfile extends Model
     public function knowledgeContributions(): HasMany
     {
         return $this->hasMany(KnowledgeResource::class);
+    }
+
+    public function experiences(): HasMany
+    {
+        return $this->hasMany(StudentExperience::class);
     }
 
     public function learningPlans(): HasMany

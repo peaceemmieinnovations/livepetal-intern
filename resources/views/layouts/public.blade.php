@@ -14,6 +14,8 @@
                     ['label' => __('Insights'), 'route' => 'blog.index'],
                     ['label' => __('Founding cohort'), 'route' => 'founding.index'],
                     ['label' => __('Products'), 'route' => 'products.index'],
+                    ['label' => __('Stories'), 'route' => 'stories.index'],
+                    ['label' => __('Opportunities'), 'route' => 'opportunities.index'],
                     ['label' => __('Services'), 'route' => 'services.index'],
                     ['label' => __('Hire an Expert'), 'route' => 'hire'],
                 ];
