@@ -23,3 +23,9 @@ Preview-first upgrade on `rebuild/livepetal-intern-perfect`. No merge or deploy 
 - Velocity-reactive marquee, cursor glow (fine pointer only), page-transition veil on navigate links.
 - Founding gallery lightbox: click/Enter opens, Esc/backdrop closes, focus-visible ring.
 - All motion gated by `prefers-reduced-motion`; content is never hidden without JS.
+
+## Design v3 — palette + hero
+Forest ink `#04120d`, emerald, lime `#a3e635`, gold `#fbbf24`, petal rose `#fb7185`, warm ivory type.
+Hero: gradient mesh + grain, stacked Learn/Build/Prove gradient lines, arch photo with lime ring,
+depth-layer pointer parallax, honest chips (6 months / daily records / verified projects), scroll cue.
+Mobile + reduced-motion safeguards preserved; focus ring lime on hero.

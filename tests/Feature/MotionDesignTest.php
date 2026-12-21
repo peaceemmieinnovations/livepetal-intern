@@ -33,3 +33,10 @@ test('home exposes cinematic v2 motion hooks', function () {
         ->assertSee('lp-htrack', false)
         ->assertSee('data-gallery-lightbox', false);
 });
+
+test('v3 hero palette hooks present', function () {
+    $home = file_get_contents(resource_path('views/marketing/home.blade.php'));
+    $css = file_get_contents(resource_path('css/app.css'));
+    expect($home)->toContain('lp-hero-v3')->toContain('lp-grad-lime')->toContain('lp-chip')
+        ->and($css)->toContain('--lp-lime')->toContain('prefers-reduced-motion');
+});
