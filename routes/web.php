@@ -41,6 +41,7 @@ Route::get('opportunities', [ShowcaseController::class, 'opportunities'])->name(
 Route::view('services', 'marketing.services')->name('services.index');
 Route::get('hire', [ShowcaseController::class, 'hire'])->name('hire');
 Route::view('founding-cohort', 'marketing.founding')->name('founding.index');
+Route::view('privacy', 'marketing.privacy')->name('privacy');
 
 Route::post('newsletter/subscribe', [NewsletterController::class, 'subscribe'])
     ->middleware('throttle:10,1')->name('newsletter.subscribe');
