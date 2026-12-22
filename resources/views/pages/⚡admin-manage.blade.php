@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\Cohort;
 use App\Models\CommunityPost;
 use App\Models\Course;
+use App\Models\CourseModule;
 use App\Models\Quiz;
 use App\Models\StudentExperience;
 use App\Models\User;
@@ -22,12 +23,16 @@ new class extends Component
     /** @var array<int, string> */
     public array $roleSelections = [];
 
+    /** @var array<int, string> */
+    public array $videoUrls = [];
+
     public function changeRole(int $userId): void
     {
         abort_unless(auth()->user()?->isSuperAdmin(), 403);
 
-        $role = UserRole::from($this->roleSelections[$userId] ?? UserRole::Member->value);
-        app(ChangeUserRole::class)->execute(auth()->user(), User::query()->findOrFail($userId), $role);
+        $target = User::query()->findOrFail($userId);
+        $role = UserRole::tryFrom($this->roleSelections[$userId] ?? '') ?? $target->role;
+        app(ChangeUserRole::class)->execute(auth()->user(), $target, $role);
 
         $this->dispatch('toast-show', heading: __('Role updated'), variant: 'success');
     }
@@ -75,7 +80,11 @@ new class extends Component
     public function toggleQuiz(int $quizId): void
     {
         $this->authorize('approve-members');
-        $quiz = Quiz::query()->findOrFail($quizId);
+        $quiz = Quiz::query()->withCount('questions')->findOrFail($quizId);
+        if (! $quiz->is_published && $quiz->questions_count === 0) {
+            $this->dispatch('toast-show', heading: __('Add questions first'), text: __('A quiz with no questions cannot be published.'), variant: 'danger');
+            return;
+        }
         $quiz->update(['is_published' => ! $quiz->is_published]);
     }
 
@@ -86,12 +95,36 @@ new class extends Component
         StudentExperience::query()->findOrFail($id)->update(['status' => $status, 'reviewed_by' => auth()->id(), 'reviewed_at' => now(), 'published_at' => $status === 'published' ? now() : null]);
     }
 
+    public function toggleCourse(int $courseId): void
+    {
+        $this->authorize('approve-members');
+        $course = Course::query()->findOrFail($courseId);
+        $publishing = $course->status->value !== 'published';
+        $course->update([
+            'status' => $publishing ? 'published' : 'draft',
+            'published_at' => $publishing ? ($course->published_at ?? now()) : null,
+        ]);
+        $this->dispatch('toast-show', heading: $publishing ? __('Course published') : __('Course unpublished'), variant: 'success');
+    }
+
+    public function saveVideo(int $moduleId): void
+    {
+        $this->authorize('approve-members');
+        $validated = $this->validate(['videoUrls.'.$moduleId => ['nullable', 'string', 'max:500']]);
+        $url = trim((string) ($validated['videoUrls'][$moduleId] ?? ''));
+        CourseModule::query()->findOrFail($moduleId)->update([
+            'external_url' => $url !== '' ? $url : null,
+            'content_type' => $url !== '' ? 'video' : 'text',
+        ]);
+        $this->dispatch('toast-show', heading: __('Lesson video saved'), variant: 'success');
+    }
+
     public function render()
     {
         return $this->view([
             'users' => User::query()->latest()->limit(20)->get(),
             'cohorts' => Cohort::query()->withCount('students')->latest()->get()->unique(fn ($cohort) => str($cohort->name)->lower()->squish()->value())->values(),
-            'courses' => Course::query()->latest()->limit(20)->get(),
+            'courses' => Course::query()->with(['modules' => fn ($q) => $q->orderBy('sort_order')])->latest()->limit(20)->get(),
             'posts' => BlogPost::query()->latest()->limit(10)->get(),
             'community' => CommunityPost::query()->latest()->limit(10)->get(),
             'quizzes' => Quiz::query()->with('course')->withCount('questions')->latest()->get(),
@@ -190,7 +223,24 @@ new class extends Component
             <flux:heading size="lg">{{ __('Courses') }}</flux:heading>
             <ul class="mt-4 space-y-2 text-sm">
                 @foreach ($courses as $course)
-                    <li class="flex justify-between gap-3"><span class="truncate">{{ $course->title }}</span><span class="text-zinc-500">{{ $course->status->value }}</span></li>
+                    <li class="space-y-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                        <div class="flex items-center justify-between gap-3">
+                            <a href="{{ route('courses.show', $course) }}" class="truncate font-semibold text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-300">{{ $course->title }}</a>
+                            <span class="shrink-0 text-zinc-500">{{ $course->status->value }}{{ $course->published_at ? '' : ' · no date' }}</span>
+                        </div>
+                        <flux:button wire:click="toggleCourse({{ $course->id }})" size="sm" variant="ghost">{{ $course->status->value === 'published' ? __('Unpublish') : __('Publish') }}</flux:button>
+                        <details>
+                            <summary class="cursor-pointer text-xs font-bold">{{ __('Lesson videos') }} ({{ $course->modules->whereNotNull('external_url')->count() }}/{{ $course->modules->count() }})</summary>
+                            <div class="mt-2 space-y-2">
+                                @foreach ($course->modules as $module)
+                                    <div class="flex gap-2">
+                                        <flux:input wire:model="videoUrls.{{ $module->id }}" size="sm" placeholder="{{ $module->external_url ?: __('YouTube/Vimeo/MP4 URL for: ').$module->title }}" aria-label="{{ __('Video URL') }} {{ $module->title }}" />
+                                        <flux:button wire:click="saveVideo({{ $module->id }})" size="sm" variant="ghost">{{ __('Save') }}</flux:button>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </details>
+                    </li>
                 @endforeach
             </ul>
         </div>

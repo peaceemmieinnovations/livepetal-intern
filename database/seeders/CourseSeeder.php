@@ -75,7 +75,8 @@ class CourseSeeder extends Seeder
                 $course->modules()->create([
                     'title' => $lesson['title'],
                     'content' => $lesson['body'],
-                    'content_type' => 'text',
+                    'content_type' => ($slug === 'start-here-tech-from-zero' && $index === 0) ? 'video' : 'text',
+                    'external_url' => ($slug === 'start-here-tech-from-zero' && $index === 0) ? '/videos/beginner-intro.mp4' : null,
                     'duration_minutes' => $lesson['minutes'],
                     'sort_order' => $index + 1,
                     'is_published' => true,

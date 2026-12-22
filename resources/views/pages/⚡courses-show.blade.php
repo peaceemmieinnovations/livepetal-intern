@@ -271,6 +271,15 @@ new class extends Component
                                 <span class="lp-chev" aria-hidden="true">⌄</span>
                             </summary>
                             <div class="lp-acc-body px-5 pb-5 pl-[4.25rem]">
+                                @if ($module->hasVideo())
+                                    <div class="mb-5 max-w-2xl overflow-hidden rounded-3xl bg-black">
+                                        @if ($module->embedUrl())
+                                            <iframe src="{{ $module->embedUrl() }}" class="aspect-video w-full" loading="lazy" allowfullscreen title="{{ $module->title }}"></iframe>
+                                        @else
+                                            <video controls preload="metadata" playsinline class="aspect-video w-full"><source src="{{ $module->external_url }}"></video>
+                                        @endif
+                                    </div>
+                                @endif
                                 @if ($module->content)
                                     <div class="lp-lesson-body max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-400">{!! $renderLesson($module->content) !!}</div>
                                 @endif
@@ -337,7 +346,7 @@ new class extends Component
                     <h2 class="text-2xl font-extrabold">{{ __('Keep learning') }}</h2>
                     <div data-reveal-group class="mt-5 grid gap-4 sm:grid-cols-3">
                         @foreach ($related as $item)
-                            <a href="{{ route('courses.show', $item) }}" wire:navigate data-tilt class="rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                            <a href="{{ route('courses.show', $item) }}" data-tilt class="rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
                                 <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">{{ $item->level->label() }} · {{ $item->estimated_minutes }}m</p>
                                 <h3 class="mt-2 font-extrabold">{{ $item->title }}</h3>
                                 <p class="mt-2 line-clamp-2 text-sm text-zinc-500">{{ $item->summary }}</p>
@@ -378,7 +387,7 @@ new class extends Component
                         @elseif ($quiz)
                             <flux:button disabled class="justify-center">{{ __('Quiz unlocks after lessons') }}</flux:button>
                         @endif
-                        <flux:button :href="route('courses.index')" wire:navigate class="justify-center">{{ __('Browse all courses') }}</flux:button>
+                        <flux:button :href="route('courses.index')" class="justify-center">{{ __('Browse all courses') }}</flux:button>
                     </div>
 
                     <ul class="mt-6 space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
