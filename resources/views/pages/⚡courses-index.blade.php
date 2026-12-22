@@ -87,12 +87,19 @@ new class extends Component
         </div>
     </header>
 
+    <section class="mt-8 overflow-hidden rounded-3xl border border-emerald-200 bg-black dark:border-emerald-900" aria-label="{{ __('Course intro video') }}">
+        <video controls preload="metadata" playsinline poster="/images/lessons/tech-from-zero.svg" class="aspect-video w-full" onerror="this.closest('section').style.display='none'">
+            <source src="/videos/beginner-intro.mp4" type="video/mp4">
+        </video>
+        <p class="bg-emerald-950 px-5 py-3 text-sm font-bold text-emerald-50">{{ __('Watch: start here — tech from zero (intro)') }}</p>
+    </section>
+
     <section data-reveal class="mt-8 rounded-3xl border-2 border-lime-300 bg-lime-50 p-6 dark:border-lime-800 dark:bg-lime-950/30" aria-label="{{ __('New to tech') }}">
         <p class="eyebrow">{{ __('New to tech?') }}</p>
         <h2 class="mt-2 text-2xl font-extrabold">{{ __('Start here: tech from zero') }}</h2>
         <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ __('Never learned tech before? This gentle first course uses plain words, tiny tasks and checklists. Watch, pause, do it, tick it off — no experience needed.') }}</p>
         <div class="mt-4 flex flex-wrap gap-3">
-            <a href="{{ route('courses.show', 'start-here-tech-from-zero') }}" wire:navigate class="rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-emerald-800">{{ __('Start from zero →') }}</a>
+            <a href="{{ route('courses.show', 'start-here-tech-from-zero') }}" class="rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-emerald-800">{{ __('Start from zero →') }}</a>
             <span class="self-center text-sm font-bold text-emerald-800 dark:text-emerald-300">{{ __('8 tiny lessons · free · phone friendly') }}</span>
         </div>
     </section>
@@ -114,7 +121,7 @@ new class extends Component
                 <h2 class="mt-1 font-bold">{{ $resume->course->title }} · {{ $resume->progress_percent }}%</h2>
                 <div data-progress="{{ $resume->progress_percent }}" class="lp-progress mt-3 h-2 w-64 max-w-full rounded-full bg-emerald-100 dark:bg-emerald-900" role="progressbar" aria-valuenow="{{ $resume->progress_percent }}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
             </div>
-            <flux:button variant="primary" :href="route('courses.show', $resume->course)" wire:navigate data-magnetic>{{ __('Resume course') }}</flux:button>
+            <flux:button variant="primary" :href="route('courses.show', $resume->course)" data-magnetic>{{ __('Resume course') }}</flux:button>
         </section>
     @endif
 
@@ -170,7 +177,7 @@ new class extends Component
                         <p class="relative z-10 mt-10 text-xs font-extrabold uppercase tracking-[0.2em] text-lime-200">{{ __('Free course') }}</p>
                     </div>
                     <div class="flex flex-1 flex-col p-6">
-                        <h2 class="text-lg font-extrabold leading-snug"><a href="{{ route('courses.show', $course) }}" wire:navigate class="hover:text-brand-600">{{ $course->title }}</a></h2>
+                        <h2 class="text-lg font-extrabold leading-snug"><a href="{{ route('courses.show', $course) }}" class="hover:text-brand-600">{{ $course->title }}</a></h2>
                         <p class="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ $course->summary }}</p>
                         <dl class="mt-5 grid grid-cols-3 gap-2 text-center text-xs">
                             <div class="rounded-2xl bg-zinc-50 p-2 dark:bg-zinc-800"><dt class="text-zinc-500">{{ __('Lessons') }}</dt><dd class="font-extrabold">{{ $course->module_count ?? 0 }}</dd></div>
@@ -181,8 +188,8 @@ new class extends Component
                             <div data-progress="{{ $enrollment->progress_percent }}" class="lp-progress mt-5 h-2 rounded-full bg-zinc-100 dark:bg-zinc-800" role="progressbar" aria-valuenow="{{ $enrollment->progress_percent }}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
                             <p class="mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">{{ __(':percent% complete', ['percent' => $enrollment->progress_percent]) }}</p>
                         @endif
-                        <flux:button :href="route('courses.show', $course)" wire:navigate :variant="$enrollment ? 'ghost' : 'primary'" class="mt-5 justify-center" data-magnetic>
-                            {{ $enrollment ? __('Continue learning') : __('View course') }}
+                        <flux:button :href="route('courses.show', $course)" :variant="$enrollment ? 'ghost' : 'primary'" class="mt-5 justify-center" data-magnetic>
+                            {{ $enrollment ? __('Continue learning') : __('Open course') }}
                         </flux:button>
                     </div>
                 </article>

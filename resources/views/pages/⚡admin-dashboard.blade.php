@@ -40,6 +40,13 @@ new class extends Component
         <flux:text class="mt-1 block">{{ __('Approvals, training operations and everything published on the platform.') }}</flux:text>
     </header>
 
+    <nav class="flex flex-wrap gap-2" aria-label="{{ __('Admin sections') }}">
+        <flux:button href="{{ route('admin.approvals') }}" size="sm" variant="primary">{{ __('Approvals') }}</flux:button>
+        <flux:button href="{{ route('admin.manage') }}" size="sm">{{ __('Manage courses & users') }}</flux:button>
+        <flux:button href="{{ route('admin.newsletter') }}" size="sm">{{ __('Newsletter') }}</flux:button>
+        <flux:button href="{{ route('courses.index') }}" size="sm">{{ __('Open courses') }}</flux:button>
+    </nav>
+
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <x-stat-card :label="__('Awaiting approval')" :value="$pendingCount" :hint="__('New sign-ups waiting for access')" />
         <x-stat-card :label="__('Active trainees')" :value="$studentCount" :hint="__('Approved student accounts')" />
@@ -54,7 +61,7 @@ new class extends Component
         <div class="flex items-center justify-between gap-4">
             <flux:heading size="lg">{{ __('Pending approvals') }}</flux:heading>
             @if ($canReviewApprovals)
-                <flux:button href="{{ route('admin.approvals') }}" variant="outline" size="sm" wire:navigate>
+                <flux:button href="{{ route('admin.approvals') }}" variant="outline" size="sm" >
                     {{ __('Review all') }}
                 </flux:button>
             @endif

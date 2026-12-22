@@ -38,6 +38,16 @@ class CourseModule extends Model
         ];
     }
 
+    public function embedUrl(): ?string
+    {
+        if (! $this->external_url) return null;
+        if (preg_match('~(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([\w-]+)~', $this->external_url, $m)) return 'https://www.youtube-nocookie.com/embed/'.$m[1];
+        if (preg_match('~vimeo\.com/(\d+)~', $this->external_url, $m)) return 'https://player.vimeo.com/video/'.$m[1];
+        return null;
+    }
+    public function isDirectVideo(): bool { return (bool) preg_match('/\.(mp4|webm)(\?.*)?$/i', (string) $this->external_url); }
+    public function hasVideo(): bool { return $this->embedUrl() !== null || $this->isDirectVideo(); }
+
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
