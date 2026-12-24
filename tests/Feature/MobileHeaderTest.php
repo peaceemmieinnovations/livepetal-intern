@@ -29,15 +29,15 @@ class MobileHeaderTest extends TestCase
         $this->seed(SkillSeeder::class);
         $this->seed(CourseSeeder::class);
 
-        $this->assertSame(7, Course::query()->published()->count());
+        $this->assertSame(8, Course::query()->published()->count());
 
         foreach (Course::query()->published()->with(['modules', 'quizzes.questions'])->get() as $course) {
             $this->assertGreaterThanOrEqual(5, $course->modules->count(), $course->title);
             $this->assertSame(1, $course->quizzes->where('is_published', true)->count(), $course->title);
-            $this->assertSame(5, $course->quizzes->first()->questions->count(), $course->title);
-            $this->assertStringContainsString('Deliverable', $course->modules->first()->content);
+            $this->assertSame($course->slug === 'start-here-tech-from-zero' ? 8 : 10, $course->quizzes->first()->questions->count(), $course->title);
+            $this->assertStringContainsString($course->slug === 'start-here-tech-from-zero' ? 'DO IT NOW' : 'DELIVERABLE', $course->modules->first()->content);
         }
 
-        $this->get('/courses')->assertOk()->assertSee('7');
+        $this->get('/courses')->assertOk()->assertSee('8');
     }
 }
