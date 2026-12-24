@@ -206,14 +206,14 @@ class CourseSeeder extends Seeder
             }
 
             $body = $lesson['body'];
-            if ($index === 0 && $video !== null) {
+            if ($index === 0 && $video !== null && $externalUrl === $video['url']) {
                 $body = $this->withVideoCredit($body, $video);
             }
 
             $module->fill([
                 'title' => $lesson['title'],
                 'content' => $body,
-                'content_type' => blank($externalUrl) ? 'text' : 'video',
+                'content_type' => $this->contentType($module, $externalUrl),
                 'external_url' => $externalUrl,
                 'duration_minutes' => $lesson['minutes'],
                 'is_published' => true,
@@ -292,6 +292,24 @@ class CourseSeeder extends Seeder
             ."Pause it, do each task in this lesson, then tick it off.\n\n";
 
         return $credit.$body;
+    }
+
+    /**
+     * Video lessons keep the video type; an admin link stays a link.
+     */
+    private function contentType(CourseModule $module, ?string $externalUrl): string
+    {
+        if (blank($externalUrl)) {
+            return 'text';
+        }
+
+        $probe = new CourseModule(['external_url' => $externalUrl]);
+
+        if ($probe->hasVideo()) {
+            return 'video';
+        }
+
+        return $module->exists ? $module->content_type->value : 'link';
     }
 
     /**
