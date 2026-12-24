@@ -109,7 +109,8 @@ class CommunityPost extends Model
      */
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', CommentStatus::Published->value);
+        return $query->where('status', CommentStatus::Published->value)
+            ->whereIn('visibility', [Visibility::Community->value, Visibility::PublicPortfolio->value]);
     }
 
     /**

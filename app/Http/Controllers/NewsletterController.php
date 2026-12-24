@@ -29,6 +29,15 @@ class NewsletterController extends Controller
 
         $subscriber = NewsletterSubscriber::query()->firstOrNew(['email' => $email]);
 
+        // A public form must not undo someone else's unsubscribe: only the
+        // signed-in owner of the address can reactivate it here. Reply with
+        // the same generic message either way (no address enumeration).
+        if ($subscriber->exists
+            && $subscriber->status === NewsletterSubscriber::STATUS_UNSUBSCRIBED
+            && ! $isOwnAddress) {
+            return back()->with('newsletter-status', 'You are subscribed. Welcome to LivePetal Intern updates.');
+        }
+
         if (! $subscriber->exists) {
             $subscriber->name = $validated['name'] ?? ($isOwnAddress ? $request->user()->name : null);
             $subscriber->source = 'website-footer';
@@ -78,11 +87,38 @@ class NewsletterController extends Controller
             'certificates' => ['boolean'], 'weekly_digest' => ['boolean'], 'newsletter' => ['boolean'],
         ]);
 
-        EmailPreference::forUser($request->user())->update(array_merge([
+        $preferences = array_merge([
             'course_updates' => false, 'quiz_results' => false, 'certificates' => false,
             'weekly_digest' => false, 'newsletter' => false,
-        ], $validated));
+        ], $validated);
+        EmailPreference::forUser($request->user())->update($preferences);
+        self::syncSubscriber($request->user(), (bool) $preferences['newsletter']);
 
         return back()->with('status', 'email-preferences-updated');
+    }
+
+    /** Keep the subscriber row in step with the account preference. */
+    public static function syncSubscriber(\App\Models\User $user, bool $subscribed): void
+    {
+        $subscriber = NewsletterSubscriber::query()
+            ->where('user_id', $user->id)
+            ->orWhere('email', Str::lower($user->email))
+            ->first();
+
+        if ($subscriber === null) {
+            if ($subscribed) {
+                NewsletterSubscriber::query()->create([
+                    'user_id' => $user->id, 'name' => $user->name,
+                    'email' => Str::lower($user->email), 'source' => 'account-settings',
+                    'status' => NewsletterSubscriber::STATUS_SUBSCRIBED, 'subscribed_at' => now(),
+                ]);
+            }
+
+            return;
+        }
+
+        $subscriber->forceFill($subscribed
+            ? ['user_id' => $user->id, 'status' => NewsletterSubscriber::STATUS_SUBSCRIBED, 'subscribed_at' => now(), 'unsubscribed_at' => null]
+            : ['status' => NewsletterSubscriber::STATUS_UNSUBSCRIBED, 'unsubscribed_at' => now()])->save();
     }
 }

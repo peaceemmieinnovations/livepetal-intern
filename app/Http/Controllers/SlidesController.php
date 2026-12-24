@@ -16,6 +16,7 @@ class SlidesController extends Controller
         abort_unless($profile, 404);
 
         $activities = $profile->activities()
+            ->whereIn('status', ['submitted', 'published'])
             ->orderBy('activity_date')
             ->limit(60)
             ->get();

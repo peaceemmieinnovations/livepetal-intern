@@ -17,7 +17,7 @@ class ChangeUserRole
 
     public function execute(User $actor, User $target, UserRole $role): User
     {
-        abort_unless($actor->isSuperAdmin(), 403);
+        abort_unless($actor->isSuperAdmin() && $actor->isActive(), 403);
         abort_if($role === UserRole::SuperAdmin && $target->email !== self::SUPER_ADMIN_EMAIL, 422);
         abort_if($target->email === self::SUPER_ADMIN_EMAIL && $role !== UserRole::SuperAdmin, 422);
 

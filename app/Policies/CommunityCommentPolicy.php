@@ -17,7 +17,7 @@ class CommunityCommentPolicy
      */
     public function create(?User $user): bool
     {
-        return $user !== null && $user->isActive();
+        return $user !== null && $user->isActive() && $user->hasVerifiedEmail();
     }
 
     public function update(User $user, CommunityComment $comment): bool

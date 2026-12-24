@@ -24,8 +24,8 @@ class BrandedTemplateMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: config('mail.from.address'),
-            replyTo: [config('mail.reply_to.address')],
+            from: new \Illuminate\Mail\Mailables\Address(config('mail.from.address'), config('mail.from.name')),
+            replyTo: [new \Illuminate\Mail\Mailables\Address(config('mail.reply_to.address'), config('mail.reply_to.name'))],
             subject: $this->subjectLine,
         );
     }

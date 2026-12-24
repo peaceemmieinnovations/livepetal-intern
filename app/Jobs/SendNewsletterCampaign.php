@@ -18,12 +18,12 @@ class SendNewsletterCampaign implements ShouldQueue
         if ($campaign->status === NewsletterCampaign::STATUS_SENT) return;
         $campaign->forceFill(['status' => NewsletterCampaign::STATUS_SENDING])->save();
         $sent = 0; $failed = 0; $recipients = 0;
-        NewsletterSubscriber::query()->subscribed()->chunkById(200, function ($subscribers) use ($campaign, &$sent, &$failed, &$recipients): void {
+        NewsletterSubscriber::query()->subscribed()->whereDoesntHave('user.emailPreference', fn ($q) => $q->where('newsletter', false))->chunkById(200, function ($subscribers) use ($campaign, &$sent, &$failed, &$recipients): void {
             foreach ($subscribers as $subscriber) {
                 $recipients++;
                 $delivery = $campaign->deliveries()->firstOrCreate(
                     ['newsletter_subscriber_id' => $subscriber->id], ['status' => 'queued']);
-                if ($delivery->status === 'sent') { $sent++; continue; }
+                if (! $delivery->wasRecentlyCreated && in_array($delivery->status, ['sent', 'queued'], true)) { $sent++; continue; }
                 try {
                     Mail::to($subscriber->email)->queue(new BrandedTemplateMail('newsletter', $campaign->subject, [
                         'name' => $subscriber->name, 'heading' => $campaign->heading, 'body' => $campaign->body,
@@ -32,7 +32,8 @@ class SendNewsletterCampaign implements ShouldQueue
                         'actionLabel' => $campaign->cta_label ?: 'Open LivePetal Intern',
                         'unsubscribeUrl' => $subscriber->unsubscribeUrl(),
                     ]));
-                    $delivery->forceFill(['status' => 'sent', 'sent_at' => now(), 'error' => null])->save();
+                    // Mail is queued, not yet sent: record 'queued' honestly.
+                    $delivery->forceFill(['status' => 'queued', 'sent_at' => null, 'error' => null])->save();
                     $sent++;
                 } catch (Throwable $e) {
                     $delivery->forceFill(['status' => 'failed', 'error' => $e->getMessage()])->save();
