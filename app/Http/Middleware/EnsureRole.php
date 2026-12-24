@@ -19,7 +19,7 @@ class EnsureRole
     {
         $user = $request->user();
 
-        abort_if($user === null || ! in_array($user->role->value, $roles, true), 403);
+        abort_if($user === null || ! $user->isActive() || ! in_array($user->role->value, $roles, true), 403);
 
         return $next($request);
     }

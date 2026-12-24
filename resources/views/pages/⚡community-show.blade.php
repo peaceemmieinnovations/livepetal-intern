@@ -16,6 +16,13 @@ new class extends Component
     public function mount(CommunityPost $post): void
     {
         abort_unless($post->status === CommentStatus::Published, 404);
+        // Private / supervisor-only posts are not public community content.
+        $viewer = auth()->user();
+        abort_unless(
+            in_array($post->visibility, [\App\Enums\Visibility::Community, \App\Enums\Visibility::PublicPortfolio], true)
+            || ($viewer !== null && ($viewer->id === $post->user_id || $viewer->isStaff())),
+            404
+        );
 
         $this->post = $post->load('author');
     }
@@ -29,6 +36,7 @@ new class extends Component
             return;
         }
 
+        abort_unless($user->isActive() && $user->hasVerifiedEmail(), 403);
         $this->authorize('view', $this->post);
 
         DB::transaction(function () use ($user): void {
@@ -85,9 +93,16 @@ new class extends Component
 
         $this->authorize('create', \App\Models\CommunityComment::class);
 
+        abort_unless($this->post->status === CommentStatus::Published, 404);
+
         $this->validate([
             'body' => ['required', 'string', 'min:2', 'max:1000'],
-            'replyTo' => ['nullable', 'integer', 'exists:community_comments,id,community_post_id,'.$this->post->id],
+            // Replies attach to a published top-level comment only, so a
+            // reply-to-a-reply cannot vanish from the rendered thread.
+            'replyTo' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('community_comments', 'id')
+                ->where('community_post_id', $this->post->id)
+                ->whereNull('parent_id')
+                ->where('status', CommentStatus::Published->value)],
         ]);
 
         $this->post->visibleComments()->create([

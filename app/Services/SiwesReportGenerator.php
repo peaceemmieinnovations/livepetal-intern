@@ -20,10 +20,10 @@ class SiwesReportGenerator
     {
         $profile->loadMissing(['user', 'institution', 'programme', 'department', 'cohort', 'placement.supervisor']);
 
-        $activities = $profile->activities()->orderBy('activity_date')->get();
+        $activities = $profile->activities()->whereIn('status', ['submitted', 'published'])->orderBy('activity_date')->get();
         $projects = $profile->projects()->orderBy('starts_on')->get();
         $skills = $profile->skills()->with('skill')->get();
-        $weekly = $profile->weeklySummaries()->orderBy('week_starts_on')->get();
+        $weekly = $profile->weeklySummaries()->whereIn('status', ['submitted', 'published'])->orderBy('week_starts_on')->get();
 
         return [
             'profile' => $profile,

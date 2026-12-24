@@ -18,7 +18,7 @@ class CommunityPostPolicy
      */
     public function create(?User $user): bool
     {
-        return $user !== null && $user->isActive();
+        return $user !== null && $user->isActive() && $user->hasVerifiedEmail();
     }
 
     /**

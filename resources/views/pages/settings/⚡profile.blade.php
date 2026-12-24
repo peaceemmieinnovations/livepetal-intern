@@ -45,6 +45,7 @@ new #[Title('Profile settings')] class extends Component {
             'weekly_digest' => $this->weeklyDigest,
             'newsletter' => $this->newsletter,
         ]);
+        \App\Http\Controllers\NewsletterController::syncSubscriber(Auth::user(), $this->newsletter);
         Flux::toast(variant: 'success', text: __('Email preferences updated.'));
     }
 
@@ -61,6 +62,9 @@ new #[Title('Profile settings')] class extends Component {
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;
+            // The linked Google identity proved the old address, not the
+            // new one; unlink so it cannot re-verify the new email.
+            $user->google_id = null;
         }
 
         $user->save();

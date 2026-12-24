@@ -11,7 +11,7 @@ class SendWeeklyDigests extends Command
     public function handle(EmailAutomation $automation): int
     {
         $queued = 0;
-        User::query()->whereNotNull('email_verified_at')->chunkById(200, function ($users) use ($automation, &$queued): void {
+        User::query()->active()->whereNotNull('email_verified_at')->chunkById(200, function ($users) use ($automation, &$queued): void {
             foreach ($users as $user) {
                 $stats = [
                     'Courses' => $user->courseEnrollments()->count(),

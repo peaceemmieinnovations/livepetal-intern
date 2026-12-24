@@ -87,12 +87,12 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Opportunity::class, OpportunityPolicy::class);
         Gate::policy(KnowledgeResource::class, KnowledgeResourcePolicy::class);
 
-        Gate::define('manage-platform-content', fn (User $user): bool => $user->isStaff());
-        Gate::define('review-trainee-records', fn (User $user): bool => $user->isStaff());
-        Gate::define('approve-members', fn (User $user): bool => $user->isAdmin() || $user->isSuperAdmin());
-        Gate::define('assign-placements', fn (User $user): bool => $user->isAdmin() || $user->isSuperAdmin());
-        Gate::define('moderate-community', fn (User $user): bool => $user->isStaff());
-        Gate::define('post-community', fn (?User $user): bool => $user !== null);
+        Gate::define('manage-platform-content', fn (User $user): bool => $user->isActive() && $user->isStaff());
+        Gate::define('review-trainee-records', fn (User $user): bool => $user->isActive() && $user->isStaff());
+        Gate::define('approve-members', fn (User $user): bool => $user->isActive() && ($user->isAdmin() || $user->isSuperAdmin()));
+        Gate::define('assign-placements', fn (User $user): bool => $user->isActive() && ($user->isAdmin() || $user->isSuperAdmin()));
+        Gate::define('moderate-community', fn (User $user): bool => $user->isActive() && $user->isStaff());
+        Gate::define('post-community', fn (?User $user): bool => $user !== null && $user->isActive() && $user->hasVerifiedEmail());
     }
 
     /**
